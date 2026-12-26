@@ -9,6 +9,14 @@
     <meta property="og:description" content="🔥 Comandas digitales en vivo, control de mesas, barra y delivery, impresión térmica universal, cálculo multimoneda y cierres diarios auditados. ¡Entre aquí! ✨">
     <meta property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&amp;auto=format&amp;fit=crop&amp;q=80">
     <meta property="og:type" content="website">
+    <meta name="theme-color" content="#059669">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TCL Gourmet">
+    <link id="tcl-dynamic-favicon" rel="icon" type="image/png" href="./icon-192.png">
+    <link id="tcl-dynamic-apple-icon" rel="apple-touch-icon" href="./icon-192.png">
+    <link id="tcl-dynamic-manifest" rel="manifest" href="./manifest.json">
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -1158,7 +1166,7 @@
 
     // CONFIGURACIÓN FIREBASE FIRESTORE
     const firebaseConfig = {
-      apiKey: "AIzaSyDytP_5UQyyRUT7wFC2bDIYz5t70z_pQV4",
+      apiKey: "AIzaSyDytP_5UQyyRUT7wPC2bDIYz5t70z_pQV4",
       authDomain: "tucocel-vitrina.firebaseapp.com",
       projectId: "tucocel-vitrina",
       storageBucket: "tucocel-vitrina.firebasestorage.app",
@@ -1171,6 +1179,9 @@
       firebase.initializeApp(firebaseConfig);
     }
     window.db = firebase.firestore();
+    try {
+      window.db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+    } catch(ePersist) {}
     window.$ = function(id) {
       return typeof id === 'string' ? (document.getElementById(id) || document.querySelector(id)) : id;
     };
@@ -1184,7 +1195,7 @@
       const modalConexion = document.getElementById('modal-conexion-nube-supremo');
       try {
         if (window.db) {
-          await window.db.collection("tcl_saas_data").doc("tarifas_globales").get();
+          await window.db.collection("tcl_gourmet_saas_data").doc("tarifas_globales").get();
           if (spinner) spinner.classList.add('hidden');
           if (chulito) chulito.classList.remove('hidden');
           if (titulo) titulo.innerText = "¡Conexión Segura!";
@@ -2017,19 +2028,28 @@
                 <p class="text-amber-400 font-bold font-mono text-xs">Apertura de Caja del Día</p>
             </div>
             <p class="text-slate-300 text-xs leading-relaxed text-justify">
-                Primera apertura del día detectada. Por favor verifique y fije las tasas de cambio de Pesos (COP) y Bolívares (Bs) que regirán las operaciones de hoy.
+                ¿Desea actualizar sus tasas de cambio para la jornada de hoy? Estas tasas son <strong>exclusivas de su restaurante</strong> y no afectan a otros locales.
             </p>
-            <div class="grid grid-cols-2 gap-2 bg-slate-950 p-3 rounded-2xl border border-slate-800 text-white text-xs font-mono">
+            <div class="space-y-2 bg-slate-950 p-3 rounded-2xl border border-slate-800 text-white text-xs font-mono text-left">
                 <div>
-                    <label class="text-[8px] text-amber-400 uppercase font-bold block mb-1">Tasa COP</label>
+                    <label class="text-[9px] text-amber-400 uppercase font-bold block mb-1">1. Dólar a Pesos (COP)</label>
                     <input type="number" id="matutina-tasa-cop" class="w-full bg-slate-900 border border-slate-700 text-center font-black text-amber-400 py-1.5 rounded-xl focus:outline-none" value="3900">
                 </div>
-                <div>
-                    <label class="text-[8px] text-emerald-400 uppercase font-bold block mb-1">Tasa Bs</label>
-                    <input type="number" id="matutina-tasa-bs" class="w-full bg-slate-900 border border-slate-700 text-center font-black text-emerald-400 py-1.5 rounded-xl focus:outline-none" value="40">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-[8.5px] text-emerald-400 uppercase font-bold block mb-1">2. Tasa Cúcuta (Bs)</label>
+                        <input type="number" step="0.001" id="matutina-tasa-bs" onkeyup="if(this.value>0){document.getElementById('matutina-tasa-bcv').value=0;}" class="w-full bg-slate-900 border border-slate-700 text-center font-black text-emerald-400 py-1.5 rounded-xl focus:outline-none" value="40">
+                    </div>
+                    <div>
+                        <label class="text-[8.5px] text-blue-400 uppercase font-bold block mb-1">3. Tasa BCV (Bs)</label>
+                        <input type="number" step="0.01" id="matutina-tasa-bcv" onkeyup="if(this.value>0){document.getElementById('matutina-tasa-bs').value=0;}" class="w-full bg-slate-900 border border-slate-700 text-center font-black text-blue-400 py-1.5 rounded-xl focus:outline-none" value="0">
+                    </div>
                 </div>
             </div>
-            <button onclick="window.confirmarTasasMatutinas()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-3 rounded-xl uppercase tracking-wider shadow">Confirmar y Fijar Tasas 🔒</button>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="window.mantenerTasasMatutinasHoy()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-[11px] py-3 rounded-xl uppercase">Mantener Actuales</button>
+                <button type="button" onclick="window.confirmarTasasMatutinas()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[11px] py-3 rounded-xl uppercase tracking-wider shadow">Guardar Tasas 🔒</button>
+            </div>
         </div>
     </div>
 
@@ -2272,7 +2292,7 @@
         </div><!-- ENTORNO CLIENTE / VISTA OPERATIVA SUCURSAL -->
         
     <!-- ENTORNO COMPLETO GOURMET MASTER 2026 (INTEGRADO SAAS) -->
-    <div id="vista-entorno-gourmet" class="hidden min-h-screen bg-slate-950 text-slate-100 flex flex-col relative">
+    <div id="vista-entorno-gourmet" class="hidden min-h-screen md:h-screen bg-slate-950 text-slate-100 flex flex-col relative">
         <div class="flex-1 flex flex-col relative overflow-x-clip">
             
 
@@ -2301,6 +2321,13 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1">
+          <span id="badge-sync-red-vivo" class="px-2 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono font-black text-[9.5px] flex items-center gap-1" title="Estado de sincronización multi-dispositivo">
+            <span id="dot-sync-red-vivo" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="lbl-sync-red-vivo">En Línea</span>
+          </span>
+          <button type="button" id="btn-instalar-pwa-gourmet" onclick="window.instalarAppEnPantallaPrincipal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[9.5px] sm:text-[10px] px-2 py-1 rounded-xl uppercase flex items-center gap-1 shadow-sm active:scale-95 transition-all" title="Instalar TCL Gourmet como Aplicación en tu Pantalla Principal">
+            <i class="fa-solid fa-mobile-screen-button text-[10px]"></i> <span>Instalar App</span>
+          </button>
           <button id="btn-retorno-master-gourmet" onclick="window.regresarAlPanelSupremoMasterDesdeCualquierEntorno()" class="bg-red-600 hover:bg-red-700 text-white font-black text-[9.5px] sm:text-[10px] px-2 py-1 rounded-xl uppercase tracking-wide shadow-md transition-all flex items-center gap-1 hidden" title="Volver al Panel Máster">
             <i class="fa-solid fa-arrow-left-long"></i> <span>Máster</span>
           </button>
@@ -2329,6 +2356,12 @@
         </button>
         <button onclick="window.abrirModalListaPreciosGourmet()" class="bg-gradient-to-r from-purple-600/25 to-blue-600/20 hover:from-purple-600/35 hover:to-blue-600/35 border border-purple-400/45 text-purple-200 px-1.5 sm:px-2.5 py-1.5 rounded-xl text-[9.5px] sm:text-[10px] font-black uppercase flex items-center justify-center gap-1 shadow active:scale-95 transition-all whitespace-nowrap" title="Ver y Compartir Lista de Precios">
           <i class="fa-solid fa-tags text-purple-400"></i> <span>Precios</span>
+        </button>
+        <button onclick="openCloseShiftModal()" class="hidden md:flex bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase items-center justify-center gap-1 shadow active:scale-95 transition-all whitespace-nowrap" title="Balance y Cierre de Caja">
+          <i class="fa-solid fa-cash-register text-amber-400"></i> <span>Cierre Caja</span>
+        </button>
+        <button onclick="window.openSalaMovimientosGourmet()" class="hidden md:flex bg-purple-600/20 hover:bg-purple-600/35 border border-purple-400/45 text-purple-200 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase items-center justify-center gap-1 shadow active:scale-95 transition-all whitespace-nowrap" title="Historial de Cierres Z">
+          <i class="fa-solid fa-clock-rotate-left text-purple-400"></i> <span>Cierres Z</span>
         </button>
       </div>
 
@@ -2421,7 +2454,7 @@
         </button>
       </div>
 
-      <div class="flex-1 p-3 pb-24 md:pb-6 md:overflow-y-auto space-y-2.5 content-start" id="menu-grid"></div>
+      <div class="flex-1 p-3 pb-24 md:pb-6 md:overflow-y-auto grid grid-cols-1 xl:grid-cols-2 gap-2.5 content-start" id="menu-grid"></div>
 
       <div id="floating-cart-bar" class="hidden md:hidden fixed bottom-[76px] left-3 right-3 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-3 rounded-2xl shadow-[0_8px_28px_rgba(5,150,105,0.45)] border border-emerald-400/80 flex items-center justify-between gap-2 font-bold text-xs z-30 active:scale-[0.98] cursor-pointer" onclick="switchMobileView('ticket')">
         <div class="flex items-center gap-2 min-w-0">
@@ -2432,7 +2465,7 @@
       </div>
     </div>
 
-    <div id="sec-ticket" class="hidden md:flex w-full md:w-80 lg:w-96 bg-slate-900 border-t md:border-t-0 md:border-l border-slate-800 flex-col h-auto md:max-h-[calc(100vh-65px)] md:overflow-y-auto pb-8 md:pb-20">
+    <div id="sec-ticket" class="hidden md:flex w-full md:w-96 lg:w-[420px] bg-slate-900 border-t md:border-t-0 md:border-l border-slate-800 flex-col h-auto md:h-full md:overflow-y-auto pb-8 md:pb-6">
       
       <div class="p-3 border-b border-slate-800 bg-slate-900/90 space-y-2 shrink-0">
         <div class="flex gap-2">
@@ -2472,13 +2505,13 @@
       <div class="p-3 bg-slate-950 border-t border-slate-800 space-y-2.5 shrink-0">
         <!-- AJUSTES RÁPIDOS: TARIFA DELIVERY Y DESCUENTO -->
         <div class="grid grid-cols-2 gap-1.5">
-          <div class="bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1">
-            <label for="ticket-delivery-fee" class="text-[9px] font-black text-amber-400 uppercase shrink-0">🛵 Deliv $</label>
-            <input type="number" step="0.01" min="0" id="ticket-delivery-fee" value="0" oninput="updateTicketUI()" class="w-16 bg-slate-950 border border-slate-700 rounded-lg text-center font-mono font-black text-xs text-amber-300 py-0.5 focus:outline-none">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-2 py-1.5 flex items-center justify-between gap-1">
+            <label for="ticket-delivery-fee" class="text-[9px] font-black text-amber-400 uppercase shrink-0">🛵 Delivery ($)</label>
+            <input type="number" step="0.01" min="0" id="ticket-delivery-fee" value="0" oninput="updateTicketUI()" class="w-14 bg-slate-950 border border-slate-700 rounded-lg text-center font-mono font-black text-xs text-amber-300 py-0.5 focus:outline-none">
           </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1">
-            <label for="ticket-discount-val" class="text-[9px] font-black text-rose-400 uppercase shrink-0">🏷️ Desc $</label>
-            <input type="number" step="0.01" min="0" id="ticket-discount-val" value="0" oninput="updateTicketUI()" class="w-16 bg-slate-950 border border-slate-700 rounded-lg text-center font-mono font-black text-xs text-rose-300 py-0.5 focus:outline-none">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-2 py-1.5 flex items-center justify-between gap-1">
+            <label for="ticket-discount-val" class="text-[9px] font-black text-rose-400 uppercase shrink-0">🏷️ Descuento ($)</label>
+            <input type="number" step="0.01" min="0" id="ticket-discount-val" value="0" oninput="updateTicketUI()" class="w-14 bg-slate-950 border border-slate-700 rounded-lg text-center font-mono font-black text-xs text-rose-300 py-0.5 focus:outline-none">
           </div>
         </div>
 
@@ -2512,23 +2545,23 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5">
-          <button onclick="saveActiveOrderPending(false)" id="btn-send-kitchen" disabled class="py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-bold rounded-xl text-[10.5px] flex items-center justify-center gap-1 shadow-lg shadow-blue-600/20 active:scale-95 transition-all">
-            📥 Cargar
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="saveActiveOrderPending(false)" id="btn-send-kitchen" disabled class="py-2.5 px-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-black rounded-xl text-[10.5px] flex items-center justify-center gap-1 shadow-lg shadow-blue-600/20 active:scale-95 transition-all" title="Guarda la comanda en la mesa y la envía a Cocina sin imprimir papel">
+            📥 Guardar Comanda
           </button>
-          <button onclick="saveActiveOrderPending(true)" id="btn-print-kitchen" disabled class="py-2.5 bg-purple-600 hover:bg-purple-500 disabled:opacity-40 text-white font-bold rounded-xl text-[10.5px] flex items-center justify-center gap-1 shadow-lg shadow-purple-600/20 active:scale-95 transition-all">
-            🖨️ Todo
-          </button>
-          <button onclick="window.imprimirTicketsSeparadosCocinaBarra()" id="btn-print-split-kb" disabled class="py-2.5 bg-amber-600/25 hover:bg-amber-600/40 disabled:opacity-40 border border-amber-500/40 text-amber-200 font-black rounded-xl text-[10px] flex items-center justify-center gap-1 active:scale-95 transition-all" title="Imprimir ticket de Cocina y Barra separados">
-            🔪/🍹 Sep.
+          <button onclick="saveActiveOrderPending(true)" id="btn-print-kitchen" disabled class="py-2.5 px-2 bg-purple-600 hover:bg-purple-500 disabled:opacity-40 text-white font-black rounded-xl text-[10.5px] flex items-center justify-center gap-1 shadow-lg shadow-purple-600/20 active:scale-95 transition-all" title="Guarda la comanda en la mesa e imprime el ticket completo">
+            🖨️ Guardar e Imprimir
           </button>
         </div>
-        <div class="grid grid-cols-3 gap-1.5">
-          <button onclick="window.imprimirPreCuentaActiva()" id="btn-precuenta-pos" disabled class="py-2.5 bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-40 border border-amber-500/40 text-amber-300 font-black rounded-xl text-[10.5px] flex items-center justify-center gap-1 active:scale-95 transition-all" title="Imprimir Pre-Cuenta sin cerrar mesa">
-            📄 Pre-Cuenta
+        <button onclick="window.imprimirTicketsSeparadosCocinaBarra()" id="btn-print-split-kb" disabled class="w-full py-2 px-2.5 bg-amber-600/25 hover:bg-amber-600/40 disabled:opacity-40 border border-amber-500/40 text-amber-200 font-black rounded-xl text-[10.5px] flex items-center justify-center gap-1.5 active:scale-95 transition-all" title="Imprime un ticket para Cocina (platos) y otro separado para Barra (bebidas)">
+          🔪 Imprimir Cocina y 🍹 Barra por Separado
+        </button>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="window.imprimirPreCuentaActiva()" id="btn-precuenta-pos" disabled class="py-2.5 px-2 bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-40 border border-amber-500/40 text-amber-300 font-black rounded-xl text-[10.5px] flex items-center justify-center gap-1 active:scale-95 transition-all" title="Imprimir Pre-Cuenta para el cliente sin cerrar la mesa">
+            📄 Imprimir Pre-Cuenta
           </button>
-          <button onclick="openPaymentSheet()" id="btn-checkout" disabled class="col-span-2 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1 shadow-lg shadow-emerald-600/20 active:scale-95 transition-all">
-            <i data-lucide="receipt" class="w-3.5 h-3.5"></i> 💵 Cobrar y Liberar
+          <button onclick="openPaymentSheet()" id="btn-checkout" disabled class="py-2.5 px-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-black rounded-xl text-[11px] flex items-center justify-center gap-1 shadow-lg shadow-emerald-600/20 active:scale-95 transition-all">
+            💵 Cobrar y Liberar
           </button>
         </div>
 
@@ -2540,7 +2573,7 @@
     </div>
   </div>
 
-  <nav class="fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t border-slate-800/90 flex items-center justify-between gap-1.5 px-2 py-2 z-40 shadow-[0_-8px_25px_rgba(2,6,23,0.9)]">
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t border-slate-800/90 flex items-center justify-between gap-1.5 px-2 py-2 z-40 shadow-[0_-8px_25px_rgba(2,6,23,0.9)]">
     <button onclick="switchMobileView('menu')" id="nav-btn-menu" class="flex-1 py-1.5 px-1 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex flex-col items-center justify-center gap-0.5 text-emerald-300 font-black text-[10px] transition-all nav-tab-active">
       <i class="fa-solid fa-utensils text-sm"></i>
       <span>Menú</span>
@@ -2632,6 +2665,17 @@
               <button onclick="changeTableCount(1)" class="w-9 h-9 bg-slate-800 text-emerald-400 rounded-xl hover:bg-slate-700 font-black text-base border border-slate-700 flex items-center justify-center active:scale-95 transition-transform"><i class="fa-solid fa-plus"></i></button>
             </div>
           </div>
+        </div>
+
+        <!-- CONFIGURACIÓN DE FORMATO DE IMPRESIÓN (TÉRMICA 58mm / 80mm / A4 CARTA) -->
+        <div class="bg-slate-950 p-3 sm:p-4 rounded-2xl border border-blue-500/30 space-y-2 shadow-inner">
+          <label class="text-[11px] font-black text-blue-400 uppercase tracking-wider block">🖨️ Formato de Impresión de Tickets y Comandas</label>
+          <select id="cfg-formato-impresion-gourmet" onchange="window.guardarFormatoImpresionGourmet(this.value)" class="w-full bg-slate-900 border border-slate-700 text-xs text-blue-300 rounded-xl p-2.5 font-bold focus:outline-none">
+            <option value="80MM">🧾 Impresora Térmica 80mm (Estándar Caja / Cocina)</option>
+            <option value="58MM">🧾 Impresora Térmica 58mm (Portátil Bluetooth)</option>
+            <option value="A4">📄 Hoja Completa Carta / A4 (Diseño Corporativo)</option>
+          </select>
+          <p class="text-[10px] text-slate-400 leading-snug">El sistema adapta automáticamente el ancho y diseño del ticket a la impresora que tengas conectada.</p>
         </div>
 
         <!-- CONFIGURACIÓN DE VITRINA DIGITAL PÚBLICA -->
@@ -3330,8 +3374,8 @@
         </div>
         <div class="grid grid-cols-4 gap-1.5">
           <button type="button" onclick="window.setFiltroKDS('TODOS')" id="btn-kds-filtro-todos" class="px-1.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-[9.5px] sm:text-[10px] uppercase text-center">Todas</button>
-          <button type="button" onclick="window.setFiltroKDS('pendiente')" id="btn-kds-filtro-pendiente" class="px-1.5 py-2 rounded-xl bg-slate-800 text-rose-300 font-black text-[9.5px] sm:text-[10px] uppercase text-center">🔴 Pend.</button>
-          <button type="button" onclick="window.setFiltroKDS('preparando')" id="btn-kds-filtro-preparando" class="px-1.5 py-2 rounded-xl bg-slate-800 text-amber-300 font-black text-[9.5px] sm:text-[10px] uppercase text-center">🟡 Prep.</button>
+          <button type="button" onclick="window.setFiltroKDS('pendiente')" id="btn-kds-filtro-pendiente" class="px-1.5 py-2 rounded-xl bg-slate-800 text-rose-300 font-black text-[9.5px] sm:text-[10px] uppercase text-center">🔴 Pendientes</button>
+          <button type="button" onclick="window.setFiltroKDS('preparando')" id="btn-kds-filtro-preparando" class="px-1.5 py-2 rounded-xl bg-slate-800 text-amber-300 font-black text-[9.5px] sm:text-[10px] uppercase text-center">🟡 En Cocina</button>
           <button type="button" onclick="window.setFiltroKDS('listo')" id="btn-kds-filtro-listo" class="px-1.5 py-2 rounded-xl bg-slate-800 text-emerald-300 font-black text-[9.5px] sm:text-[10px] uppercase text-center">🟢 Listas</button>
         </div>
       </div>
@@ -3385,20 +3429,24 @@
         <button type="button" onclick="document.getElementById('modal-nota-plato-pos').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
-      <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
-        <button type="button" onclick="window.agregarChipNotaPlatoIndividual('Sin cebolla')" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-emerald-500/20 text-slate-200 border border-slate-700">Sin cebolla</button>
-        <button type="button" onclick="window.agregarChipNotaPlatoIndividual('Sin salsas')" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-emerald-500/20 text-slate-200 border border-slate-700">Sin salsas</button>
-        <button type="button" onclick="window.agregarChipNotaPlatoIndividual('Sin tomate')" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-emerald-500/20 text-slate-200 border border-slate-700">Sin tomate</button>
-        <button type="button" onclick="window.agregarChipNotaPlatoIndividual('Término medio')" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-emerald-500/20 text-slate-200 border border-slate-700">Término medio</button>
-        <button type="button" onclick="window.agregarChipNotaPlatoIndividual('Bien cocido')" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-emerald-500/20 text-slate-200 border border-slate-700">Bien cocido</button>
-        <button type="button" onclick="window.agregarChipNotaPlatoIndividual('Para llevar')" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-emerald-500/20 text-slate-200 border border-slate-700">Para llevar</button>
+      <div class="flex flex-wrap gap-1.5 text-[10.5px] font-bold" id="chips-container-nota-plato-pos">
+        <button type="button" data-chip="Sin cebolla" onclick="window.agregarChipNotaPlatoIndividual('Sin cebolla', this)" class="chip-toggle-pos px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin cebolla</button>
+        <button type="button" data-chip="Sin salsas" onclick="window.agregarChipNotaPlatoIndividual('Sin salsas', this)" class="chip-toggle-pos px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin salsas</button>
+        <button type="button" data-chip="Sin tomate" onclick="window.agregarChipNotaPlatoIndividual('Sin tomate', this)" class="chip-toggle-pos px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin tomate</button>
+        <button type="button" data-chip="Término medio" onclick="window.agregarChipNotaPlatoIndividual('Término medio', this)" class="chip-toggle-pos px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Término medio</button>
+        <button type="button" data-chip="Bien cocido" onclick="window.agregarChipNotaPlatoIndividual('Bien cocido', this)" class="chip-toggle-pos px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Bien cocido</button>
+        <button type="button" data-chip="Para llevar" onclick="window.agregarChipNotaPlatoIndividual('Para llevar', this)" class="chip-toggle-pos px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Para llevar</button>
       </div>
 
-      <input type="text" id="input-nota-plato-pos-txt" placeholder="Ej: Extra queso, sin hielo, salsa aparte..." class="input-dark text-white">
+      <input type="hidden" id="input-nota-plato-pos-txt" value="">
+      <button type="button" onclick="window.abrirHojaBlancaEscribir('input-nota-plato-pos-txt', 'lbl-preview-nota-plato-pos', 'Escribir Nota para el Plato')" class="w-full p-3.5 rounded-2xl bg-white hover:bg-slate-50 border-2 border-dashed border-slate-300 text-left transition-all active:scale-[0.99] shadow-inner">
+        <span class="block text-[10px] font-black uppercase text-emerald-700 mb-0.5"><i class="fa-solid fa-pen-to-square mr-1"></i> Nota libre (toca para abrir hoja blanca)</span>
+        <span id="lbl-preview-nota-plato-pos" class="block text-xs text-slate-500 font-medium break-words">Toca aquí para escribir indicaciones especiales...</span>
+      </button>
 
       <div class="grid grid-cols-3 gap-1.5">
         <button type="button" onclick="document.getElementById('modal-nota-plato-pos').classList.add('hidden')" class="py-2.5 rounded-xl bg-slate-800 text-slate-200 font-bold text-xs uppercase">← Salir</button>
-        <button type="button" onclick="document.getElementById('input-nota-plato-pos-txt').value=''; window.guardarNotaPlatoIndividualPOS();" class="py-2.5 rounded-xl bg-slate-800 text-rose-400 font-bold text-xs uppercase">Quitar</button>
+        <button type="button" onclick="window.limpiarNotaPlatoIndividualPOS()" class="py-2.5 rounded-xl bg-slate-800 text-rose-400 font-bold text-xs uppercase">Quitar</button>
         <button type="button" onclick="window.guardarNotaPlatoIndividualPOS()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase shadow">Aplicar</button>
       </div>
     </div>
@@ -3406,7 +3454,7 @@
 
   <div id="printable-ticket" class="hidden"></div>
 
-  <footer class="bg-slate-950/90 border-t border-slate-900 px-4 pt-3 pb-36 md:pb-20 text-center shrink-0">
+  <footer class="bg-slate-950/90 border-t border-slate-900 px-4 pt-2.5 pb-36 md:pb-2.5 text-center shrink-0">
     <p class="text-[10px] font-black uppercase tracking-wider text-slate-300">TCL GOURMET MÁSTER 2026 • RESPALDADO POR TUCOCEL C.A. (RIF J-31378837-6)</p>
     <p class="text-[9px] text-purple-300/90 font-semibold uppercase tracking-wide mt-0.5">DISEÑO Y DESARROLLO POR @PUBLIONLINEMK • SOPORTE: 0424-7357549</p>
   </footer>
@@ -3431,7 +3479,10 @@
                         </div>
                         <button type="submit" class="btn-action-primary w-full py-3.5">Ingresar al Terminal</button>
                     </form>
-                    <div class="text-center pt-2">
+                    <div class="pt-1 space-y-2 text-center">
+                        <button type="button" onclick="window.instalarAppEnPantallaPrincipal()" class="w-full py-2.5 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/40 text-emerald-500 font-black text-[10.5px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-mobile-screen-button"></i> Instalar Aplicación en Pantalla Principal
+                        </button>
                         <button onclick="window.alternarModoLoginEntreMasterYCliente('MASTER')" class="text-[10px] text-purple-400 font-bold uppercase hover:underline"><i class="fa-solid fa-user-shield mr-1"></i> Ir a Acceso Administrador Máster</button>
                     </div>
 
@@ -3758,16 +3809,20 @@
         </div>
 
         <!-- QUITAR INGREDIENTES / NOTAS ESPECIALES -->
-        <div class="space-y-2">
-          <label class="text-[10px] font-black text-amber-400 uppercase tracking-wider block">➖ ¿Desea quitar algún ingrediente o dejar nota?</label>
-          <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
-            <button type="button" onclick="window.toggleChipNotaVitrina('Sin cebolla')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Sin cebolla</button>
-            <button type="button" onclick="window.toggleChipNotaVitrina('Sin salsas')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Sin salsas</button>
-            <button type="button" onclick="window.toggleChipNotaVitrina('Sin tomate')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Sin tomate</button>
-            <button type="button" onclick="window.toggleChipNotaVitrina('Sin lechuga')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Sin lechuga</button>
-            <button type="button" onclick="window.toggleChipNotaVitrina('Salsa aparte')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Salsa aparte</button>
+        <div class="space-y-2.5">
+          <label class="text-[10px] font-black text-amber-400 uppercase tracking-wider block">➖ Marca lo que deseas quitar (se marca en rojo):</label>
+          <div class="flex flex-wrap gap-1.5 text-[10.5px] font-bold" id="chips-container-vitrina-nota">
+            <button type="button" data-chip="Sin cebolla" onclick="window.toggleChipNotaVitrina('Sin cebolla', this)" class="chip-toggle-vitrina px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin cebolla</button>
+            <button type="button" data-chip="Sin salsas" onclick="window.toggleChipNotaVitrina('Sin salsas', this)" class="chip-toggle-vitrina px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin salsas</button>
+            <button type="button" data-chip="Sin tomate" onclick="window.toggleChipNotaVitrina('Sin tomate', this)" class="chip-toggle-vitrina px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin tomate</button>
+            <button type="button" data-chip="Sin lechuga" onclick="window.toggleChipNotaVitrina('Sin lechuga', this)" class="chip-toggle-vitrina px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin lechuga</button>
+            <button type="button" data-chip="Salsa aparte" onclick="window.toggleChipNotaVitrina('Salsa aparte', this)" class="chip-toggle-vitrina px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Salsa aparte</button>
           </div>
-          <input type="text" id="vitrina-cfg-nota" placeholder="Ej: Sin pepinillos, carne bien cocida..." class="input-dark">
+          <input type="hidden" id="vitrina-cfg-nota" value="">
+          <button type="button" onclick="window.abrirHojaBlancaEscribir('vitrina-cfg-nota', 'lbl-preview-vitrina-nota', 'Escribir Nota para tu Pedido')" class="w-full p-3.5 rounded-2xl bg-white hover:bg-slate-50 border-2 border-dashed border-slate-300 text-left transition-all active:scale-[0.99] shadow-inner">
+            <span class="block text-[10px] font-black uppercase text-emerald-700 mb-0.5"><i class="fa-solid fa-pen-to-square mr-1"></i> ¿Deseas dejar alguna nota? (toca para hoja blanca)</span>
+            <span id="lbl-preview-vitrina-nota" class="block text-xs text-slate-500 font-medium break-words">Toca aquí para escribir otra indicación (ej: sin salsa de ajo)...</span>
+          </button>
         </div>
       </div>
 
@@ -3981,20 +4036,45 @@
         <h3 class="font-black text-xs text-amber-300 uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square"></i> Observación / Nota para Cocina</h3>
         <button type="button" onclick="document.getElementById('modal-observaciones-cocina').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
-        <button type="button" onclick="window.agregarChipObservacionCocina('Sin cebolla')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Sin cebolla</button>
-        <button type="button" onclick="window.agregarChipObservacionCocina('Sin salsas')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Sin salsas</button>
-        <button type="button" onclick="window.agregarChipObservacionCocina('Sin tomate')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Sin tomate</button>
-        <button type="button" onclick="window.agregarChipObservacionCocina('Bien cocido')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Bien cocido</button>
-        <button type="button" onclick="window.agregarChipObservacionCocina('Para llevar')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Para llevar</button>
-        <button type="button" onclick="window.agregarChipObservacionCocina('Salsa aparte')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 text-slate-200 border border-slate-700">Salsa aparte</button>
+      <div class="flex flex-wrap gap-1.5 text-[10.5px] font-bold" id="chips-container-obs-cocina">
+        <button type="button" data-chip="Sin cebolla" onclick="window.agregarChipObservacionCocina('Sin cebolla', this)" class="chip-toggle-obs px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin cebolla</button>
+        <button type="button" data-chip="Sin salsas" onclick="window.agregarChipObservacionCocina('Sin salsas', this)" class="chip-toggle-obs px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin salsas</button>
+        <button type="button" data-chip="Sin tomate" onclick="window.agregarChipObservacionCocina('Sin tomate', this)" class="chip-toggle-obs px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Sin tomate</button>
+        <button type="button" data-chip="Bien cocido" onclick="window.agregarChipObservacionCocina('Bien cocido', this)" class="chip-toggle-obs px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Bien cocido</button>
+        <button type="button" onclick="window.agregarChipObservacionCocina('Para llevar', this)" data-chip="Para llevar" class="chip-toggle-obs px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Para llevar</button>
+        <button type="button" data-chip="Salsa aparte" onclick="window.agregarChipObservacionCocina('Salsa aparte', this)" class="chip-toggle-obs px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all">Salsa aparte</button>
       </div>
-      <textarea id="input-observaciones-cocina-modal" rows="3" placeholder="Escriba indicaciones especiales para cocina o barra..." class="input-dark text-white"></textarea>
+      <input type="hidden" id="input-observaciones-cocina-modal" value="">
+      <button type="button" onclick="window.abrirHojaBlancaEscribir('input-observaciones-cocina-modal', 'lbl-preview-obs-cocina', 'Escribir Observación para Cocina')" class="w-full p-3.5 rounded-2xl bg-white hover:bg-slate-50 border-2 border-dashed border-slate-300 text-left transition-all active:scale-[0.99] shadow-inner">
+        <span class="block text-[10px] font-black uppercase text-amber-700 mb-0.5"><i class="fa-solid fa-pen-to-square mr-1"></i> Nota libre (toca para abrir hoja blanca)</span>
+        <span id="lbl-preview-obs-cocina" class="block text-xs text-slate-500 font-medium break-words">Toca aquí para escribir indicaciones para cocina o barra...</span>
+      </button>
       <div class="grid grid-cols-3 gap-1.5">
         <button type="button" onclick="document.getElementById('modal-observaciones-cocina').classList.add('hidden')" class="py-2.5 rounded-xl bg-slate-800 text-slate-200 font-bold text-xs uppercase">← Salir</button>
         <button type="button" onclick="window.limpiarObservacionCocinaModal()" class="py-2.5 rounded-xl bg-slate-800 text-rose-400 font-bold text-xs uppercase">Limpiar</button>
         <button type="button" onclick="window.guardarObservacionCocinaModal()" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase shadow">Guardar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL HOJA BLANCA ESPACIOSA PARA ESCRIBIR NOTAS (SIN AMONTONAR) -->
+  <div id="modal-hoja-blanca-escribir" class="fixed inset-0 bg-white z-[15000] hidden flex flex-col">
+    <div class="px-4 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+      <button type="button" onclick="window.cerrarHojaBlancaEscribir()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-xs uppercase flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-left"></i> Volver
+      </button>
+      <h3 id="lbl-hoja-blanca-titulo" class="font-black text-xs sm:text-sm text-slate-900 uppercase tracking-wider truncate">Escribir Nota</h3>
+      <button type="button" onclick="window.limpiarHojaBlancaEscribir()" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-xs uppercase">
+        Limpiar
+      </button>
+    </div>
+    <div class="flex-1 p-4 flex flex-col bg-white">
+      <textarea id="textarea-hoja-blanca-escribir" placeholder="Escribe aquí con total comodidad todo lo que necesitas indicar a cocina o barra..." class="flex-1 w-full bg-white text-slate-900 text-base sm:text-lg font-semibold leading-relaxed p-4 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none resize-none shadow-inner"></textarea>
+    </div>
+    <div class="p-4 border-t border-slate-200 bg-slate-50 shrink-0">
+      <button type="button" onclick="window.guardarHojaBlancaEscribir()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider shadow-lg active:scale-[0.99] transition-all">
+        <i class="fa-solid fa-check mr-1.5"></i> Guardar Nota y Continuar
+      </button>
     </div>
   </div>
 
@@ -4009,6 +4089,33 @@
       <div class="px-5 py-3 bg-slate-950 border-t border-slate-800 flex justify-end">
         <button type="button" onclick="document.getElementById('modal-balance-mensual-master').classList.add('hidden')" class="bg-slate-800 text-white font-bold px-5 py-2 rounded-xl text-xs uppercase">Cerrar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8: INSTALACIÓN DE APLICACIÓN EN PANTALLA PRINCIPAL (PWA) -->
+  <div id="modal-instalar-pwa-guia" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14100] p-4 hidden flex items-center justify-center">
+    <div class="bg-slate-900 border border-emerald-500/40 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl p-5 space-y-4 glow-border">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-slate-950 flex items-center justify-center text-lg font-black shadow">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-xs text-white uppercase tracking-wider">Instalar TCL Gourmet</h3>
+            <p class="text-[10px] text-emerald-400 font-semibold">App directa en pantalla principal</p>
+          </div>
+        </div>
+        <button type="button" onclick="document.getElementById('modal-instalar-pwa-guia').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-200 leading-relaxed bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
+        <p class="font-bold text-emerald-400 uppercase text-[10px]">📱 En Android (Chrome):</p>
+        <p class="text-[11px]">1. Toca el menú de <strong>3 puntos (⋮)</strong> arriba a la derecha.<br>2. Selecciona <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.<br>3. Se creará el ícono oficial verde de <strong>TCL Gourmet</strong>.</p>
+        <p class="font-bold text-sky-400 uppercase text-[10px] pt-1.5 border-t border-slate-800">🍎 En iPhone (Safari):</p>
+        <p class="text-[11px]">Toca el botón <strong>Compartir (□↑)</strong> abajo y luego <strong>"Agregar a inicio"</strong>.</p>
+        <p class="font-bold text-amber-400 uppercase text-[10px] pt-1.5 border-t border-slate-800">💻 En Computadora (Chrome / Edge):</p>
+        <p class="text-[11px]">Haz clic en el ícono de <strong>Instalar (⊕)</strong> en la barra de direcciones arriba a la derecha.</p>
+      </div>
+      <button type="button" onclick="document.getElementById('modal-instalar-pwa-guia').classList.add('hidden')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase shadow">Entendido</button>
     </div>
   </div>
 
@@ -4053,18 +4160,49 @@ function cleanHTMLInput(str) {
 
 window.confirmarTasasMatutinas = async function() {
   const copVal = parseFloat(document.getElementById('matutina-tasa-cop')?.value) || 3900;
-  const bsVal = parseFloat(document.getElementById('matutina-tasa-bs')?.value) || 40;
+  const bsVal = parseFloat(document.getElementById('matutina-tasa-bs')?.value) || 0;
+  const bcvVal = parseFloat(document.getElementById('matutina-tasa-bcv')?.value) || 0;
   rates.cop = copVal;
   rates.ves = bsVal;
-  rates.bcv = 0;
+  rates.bcv = bcvVal;
   actualizarBadgesTasasHeader();
   await guardarGourmetMenuEnFirebase();
+  window.marcarTasaDiariaVerificadaHoy();
   const modal = document.getElementById('modal-alerta-tasa-matutina');
   if (modal) modal.classList.add('hidden');
   updateTicketUI();
   renderMenu();
   renderTableGrid();
-  window.mostrarToastGourmet("✅ Tasas matutinas fijadas con éxito.");
+  window.mostrarToastGourmet("✅ Tasas del día actualizadas para su restaurante.");
+};
+
+window.mantenerTasasMatutinasHoy = function() {
+  window.marcarTasaDiariaVerificadaHoy();
+  const modal = document.getElementById('modal-alerta-tasa-matutina');
+  if (modal) modal.classList.add('hidden');
+  window.mostrarToastGourmet("👍 Manteniendo las tasas actuales de su local.");
+};
+
+window.marcarTasaDiariaVerificadaHoy = function() {
+  try {
+    const shopId = infoClienteAbiertoDinamico?.id || infoClienteAbiertoDinamico?.user || 'demo';
+    const hoyKey = new Date().toISOString().slice(0, 10);
+    localStorage.setItem(`tcl_tasa_ok_${shopId}_${hoyKey}`, '1');
+  } catch(e) {}
+};
+
+window.verificarPromptTasaDiariaCliente = function() {
+  if (esMasterActivoSession) return;
+  try {
+    const shopId = infoClienteAbiertoDinamico?.id || infoClienteAbiertoDinamico?.user || 'demo';
+    const hoyKey = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem(`tcl_tasa_ok_${shopId}_${hoyKey}`) === '1') return;
+    if (document.getElementById('matutina-tasa-cop')) document.getElementById('matutina-tasa-cop').value = rates.cop || 3900;
+    if (document.getElementById('matutina-tasa-bs')) document.getElementById('matutina-tasa-bs').value = rates.ves || 0;
+    if (document.getElementById('matutina-tasa-bcv')) document.getElementById('matutina-tasa-bcv').value = rates.bcv || 0;
+    const modal = document.getElementById('modal-alerta-tasa-matutina');
+    if (modal) modal.classList.remove('hidden');
+  } catch(e) {}
 };
 
 window.imprimirInventarioTermico = function() {
@@ -4137,14 +4275,14 @@ window.obtenerClientesDesdeFirebase = async function() {
   let clientes = [];
   if (window.db) {
     try {
-      const docSnap = await window.db.collection("tcl_saas_data").doc("registro_clientes_global").get();
+      const docSnap = await window.db.collection("tcl_gourmet_saas_data").doc("registro_clientes_global").get();
       if (docSnap.exists && Array.isArray(docSnap.data().lista)) {
         clientes = docSnap.data().lista;
       }
     } catch(e) { console.warn("Error leyendo registro_clientes_global:", e); }
 
     try {
-      const snapCustom = await window.db.collection("tcl_custom_shop").get();
+      const snapCustom = await window.db.collection("tcl_gourmet_shops").get();
       snapCustom.forEach(doc => {
         const d = doc.data();
         const docId = doc.id;
@@ -4182,7 +4320,7 @@ window.guardarClientesEnFirebase = async function(lista) {
   try { localStorage.setItem('tcl_lista_clientes_master_backup', JSON.stringify(lista)); } catch(e) {}
   if (window.db) {
     try {
-      await window.db.collection("tcl_saas_data").doc("registro_clientes_global").set({ lista: lista, updatedAt: Date.now() }, { merge: true });
+      await window.db.collection("tcl_gourmet_saas_data").doc("registro_clientes_global").set({ lista: lista, updatedAt: Date.now() }, { merge: true });
     } catch(e) { console.error("Error guardando clientes:", e); }
   }
   const cntEl = document.getElementById('global-clientes-count');
@@ -4224,7 +4362,7 @@ window.validarAccAccessMasterAdmin = async function() {
 
   try {
     if (window.db) {
-      const secDoc = await window.db.collection("tcl_saas_data").doc("master_security").get();
+      const secDoc = await window.db.collection("tcl_gourmet_saas_data").doc("master_security").get();
       if (secDoc.exists && secDoc.data().masterPass) {
         masterPasswordActual = secDoc.data().masterPass;
       }
@@ -4264,7 +4402,7 @@ window.procesarChangeMasterPassGlobal = async function() {
   if (!newPass || newPass.length < 4) return window.mostrarToastGourmet("⚠️ Ingrese una clave válida de al menos 4 caracteres.");
   try {
     if (window.db) {
-      await window.db.collection("tcl_saas_data").doc("master_security").set({ masterPass: newPass, updatedAt: Date.now() }, { merge: true });
+      await window.db.collection("tcl_gourmet_saas_data").doc("master_security").set({ masterPass: newPass, updatedAt: Date.now() }, { merge: true });
     }
     masterPasswordActual = newPass;
     $('master-new-password-field').value = "";
@@ -4397,7 +4535,7 @@ window.actualizarInterfazTarifasGlobalesUI = function(tarifas) {
 window.cargarTarifasGlobalesMasterFirestore = async function() {
   try {
     if (!window.db) return;
-    const docSnap = await window.db.collection("tcl_saas_data").doc("tarifas_globales").get();
+    const docSnap = await window.db.collection("tcl_gourmet_saas_data").doc("tarifas_globales").get();
     if (docSnap.exists) window.actualizarInterfazTarifasGlobalesUI(docSnap.data());
   } catch(e) {}
 };
@@ -4409,7 +4547,7 @@ window.guardarTarifasGlobalesMasterFirestore = async function() {
     const m6 = parseFloat($('tarifa-m6').value) || 90;
     const m12 = parseFloat($('tarifa-m12').value) || 160;
     if (window.db) {
-      await window.db.collection("tcl_saas_data").doc("tarifas_globales").set({ m1, m3, m6, m12 });
+      await window.db.collection("tcl_gourmet_saas_data").doc("tarifas_globales").set({ m1, m3, m6, m12 });
     }
     window.actualizarInterfazTarifasGlobalesUI({ m1, m3, m6, m12 });
     $('modal-editor-tarifas').classList.add('hidden');
@@ -4517,7 +4655,7 @@ window.cargarPromotoresDesplegableConfig = async function(valorSeleccionado = ""
   selectPrm.innerHTML = '<option value="">-- SIN PROMOTOR --</option>';
   try {
     if (!window.db) return;
-    const snapshotPromotores = await window.db.collection("tcl_saas_data").get();
+    const snapshotPromotores = await window.db.collection("tcl_gourmet_saas_data").get();
     snapshotPromotores.forEach(doc => {
       if (doc.id.startsWith("promotor_")) {
         const data = doc.data();
@@ -4881,7 +5019,7 @@ window.abrirSeccionBovedaPromotoresMando = async function() {
   $('modal-lista-promotores-master').classList.remove('hidden');
   try {
     if (!window.db) return;
-    const snap = await window.db.collection("tcl_saas_data").get();
+    const snap = await window.db.collection("tcl_gourmet_saas_data").get();
     const list = [];
     snap.forEach(d => { if (d.id.startsWith("promotor_")) list.push({ docId: d.id, ...d.data() }); });
     if (list.length === 0) {
@@ -5004,7 +5142,7 @@ window.iniciarEscuchaTiempoRealGourmet = function(shopId) {
   if (!window.db || !shopId) return;
 
   // 1. Escuchar Menú, Mesas, Tasas y Monedas de Vitrina en tiempo real
-  unsubscribeGourmetMenu = window.db.collection("tcl_custom_shop").doc(shopId + "_gourmet_menu").onSnapshot(docSnap => {
+  unsubscribeGourmetMenu = window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_menu").onSnapshot(docSnap => {
     if (docSnap.exists) {
       const data = docSnap.data();
       if (Array.isArray(data.menu)) menu = data.menu;
@@ -5032,23 +5170,56 @@ window.iniciarEscuchaTiempoRealGourmet = function(shopId) {
       if (typeof window.actualizarBadgeKDS === 'function') window.actualizarBadgeKDS();
       if (typeof window.renderizarPantallaCocinaKDS === 'function' && !document.getElementById('modal-kds-cocina-vivo')?.classList.contains('hidden')) window.renderizarPantallaCocinaKDS();
       updateTicketUI();
+      if (typeof window.verificarPromptTasaDiariaCliente === 'function') window.verificarPromptTasaDiariaCliente();
     }
   });
 
-  // 2. Escuchar Mesas Ocupadas y Ventas Activas en tiempo real
-  unsubscribeGourmetSales = window.db.collection("tcl_custom_shop").doc(shopId + "_gourmet_sales").onSnapshot(docSnap => {
+  // 2. Escuchar Mesas Ocupadas y Ventas Activas en tiempo real (con alerta en vivo a Caja y estado de red)
+  let primeraCargaSalesSnap = true;
+  let prevTableTimestamps = {};
+  unsubscribeGourmetSales = window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_sales").onSnapshot({ includeMetadataChanges: true }, docSnap => {
+    if (docSnap.metadata && docSnap.metadata.hasPendingWrites) {
+      window.actualizarIndicadorConexionGourmet('syncing');
+    } else if (docSnap.metadata && docSnap.metadata.fromCache && !navigator.onLine) {
+      window.actualizarIndicadorConexionGourmet('offline');
+    } else {
+      window.actualizarIndicadorConexionGourmet('online');
+    }
+
     if (docSnap.exists) {
       const data = docSnap.data();
       if (Array.isArray(data.salesHistory)) salesHistory = data.salesHistory;
-      if (data.occupiedTables && typeof data.occupiedTables === 'object') occupiedTables = data.occupiedTables;
+      if (data.occupiedTables && typeof data.occupiedTables === 'object') {
+        const incoming = data.occupiedTables;
+        if (!primeraCargaSalesSnap) {
+          Object.keys(incoming).forEach(k => {
+            const ord = incoming[k];
+            if (!ord || !ord.items || ord.items.length === 0) return;
+            const ts = Number(ord.updatedAt || ord.createdAt || 0);
+            if (ts > (prevTableTimestamps[k] || 0) && ord.authorDevice && ord.authorDevice !== tclDeviceSessionId) {
+              const labelM = /^\d+$/.test(String(ord.table || k)) ? `Mesa N° ${ord.table || k}` : String(ord.table || k);
+              reproducirTimbrePedidoVitrina();
+              window.mostrarToastGourmet(`🔔 Comanda recibida en ${labelM} • Mesero: ${ord.waiter || 'Equipo'} ($${window.formatearMontoUSD(ord.totalUSD || 0)})`, 'info', 4500);
+            }
+          });
+        }
+        prevTableTimestamps = {};
+        Object.keys(incoming).forEach(k => {
+          if (incoming[k]) prevTableTimestamps[k] = Number(incoming[k].updatedAt || incoming[k].createdAt || 0);
+        });
+        occupiedTables = incoming;
+      }
       if (Array.isArray(data.gastosTurno)) gastosTurno = data.gastosTurno;
       if (Array.isArray(data.anulacionesAudit)) anulacionesAudit = data.anulacionesAudit;
+      primeraCargaSalesSnap = false;
       renderTableGrid();
+      if (typeof window.actualizarBadgeKDS === 'function') window.actualizarBadgeKDS();
+      if (typeof window.renderizarPantallaCocinaKDS === 'function' && !document.getElementById('modal-kds-cocina-vivo')?.classList.contains('hidden')) window.renderizarPantallaCocinaKDS();
     }
   });
 
   // 3. Escuchar Historial de Cierres Z en tiempo real
-  unsubscribeGourmetCierres = window.db.collection("tcl_custom_shop").doc(shopId + "_gourmet_cierres").onSnapshot(docSnap => {
+  unsubscribeGourmetCierres = window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_cierres").onSnapshot(docSnap => {
     if (docSnap.exists && Array.isArray(docSnap.data().lista)) {
       bovedaCierresGourmet = docSnap.data().lista;
     }
@@ -5056,7 +5227,7 @@ window.iniciarEscuchaTiempoRealGourmet = function(shopId) {
 
   // 4. Escuchar Pedidos Entrantes en Vivo desde la Vitrina Pública
   let primeraCargaVitrina = true;
-  unsubscribeVitrinaPedidos = window.db.collection("tcl_custom_shop").doc(shopId + "_vitrina_pedidos").onSnapshot(docSnap => {
+  unsubscribeVitrinaPedidos = window.db.collection("tcl_gourmet_shops").doc(shopId + "_vitrina_pedidos").onSnapshot(docSnap => {
     if (!docSnap.exists) { primeraCargaVitrina = false; return; }
     const data = docSnap.data();
     const ultimo = data.ultimoPedido;
@@ -5094,7 +5265,7 @@ async function guardarGourmetMenuEnFirebase() {
   const shopId = infoClienteAbiertoDinamico?.id || infoClienteAbiertoDinamico?.user;
   if (!window.db || !shopId) return;
   try {
-    await window.db.collection("tcl_custom_shop").doc(shopId + "_gourmet_menu").set({
+    await window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_menu").set({
       menu: menu,
       totalTablesCount: totalTablesCount,
       rates: rates,
@@ -5128,28 +5299,106 @@ function limpiarEstadoComandaLocal() {
   renderTableGrid();
 }
 
+// ID único por dispositivo para distinguir quién envió cada comanda en vivo
+const tclDeviceSessionId = 'DEV_' + Math.random().toString(36).slice(2, 9);
+
+window.actualizarIndicadorConexionGourmet = function(estado) {
+  const badge = document.getElementById('badge-sync-red-vivo');
+  const dot = document.getElementById('dot-sync-red-vivo');
+  const lbl = document.getElementById('lbl-sync-red-vivo');
+  if (!badge || !dot || !lbl) return;
+  if (estado === 'offline') {
+    badge.className = 'px-2 py-1 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-500 font-mono font-black text-[9.5px] flex items-center gap-1';
+    dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse';
+    lbl.innerText = 'Sin Red (Cola)';
+  } else if (estado === 'syncing') {
+    badge.className = 'px-2 py-1 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-500 font-mono font-black text-[9.5px] flex items-center gap-1';
+    dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping';
+    lbl.innerText = 'Sincronizando...';
+  } else {
+    badge.className = 'px-2 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-500 font-mono font-black text-[9.5px] flex items-center gap-1';
+    dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+    lbl.innerText = 'En Línea';
+  }
+};
+
+// MOTOR ATÓMICO ANTI-SOBRESCRITURA PARA MÚLTIPLES MESEROS SIMULTÁNEOS
+window.mutarEstadoComandasAtomico = async function(mutatorFn, offlineFallbackPatchFn = null) {
+  const shopId = infoClienteAbiertoDinamico?.id || infoClienteAbiertoDinamico?.user;
+  if (!window.db || !shopId) return;
+  const docRef = window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_sales");
+  window.actualizarIndicadorConexionGourmet('syncing');
+
+  try {
+    await window.db.runTransaction(async (tx) => {
+      const snap = await tx.get(docRef);
+      const data = snap.exists ? snap.data() : {};
+      const state = {
+        salesHistory: Array.isArray(data.salesHistory) ? [...data.salesHistory] : [],
+        occupiedTables: (data.occupiedTables && typeof data.occupiedTables === 'object') ? { ...data.occupiedTables } : {},
+        gastosTurno: Array.isArray(data.gastosTurno) ? [...data.gastosTurno] : [],
+        anulacionesAudit: Array.isArray(data.anulacionesAudit) ? [...data.anulacionesAudit] : []
+      };
+      mutatorFn(state);
+      tx.set(docRef, {
+        salesHistory: state.salesHistory,
+        occupiedTables: state.occupiedTables,
+        gastosTurno: state.gastosTurno,
+        anulacionesAudit: state.anulacionesAudit,
+        lastAuthor: tclDeviceSessionId,
+        updatedAt: Date.now()
+      }, { merge: true });
+      salesHistory = state.salesHistory;
+      occupiedTables = state.occupiedTables;
+      gastosTurno = state.gastosTurno;
+      anulacionesAudit = state.anulacionesAudit;
+    });
+    window.actualizarIndicadorConexionGourmet(navigator.onLine ? 'online' : 'offline');
+  } catch (err) {
+    console.warn("Transacción en cola offline / fallback atómico:", err?.code || err?.message);
+    window.actualizarIndicadorConexionGourmet(navigator.onLine ? 'online' : 'offline');
+    if (typeof offlineFallbackPatchFn === 'function') {
+      try {
+        await offlineFallbackPatchFn(docRef);
+      } catch (e2) { console.error("Error fallback atómico:", e2); }
+    } else {
+      try {
+        await docRef.set({
+          salesHistory, occupiedTables, gastosTurno, anulacionesAudit,
+          lastAuthor: tclDeviceSessionId, updatedAt: Date.now()
+        }, { merge: true });
+      } catch(e3) {}
+    }
+  }
+};
+
 async function sincronizarEstadoComandasFirebase() {
   const shopId = infoClienteAbiertoDinamico?.id || infoClienteAbiertoDinamico?.user;
   if (!window.db || !shopId) return;
-  try {
-    await window.db.collection("tcl_custom_shop").doc(shopId + "_gourmet_sales").set({
-      salesHistory: salesHistory,
-      occupiedTables: occupiedTables,
-      gastosTurno: gastosTurno,
-      anulacionesAudit: anulacionesAudit,
-      updatedAt: Date.now()
-    }, { merge: true });
-  } catch(e) { console.error("Error sincronizando comandas:", e); }
+  await window.mutarEstadoComandasAtomico(st => {
+    st.salesHistory = salesHistory;
+    st.occupiedTables = occupiedTables;
+    st.gastosTurno = gastosTurno;
+    st.anulacionesAudit = anulacionesAudit;
+  });
 }
 
-async function guardarBovedaCierresFirebase() {
+async function guardarBovedaCierresFirebase(nuevoCierreObj = null) {
   const shopId = infoClienteAbiertoDinamico?.id || infoClienteAbiertoDinamico?.user;
   if (!window.db || !shopId) return;
+  const docRef = window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_cierres");
   try {
-    await window.db.collection("tcl_custom_shop").doc(shopId + "_gourmet_cierres").set({
-      lista: bovedaCierresGourmet,
-      updatedAt: Date.now()
-    }, { merge: true });
+    if (nuevoCierreObj) {
+      await window.db.runTransaction(async (tx) => {
+        const snap = await tx.get(docRef);
+        const lista = (snap.exists && Array.isArray(snap.data().lista)) ? [...snap.data().lista] : [];
+        if (!lista.some(x => x.id === nuevoCierreObj.id)) lista.push(nuevoCierreObj);
+        tx.set(docRef, { lista, updatedAt: Date.now() }, { merge: true });
+        bovedaCierresGourmet = lista;
+      });
+    } else {
+      await docRef.set({ lista: bovedaCierresGourmet, updatedAt: Date.now() }, { merge: true });
+    }
   } catch(e) { console.error("Error guardando cierre Z:", e); }
 }
 
@@ -5380,25 +5629,115 @@ window.updateTicketUI = function() {
   if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
 };
 
+// === HOJA BLANCA UNIVERSAL PARA ESCRIBIR NOTAS ===
+window._hojaBlancaTargetInputId = '';
+window._hojaBlancaTargetPreviewId = '';
+
+window.abrirHojaBlancaEscribir = function(inputId, previewId, titulo) {
+  window._hojaBlancaTargetInputId = inputId;
+  window._hojaBlancaTargetPreviewId = previewId;
+  const inp = document.getElementById(inputId);
+  const ta = document.getElementById('textarea-hoja-blanca-escribir');
+  const tit = document.getElementById('lbl-hoja-blanca-titulo');
+  if (tit) tit.innerText = titulo || 'Escribir Nota';
+  if (ta) ta.value = inp ? inp.value : '';
+  const modal = document.getElementById('modal-hoja-blanca-escribir');
+  if (modal) {
+    modal.classList.remove('hidden');
+    setTimeout(() => { if (ta) ta.focus(); }, 100);
+  }
+};
+
+window.cerrarHojaBlancaEscribir = function() {
+  const modal = document.getElementById('modal-hoja-blanca-escribir');
+  if (modal) modal.classList.add('hidden');
+};
+
+window.limpiarHojaBlancaEscribir = function() {
+  const ta = document.getElementById('textarea-hoja-blanca-escribir');
+  if (ta) { ta.value = ''; ta.focus(); }
+};
+
+window.guardarHojaBlancaEscribir = function() {
+  const ta = document.getElementById('textarea-hoja-blanca-escribir');
+  const val = ta ? ta.value.trim() : '';
+  const inp = document.getElementById(window._hojaBlancaTargetInputId);
+  const prev = document.getElementById(window._hojaBlancaTargetPreviewId);
+  if (inp) inp.value = val;
+  if (prev) {
+    if (val) {
+      prev.innerText = val;
+      prev.className = 'block text-xs text-slate-900 font-bold break-words';
+    } else {
+      prev.innerText = 'Toca aquí para escribir indicaciones especiales...';
+      prev.className = 'block text-xs text-slate-500 font-medium break-words';
+    }
+  }
+  window.cerrarHojaBlancaEscribir();
+};
+
+function _setChipVisualRojo(btn, active) {
+  if (!btn) return;
+  const label = btn.getAttribute('data-chip') || btn.innerText.replace(/^✓\s*/, '').trim();
+  if (active) {
+    btn.className = 'px-3 py-1.5 rounded-xl bg-rose-600 text-white border border-rose-400 shadow-md transition-all font-black';
+    btn.innerText = `✓ ${label}`;
+  } else {
+    btn.className = 'px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 transition-all';
+    btn.innerText = label;
+  }
+}
+
+function _parseChipsAndFreeText(fullStr, knownChips) {
+  const raw = String(fullStr || '').trim();
+  if (!raw) return { chips: [], freeText: '' };
+  const parts = raw.split(',').map(s => s.trim()).filter(Boolean);
+  const chips = [];
+  const rest = [];
+  parts.forEach(p => {
+    const match = knownChips.find(c => c.toLowerCase() === p.toLowerCase());
+    if (match && !chips.includes(match)) chips.push(match);
+    else rest.push(p);
+  });
+  return { chips, freeText: rest.join(', ') };
+}
+
 // === CÁPSULA DE OBSERVACIONES PARA COCINA ===
 window.observacionGourmetTemporal = '';
+window.chipsObsCocina = [];
+const KNOWN_CHIPS_OBS = ['Sin cebolla', 'Sin salsas', 'Sin tomate', 'Bien cocido', 'Para llevar', 'Salsa aparte'];
+
 window.openModalObservacionesCocinaCapsula = function() {
+  const parsed = _parseChipsAndFreeText(window.observacionGourmetTemporal, KNOWN_CHIPS_OBS);
+  window.chipsObsCocina = parsed.chips;
   const inp = document.getElementById('input-observaciones-cocina-modal');
-  if (inp) inp.value = window.observacionGourmetTemporal || '';
+  const prev = document.getElementById('lbl-preview-obs-cocina');
+  if (inp) inp.value = parsed.freeText;
+  if (prev) {
+    prev.innerText = parsed.freeText || 'Toca aquí para escribir indicaciones para cocina o barra...';
+    prev.className = parsed.freeText ? 'block text-xs text-slate-900 font-bold break-words' : 'block text-xs text-slate-500 font-medium break-words';
+  }
+  document.querySelectorAll('#chips-container-obs-cocina button[data-chip]').forEach(btn => {
+    _setChipVisualRojo(btn, window.chipsObsCocina.includes(btn.getAttribute('data-chip')));
+  });
   const modal = document.getElementById('modal-observaciones-cocina');
   if (modal) modal.classList.remove('hidden');
 };
 
-window.agregarChipObservacionCocina = function(texto) {
-  const inp = document.getElementById('input-observaciones-cocina-modal');
-  if (!inp) return;
-  const cur = inp.value.trim();
-  inp.value = cur ? `${cur}, ${texto}` : texto;
+window.agregarChipObservacionCocina = function(texto, btnEl) {
+  const idx = window.chipsObsCocina.indexOf(texto);
+  if (idx >= 0) {
+    window.chipsObsCocina.splice(idx, 1);
+    _setChipVisualRojo(btnEl, false);
+  } else {
+    window.chipsObsCocina.push(texto);
+    _setChipVisualRojo(btnEl, true);
+  }
 };
 
 window.guardarObservacionCocinaModal = function() {
-  const inp = document.getElementById('input-observaciones-cocina-modal');
-  window.observacionGourmetTemporal = inp ? inp.value.trim() : '';
+  const freeText = document.getElementById('input-observaciones-cocina-modal')?.value.trim() || '';
+  window.observacionGourmetTemporal = [...window.chipsObsCocina, freeText].filter(Boolean).join(', ');
   const lblCapsula = document.getElementById('lbl-capsula-observaciones-texto');
   if (lblCapsula) {
     lblCapsula.innerText = window.observacionGourmetTemporal
@@ -5410,8 +5749,10 @@ window.guardarObservacionCocinaModal = function() {
 };
 
 window.limpiarObservacionCocinaModal = function() {
+  window.chipsObsCocina = [];
   const inp = document.getElementById('input-observaciones-cocina-modal');
   if (inp) inp.value = '';
+  document.querySelectorAll('#chips-container-obs-cocina button[data-chip]').forEach(btn => _setChipVisualRojo(btn, false));
   window.guardarObservacionCocinaModal();
 };
 
@@ -5445,7 +5786,7 @@ window.saveActiveOrderPending = async function(debeImprimir = false) {
   const { deliveryFee, discountUSD, totalUSD: totalOrdVal } = obtenerTotalesComandaActual();
   const keyId = (serviceType === 'mesa' && table) ? String(table) : (serviceType.toUpperCase() + '_' + Date.now());
 
-  occupiedTables[keyId] = {
+  const nuevaOrdenObj = {
     key: keyId,
     waiter: waiter,
     phone: phone,
@@ -5459,11 +5800,20 @@ window.saveActiveOrderPending = async function(debeImprimir = false) {
     observaciones: notasTexto,
     status: 'consumiendo',
     kitchenStatus: 'pendiente',
+    authorDevice: tclDeviceSessionId,
     createdAt: Date.now(),
     updatedAt: Date.now()
   };
+  occupiedTables[keyId] = nuevaOrdenObj;
 
-  await sincronizarEstadoComandasFirebase();
+  await window.mutarEstadoComandasAtomico(
+    (st) => {
+      const prev = st.occupiedTables[keyId];
+      if (prev && prev.createdAt) nuevaOrdenObj.createdAt = prev.createdAt;
+      st.occupiedTables[keyId] = nuevaOrdenObj;
+    },
+    (docRef) => docRef.set({ occupiedTables: { [keyId]: nuevaOrdenObj }, lastAuthor: tclDeviceSessionId, updatedAt: Date.now() }, { merge: true })
+  );
 
   if (debeImprimir) {
     const printArea = document.getElementById('contenedor-impresion-termica-fijo');
@@ -5804,11 +6154,23 @@ window.cobrarYCerrarComandaDirectoMesa = async function(keyOrNum, doPrint) {
   };
 
   salesHistory.push(saleObj);
-  await descontarStockProductosVendidos(saleObj.items);
   delete occupiedTables[keyStr];
   delete occupiedTables[keyOrNum];
+  await descontarStockProductosVendidos(saleObj.items);
 
-  await sincronizarEstadoComandasFirebase();
+  await window.mutarEstadoComandasAtomico(
+    (st) => {
+      if (!st.salesHistory.some(s => s.id === saleObj.id)) st.salesHistory.push(saleObj);
+      delete st.occupiedTables[keyStr];
+      delete st.occupiedTables[keyOrNum];
+    },
+    (docRef) => docRef.update({
+      salesHistory: firebase.firestore.FieldValue.arrayUnion(saleObj),
+      [`occupiedTables.${keyStr}`]: firebase.firestore.FieldValue.delete(),
+      lastAuthor: tclDeviceSessionId,
+      updatedAt: Date.now()
+    })
+  );
 
   const oldModal = document.getElementById('modal-detalle-mesa-activa');
   if (oldModal) oldModal.remove();
@@ -6100,11 +6462,11 @@ window.finalizeSale = async function() {
     else if (realPaidUSD > 0) netUSD = Math.max(0, realPaidUSD - diffUSD);
   }
 
-  if (table && occupiedTables[table]) delete occupiedTables[table];
-  if (window.comandaKeyEnProceso && occupiedTables[window.comandaKeyEnProceso]) {
-    delete occupiedTables[window.comandaKeyEnProceso];
-    window.comandaKeyEnProceso = null;
-  }
+  const keysALiberar = [];
+  if (table) keysALiberar.push(String(table));
+  if (window.comandaKeyEnProceso) keysALiberar.push(String(window.comandaKeyEnProceso));
+  keysALiberar.forEach(k => { if (occupiedTables[k]) delete occupiedTables[k]; });
+  window.comandaKeyEnProceso = null;
 
   const saleObj = {
     id: Date.now(),
@@ -6132,7 +6494,21 @@ window.finalizeSale = async function() {
 
   salesHistory.push(saleObj);
   await descontarStockProductosVendidos(saleObj.items);
-  await sincronizarEstadoComandasFirebase();
+  await window.mutarEstadoComandasAtomico(
+    (st) => {
+      if (!st.salesHistory.some(s => s.id === saleObj.id)) st.salesHistory.push(saleObj);
+      keysALiberar.forEach(k => { delete st.occupiedTables[k]; });
+    },
+    (docRef) => {
+      const patch = {
+        salesHistory: firebase.firestore.FieldValue.arrayUnion(saleObj),
+        lastAuthor: tclDeviceSessionId,
+        updatedAt: Date.now()
+      };
+      keysALiberar.forEach(k => { patch[`occupiedTables.${k}`] = firebase.firestore.FieldValue.delete(); });
+      return docRef.update(patch);
+    }
+  );
 
   const resumenPartes = [];
   if (netUSD > 0) resumenPartes.push(`💵 Efect. USD: $${window.formatearMontoUSD(netUSD)}`);
@@ -6150,8 +6526,19 @@ window.finalizeSale = async function() {
   switchMobileView('menu');
 };
 
-// === IMPRESIÓN CORPORATIVA PROFESIONAL (TICKET TÉRMICO Y HOJA BLANCA) ===
+// === IMPRESIÓN CORPORATIVA PROFESIONAL (TÉRMICA 58mm / 80mm Y HOJA CARTA / A4) ===
+window.obtenerFormatoImpresionGourmet = function() {
+  try { return localStorage.getItem('tcl_print_format') || '80MM'; } catch(e) { return '80MM'; }
+};
+
+window.guardarFormatoImpresionGourmet = function(fmt) {
+  const f = (fmt === '58MM' || fmt === 'A4') ? fmt : '80MM';
+  try { localStorage.setItem('tcl_print_format', f); } catch(e) {}
+  window.mostrarToastGourmet(`🖨️ Formato de impresión configurado: ${f === 'A4' ? 'Hoja Carta / A4' : 'Térmica ' + f}`);
+};
+
 window.generarHTMLTicketTermicoElegante = function(tituloHeader, waiter, tableStr, itemsArr, totalUSD, observacionesTexto) {
+  const fmt = window.obtenerFormatoImpresionGourmet();
   const conv = window.calcularMultimonedaUniversal(totalUSD);
   const bizName = document.getElementById('header-biz-name')?.innerText || 'RESTAURANTE GOURMET';
   const bizInfo = document.getElementById('header-biz-info')?.innerText || '';
@@ -6160,51 +6547,115 @@ window.generarHTMLTicketTermicoElegante = function(tituloHeader, waiter, tableSt
   const rawTable = String(tableStr || 'BARRA');
   const labelMesa = /^\d+$/.test(rawTable) ? `MESA N° ${rawTable}` : rawTable.toUpperCase();
 
+  if (fmt === 'A4') {
+    const rowsA4 = (itemsArr || []).map(t => `
+      <tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:8px 10px;font-weight:800;text-align:center;width:64px;">${t.qty}</td>
+        <td style="padding:8px 10px;font-weight:700;">${cleanHTMLInput(t.name)}${t.notaPlato ? `<div style="font-size:11px;color:#b45309;font-weight:700;margin-top:2px;">Nota: ${cleanHTMLInput(t.notaPlato)}</div>` : ''}</td>
+        <td style="padding:8px 10px;text-align:right;font-family:monospace;">$${window.formatearMontoUSD(t.price)}</td>
+        <td style="padding:8px 10px;text-align:right;font-weight:900;font-family:monospace;">$${window.formatearMontoUSD(t.price * t.qty)}</td>
+      </tr>
+    `).join('');
+
+    return `
+      <div style="width:100%;max-width:740px;margin:0 auto;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#0f172a;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #0f172a;padding-bottom:14px;margin-bottom:16px;">
+          <div>
+            <h1 style="margin:0;font-size:22px;font-weight:900;text-transform:uppercase;">${cleanHTMLInput(bizName)}</h1>
+            <p style="margin:4px 0 0;font-size:12px;color:#475569;font-weight:600;">${cleanHTMLInput(bizInfo)}</p>
+          </div>
+          <div style="text-align:right;">
+            <span style="display:inline-block;background:#0f172a;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;padding:4px 12px;border-radius:999px;text-transform:uppercase;">${cleanHTMLInput(tituloHeader)}</span>
+            <p style="margin:6px 0 0;font-size:11px;color:#334155;font-weight:700;">Fecha: ${fechaStr} • ${horaStr}</p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:12px;">
+          <div><span style="color:#64748b;font-weight:700;font-size:10px;text-transform:uppercase;display:block;">Ubicación / Servicio</span><strong style="font-size:14px;">${cleanHTMLInput(labelMesa)}</strong></div>
+          <div style="text-align:right;"><span style="color:#64748b;font-weight:700;font-size:10px;text-transform:uppercase;display:block;">Atendido por</span><strong style="font-size:14px;text-transform:uppercase;">${cleanHTMLInput(waiter)}</strong></div>
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:16px;">
+          <thead>
+            <tr style="background:#0f172a;color:#fff;text-align:left;font-size:10.5px;text-transform:uppercase;">
+              <th style="padding:8px 10px;text-align:center;">Cant.</th>
+              <th style="padding:8px 10px;">Descripción del Plato / Servicio</th>
+              <th style="padding:8px 10px;text-align:right;">P. Unit.</th>
+              <th style="padding:8px 10px;text-align:right;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>${rowsA4}</tbody>
+        </table>
+
+        ${observacionesTexto ? `<div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12px;"><strong>📝 OBSERVACIONES PARA COCINA / BARRA:</strong> ${cleanHTMLInput(observacionesTexto)}</div>` : ''}
+
+        <div style="display:flex;justify-content:flex-end;margin-bottom:18px;">
+          <div style="width:320px;background:#f1f5f9;border:2px solid #0f172a;border-radius:12px;padding:14px;font-family:monospace;">
+            <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;margin-bottom:6px;"><span>TOTAL USD:</span><span>$${window.formatearMontoUSD(conv.usd)}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:3px;"><span>PESOS COP:</span><span>${window.formatearMontoCOP(conv.cop)} COP</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#334155;"><span>BOLÍVARES:</span><span>${window.formatearMontoVES(conv.ves)} Bs</span></div>
+          </div>
+        </div>
+
+        <div style="text-align:center;font-size:10.5px;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:12px;line-height:1.5;">
+          <p style="margin:0;font-weight:800;color:#0f172a;">¡Gracias por su preferencia!</p>
+          <p style="margin:2px 0 0;">Documento de control interno de consumo sin valor fiscal.</p>
+          <p style="margin:2px 0 0;font-weight:700;">TCL Gourmet Máster 2026 • Tucocel C.A. (RIF J-31378837-6) • @PublionlineMK</p>
+        </div>
+      </div>
+    `;
+  }
+
+  const is58 = (fmt === '58MM');
+  const maxW = is58 ? '56mm' : '76mm';
+  const baseFont = is58 ? '10px' : '11.5px';
+  const titleSize = is58 ? '13px' : '15px';
+
   const rowsHtml = (itemsArr || []).map(t => `
-    <tr style="border-bottom:1px dashed #cbd5e1;">
-      <td style="padding:5px 2px;font-weight:800;width:36px;vertical-align:top;">${t.qty}x</td>
-      <td style="padding:5px 4px;font-weight:700;">${cleanHTMLInput(t.name)}${t.notaPlato ? `<div style="font-size:9.5px;color:#b45309;font-weight:800;margin-top:2px;">→ ${cleanHTMLInput(t.notaPlato)}</div>` : ''}</td>
-      <td style="padding:5px 2px;text-align:right;font-weight:800;font-family:monospace;vertical-align:top;">$${window.formatearMontoUSD(t.price * t.qty)}</td>
+    <tr style="border-bottom:1px dashed #94a3b8;">
+      <td style="padding:4px 2px;font-weight:900;width:28px;vertical-align:top;">${t.qty}x</td>
+      <td style="padding:4px 3px;font-weight:700;">${cleanHTMLInput(t.name)}${t.notaPlato ? `<div style="font-size:9px;color:#000;font-weight:800;margin-top:1px;">* ${cleanHTMLInput(t.notaPlato)}</div>` : ''}</td>
+      <td style="padding:4px 2px;text-align:right;font-weight:800;font-family:monospace;vertical-align:top;">$${window.formatearMontoUSD(t.price * t.qty)}</td>
     </tr>
   `).join('');
 
   return `
-    <div style="max-width:340px;margin:0 auto;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#0f172a;background:#fff;border:1.5px solid #0f172a;border-radius:12px;padding:16px;">
-      <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:10px;">
-        <div style="display:inline-block;background:#0f172a;color:#fff;font-size:9px;font-weight:900;letter-spacing:1.2px;padding:3px 10px;border-radius:999px;text-transform:uppercase;margin-bottom:6px;">${cleanHTMLInput(tituloHeader)}</div>
-        <h2 style="margin:0;font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:-0.3px;">${cleanHTMLInput(bizName)}</h2>
-        <p style="margin:4px 0 0;font-size:10px;color:#475569;font-weight:600;line-height:1.35;">${cleanHTMLInput(bizInfo)}</p>
+    <div style="width:${maxW};max-width:100%;margin:0 auto;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#000;background:#fff;padding:6px 4px;font-size:${baseFont};">
+      <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:6px;">
+        <div style="font-size:9px;font-weight:900;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:3px;">*** ${cleanHTMLInput(tituloHeader)} ***</div>
+        <h2 style="margin:0;font-size:${titleSize};font-weight:900;text-transform:uppercase;">${cleanHTMLInput(bizName)}</h2>
+        <p style="margin:2px 0 0;font-size:9px;font-weight:600;line-height:1.3;">${cleanHTMLInput(bizInfo)}</p>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin-bottom:10px;font-size:10px;">
-        <div><span style="color:#64748b;font-weight:700;display:block;font-size:8.5px;text-transform:uppercase;">Fecha y Hora</span><strong>${fechaStr} ${horaStr}</strong></div>
-        <div style="text-align:right;"><span style="color:#64748b;font-weight:700;display:block;font-size:8.5px;text-transform:uppercase;">Ubicación</span><strong>${cleanHTMLInput(labelMesa)}</strong></div>
-        <div style="grid-column:span 2;border-top:1px solid #e2e8f0;padding-top:4px;"><span style="color:#64748b;font-weight:700;font-size:8.5px;text-transform:uppercase;">Atendido por: </span><strong style="text-transform:uppercase;">${cleanHTMLInput(waiter)}</strong></div>
+      <div style="border-bottom:1px dashed #000;padding-bottom:5px;margin-bottom:6px;font-size:9.5px;line-height:1.4;">
+        <div><strong>FECHA:</strong> ${fechaStr} ${horaStr}</div>
+        <div><strong>UBICACIÓN:</strong> ${cleanHTMLInput(labelMesa)}</div>
+        <div><strong>ATENDIDO:</strong> ${cleanHTMLInput(waiter).toUpperCase()}</div>
       </div>
 
-      <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;">
+      <table style="width:100%;border-collapse:collapse;font-size:${baseFont};margin-bottom:6px;">
         <thead>
-          <tr style="border-bottom:1.5px solid #0f172a;text-align:left;font-size:9px;text-transform:uppercase;color:#475569;">
-            <th style="padding:4px 2px;">Cant</th>
-            <th style="padding:4px 4px;">Descripción</th>
-            <th style="padding:4px 2px;text-align:right;">Subtotal</th>
+          <tr style="border-bottom:1.5px solid #000;text-align:left;font-size:9px;text-transform:uppercase;">
+            <th style="padding:3px 2px;">Cant</th>
+            <th style="padding:3px 3px;">Plato</th>
+            <th style="padding:3px 2px;text-align:right;">Total</th>
           </tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
       </table>
 
-      ${observacionesTexto ? `<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:7px 9px;margin-bottom:10px;font-size:10px;"><strong>📝 NOTA COCINA:</strong> ${cleanHTMLInput(observacionesTexto)}</div>` : ''}
+      ${observacionesTexto ? `<div style="border:1.5px solid #000;padding:5px;margin-bottom:6px;font-size:9.5px;"><strong>NOTA COCINA:</strong> ${cleanHTMLInput(observacionesTexto)}</div>` : ''}
 
-      <div style="background:#f1f5f9;border:1.5px solid #0f172a;border-radius:10px;padding:10px;font-family:monospace;margin-bottom:10px;">
-        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:900;margin-bottom:4px;"><span>TOTAL USD:</span><span>$${window.formatearMontoUSD(conv.usd)}</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#334155;"><span>PESOS COP:</span><span>${window.formatearMontoCOP(conv.cop)} COP</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#334155;"><span>BOLÍVARES:</span><span>${window.formatearMontoVES(conv.ves)} Bs</span></div>
+      <div style="border-top:2px solid #000;border-bottom:2px solid #000;padding:6px 2px;font-family:monospace;margin-bottom:6px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900;"><span>TOTAL USD:</span><span>$${window.formatearMontoUSD(conv.usd)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;"><span>PESOS COP:</span><span>${window.formatearMontoCOP(conv.cop)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;"><span>BOLÍVARES:</span><span>${window.formatearMontoVES(conv.ves)} Bs</span></div>
       </div>
 
-      <div style="text-align:center;font-size:9px;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:8px;line-height:1.4;">
-        <p style="margin:0;font-weight:800;color:#0f172a;">¡Gracias por su preferencia!</p>
-        <p style="margin:2px 0 0;">Documento de control interno sin valor fiscal.</p>
-        <p style="margin:2px 0 0;font-weight:700;">TCL Gourmet Máster • Tucocel C.A. RIF J-31378837-6</p>
+      <div style="text-align:center;font-size:8.5px;line-height:1.35;">
+        <p style="margin:0;font-weight:800;">¡Gracias por su preferencia!</p>
+        <p style="margin:2px 0 0;">Control interno sin valor fiscal.</p>
+        <p style="margin:2px 0 0;font-weight:700;">TCL Gourmet • Tucocel C.A.</p>
       </div>
     </div>
   `;
@@ -6449,19 +6900,23 @@ window.agregarGastoTurnoGourmet = async function() {
   if (!desc || monto <= 0) {
     return window.mostrarToastGourmet("⚠️ Escriba el concepto y un monto mayor a 0.");
   }
-  gastosTurno.push({
+  const nuevoGasto = {
     id: 'GAS_' + Date.now(),
     desc: desc.toUpperCase(),
     moneda,
     monto,
     hora: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     cierreZId: null
-  });
+  };
+  gastosTurno.push(nuevoGasto);
   if (descEl) descEl.value = '';
   if (montoEl) montoEl.value = '';
   renderizarListaGastosTurnoUI();
   window.checkCashDiscrepancy();
-  await sincronizarEstadoComandasFirebase();
+  await window.mutarEstadoComandasAtomico(
+    (st) => { if (!st.gastosTurno.some(g => g.id === nuevoGasto.id)) st.gastosTurno.push(nuevoGasto); },
+    (docRef) => docRef.update({ gastosTurno: firebase.firestore.FieldValue.arrayUnion(nuevoGasto), updatedAt: Date.now() })
+  );
   window.mostrarToastGourmet("✅ Gasto del turno registrado y descontado de caja.");
 };
 
@@ -6469,7 +6924,9 @@ window.eliminarGastoTurnoGourmet = async function(gastoId) {
   gastosTurno = gastosTurno.filter(g => String(g.id) !== String(gastoId));
   renderizarListaGastosTurnoUI();
   window.checkCashDiscrepancy();
-  await sincronizarEstadoComandasFirebase();
+  await window.mutarEstadoComandasAtomico(
+    (st) => { st.gastosTurno = st.gastosTurno.filter(g => String(g.id) !== String(gastoId)); }
+  );
   window.mostrarToastGourmet("🗑️ Gasto eliminado.");
 };
 
@@ -6650,13 +7107,13 @@ window.resetShiftDay = async function() {
   const motivoDescuadre = document.getElementById('cash-discrepancy-reason')?.value.trim() || '';
   const corteZId = 'CORTE_Z_' + Date.now();
 
-  salesHistory.forEach(s => { if (!s.cierreZId) s.cierreZId = corteZId; });
-  gastosTurno.forEach(g => { if (!g.cierreZId) g.cierreZId = corteZId; });
+  const sealedSaleIds = new Set(activeSales.map(s => String(s.id)));
+  const sealedGastoIds = new Set(activeGastos.map(g => String(g.id)));
 
   const dNow = new Date();
   const isoDate = `${dNow.getFullYear()}-${String(dNow.getMonth()+1).padStart(2,'0')}-${String(dNow.getDate()).padStart(2,'0')}`;
 
-  bovedaCierresGourmet.push({
+  const nuevoCierreObj = {
     id: corteZId,
     isoDate,
     timestamp: Date.now(),
@@ -6674,15 +7131,25 @@ window.resetShiftDay = async function() {
     motivoDescuadre: motivoDescuadre,
     ventasCount: activeSales.length,
     salesSnapshot: JSON.parse(JSON.stringify(activeSales))
-  });
+  };
+
+  bovedaCierresGourmet.push(nuevoCierreObj);
 
   if (document.getElementById('cash-discrepancy-reason')) document.getElementById('cash-discrepancy-reason').value = '';
   if (document.getElementById('cash-counted-usd')) document.getElementById('cash-counted-usd').value = '';
   if (document.getElementById('cash-counted-cop')) document.getElementById('cash-counted-cop').value = '';
   if (document.getElementById('cash-counted-ves')) document.getElementById('cash-counted-ves').value = '';
 
-  await sincronizarEstadoComandasFirebase();
-  await guardarBovedaCierresFirebase();
+  // 1. Archivar el Corte Z de forma atómica en _gourmet_cierres
+  await guardarBovedaCierresFirebase(nuevoCierreObj);
+
+  // 2. Purgar solo las ventas y gastos ya sellados del documento activo para mantenerlo ultra-rápido
+  salesHistory = salesHistory.filter(s => !sealedSaleIds.has(String(s.id)));
+  gastosTurno = gastosTurno.filter(g => !sealedGastoIds.has(String(g.id)));
+  await window.mutarEstadoComandasAtomico((st) => {
+    st.salesHistory = st.salesHistory.filter(s => !sealedSaleIds.has(String(s.id)));
+    st.gastosTurno = st.gastosTurno.filter(g => !sealedGastoIds.has(String(g.id)));
+  });
 
   window.mostrarToastGourmet(`✅ CORTE Z SELLADO EXITOSAMENTE.\nComandas: ${activeSales.length} • Total: $${window.formatearMontoUSD(res.totalUSD)} USD`, 'success', 4500);
   window.closeShiftModal();
@@ -7512,7 +7979,7 @@ async function iniciarModoVitrinaPublica(userSlug) {
   const shopId = vitrinaShopObj.id || vitrinaShopObj.user || userSlug;
 
   if (window.db) {
-    window.db.collection("tcl_custom_shop").doc(shopId + "_gourmet_menu").onSnapshot(snap => {
+    window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_menu").onSnapshot(snap => {
       if (snap.exists) {
         const d = snap.data();
         if (Array.isArray(d.menu)) menu = d.menu;
@@ -7631,7 +8098,13 @@ window.setCategoriaVitrina = function(cat) {
 window.abrirModalItemVitrina = function(id) {
   const item = menu.find(m => String(m.id) === String(id));
   if (!item) return;
-  vitrinaItemEnConfig = { item, qty: 1, extrasSeleccionados: [] };
+  vitrinaItemEnConfig = { item, qty: 1, extrasSeleccionados: [], chipsSeleccionados: [] };
+  document.querySelectorAll('#chips-container-vitrina-nota button[data-chip]').forEach(btn => _setChipVisualRojo(btn, false));
+  const prevV = document.getElementById('lbl-preview-vitrina-nota');
+  if (prevV) {
+    prevV.innerText = 'Toca aquí para escribir otra indicación (ej: sin salsa de ajo)...';
+    prevV.className = 'block text-xs text-slate-500 font-medium break-words';
+  }
 
   document.getElementById('vitrina-cfg-titulo').innerText = item.name;
   document.getElementById('vitrina-cfg-desc').innerText = item.desc || '';
@@ -7691,11 +8164,17 @@ window.toggleExtraVitrina = function(extraId, checked) {
   actualizarSubtotalConfigVitrina();
 };
 
-window.toggleChipNotaVitrina = function(texto) {
-  const inp = document.getElementById('vitrina-cfg-nota');
-  if (!inp) return;
-  const cur = inp.value.trim();
-  inp.value = cur ? `${cur}, ${texto}` : texto;
+window.toggleChipNotaVitrina = function(texto, btnEl) {
+  if (!vitrinaItemEnConfig) return;
+  if (!Array.isArray(vitrinaItemEnConfig.chipsSeleccionados)) vitrinaItemEnConfig.chipsSeleccionados = [];
+  const idx = vitrinaItemEnConfig.chipsSeleccionados.indexOf(texto);
+  if (idx >= 0) {
+    vitrinaItemEnConfig.chipsSeleccionados.splice(idx, 1);
+    _setChipVisualRojo(btnEl, false);
+  } else {
+    vitrinaItemEnConfig.chipsSeleccionados.push(texto);
+    _setChipVisualRojo(btnEl, true);
+  }
 };
 
 function actualizarSubtotalConfigVitrina() {
@@ -7710,9 +8189,11 @@ window.confirmarAgregarItemCarritoVitrina = function() {
   if (!vitrinaItemEnConfig) return;
   const base = vitrinaItemEnConfig.item;
   const extras = vitrinaItemEnConfig.extrasSeleccionados;
-  const nota = document.getElementById('vitrina-cfg-nota')?.value.trim() || '';
+  const chips = Array.isArray(vitrinaItemEnConfig.chipsSeleccionados) ? vitrinaItemEnConfig.chipsSeleccionados : [];
+  const notaLibre = document.getElementById('vitrina-cfg-nota')?.value.trim() || '';
   const extrasNames = extras.map(e => `+ ${e.name}`).join(', ');
-  const fullDesc = [extrasNames, nota].filter(Boolean).join(' | ');
+  const notasCombinadas = [...chips, notaLibre].filter(Boolean).join(', ');
+  const fullDesc = [extrasNames, notasCombinadas].filter(Boolean).join(' | ');
   const unitPrice = (Number(base.price) || 0) + extras.reduce((s, e) => s + (Number(e.price) || 0), 0);
 
   vitrinaCart.push({
@@ -7929,22 +8410,22 @@ window.enviarPedidoDesdeVitrina = async function() {
 
   try {
     if (window.db) {
-      // 1. Leer estado actual de occupiedTables para no pisar otras mesas
-      const salesRef = window.db.collection("tcl_custom_shop").doc(shopId + "_gourmet_sales");
-      const snap = await salesRef.get();
-      const currentOccupied = (snap.exists && snap.data().occupiedTables) ? snap.data().occupiedTables : {};
-
-      // Si la mesa ya tenía ítems previos, combinarlos
-      if (vitrinaModoPedido === 'mesa' && currentOccupied[occupiedKey] && Array.isArray(currentOccupied[occupiedKey].items)) {
-        orderPayload.items = [...currentOccupied[occupiedKey].items, ...orderPayload.items];
-        orderPayload.totalUSD = orderPayload.items.reduce((s, it) => s + (it.price * it.qty), 0);
-      }
-      currentOccupied[occupiedKey] = orderPayload;
-
-      await salesRef.set({ occupiedTables: currentOccupied, updatedAt: Date.now() }, { merge: true });
+      // 1. Transacción atómica en occupiedTables para jamás sobrescribir a otros meseros
+      const salesRef = window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_sales");
+      await window.db.runTransaction(async (tx) => {
+        const snap = await tx.get(salesRef);
+        const currentOccupied = (snap.exists && snap.data().occupiedTables) ? { ...snap.data().occupiedTables } : {};
+        const mergedPayload = { ...orderPayload };
+        if (vitrinaModoPedido === 'mesa' && currentOccupied[occupiedKey] && Array.isArray(currentOccupied[occupiedKey].items)) {
+          mergedPayload.items = [...currentOccupied[occupiedKey].items, ...mergedPayload.items];
+          mergedPayload.totalUSD = mergedPayload.items.reduce((s, it) => s + (it.price * it.qty), 0);
+        }
+        currentOccupied[occupiedKey] = mergedPayload;
+        tx.set(salesRef, { occupiedTables: currentOccupied, updatedAt: Date.now() }, { merge: true });
+      });
 
       // 2. Disparar notificación en vivo a Caja y dispositivos conectados
-      await window.db.collection("tcl_custom_shop").doc(shopId + "_vitrina_pedidos").set({
+      await window.db.collection("tcl_gourmet_shops").doc(shopId + "_vitrina_pedidos").set({
         ultimoPedido: {
           id: 'PED_' + Date.now(),
           tipo: vitrinaModoPedido,
@@ -8563,22 +9044,46 @@ window.abrirModalNotaPlatoIndividual = function(idx) {
   indicePlatoNotaPOS = idx;
   const lbl = document.getElementById('lbl-nota-plato-pos-nombre');
   const inp = document.getElementById('input-nota-plato-pos-txt');
+  const prev = document.getElementById('lbl-preview-nota-plato-pos');
+  const knownPOS = ['Sin cebolla', 'Sin salsas', 'Sin tomate', 'Término medio', 'Bien cocido', 'Para llevar'];
+  const parsed = _parseChipsAndFreeText(item.notaPlato || '', knownPOS);
+  window.chipsNotaPlatoPOS = parsed.chips;
   if (lbl) lbl.innerText = `${item.qty}x ${item.name}`;
-  if (inp) inp.value = item.notaPlato || '';
+  if (inp) inp.value = parsed.freeText;
+  if (prev) {
+    prev.innerText = parsed.freeText || 'Toca aquí para escribir indicaciones especiales...';
+    prev.className = parsed.freeText ? 'block text-xs text-slate-900 font-bold break-words' : 'block text-xs text-slate-500 font-medium break-words';
+  }
+  document.querySelectorAll('#chips-container-nota-plato-pos button[data-chip]').forEach(btn => {
+    _setChipVisualRojo(btn, window.chipsNotaPlatoPOS.includes(btn.getAttribute('data-chip')));
+  });
   document.getElementById('modal-nota-plato-pos').classList.remove('hidden');
 };
 
-window.agregarChipNotaPlatoIndividual = function(txt) {
+window.chipsNotaPlatoPOS = [];
+window.agregarChipNotaPlatoIndividual = function(txt, btnEl) {
+  const idx = window.chipsNotaPlatoPOS.indexOf(txt);
+  if (idx >= 0) {
+    window.chipsNotaPlatoPOS.splice(idx, 1);
+    _setChipVisualRojo(btnEl, false);
+  } else {
+    window.chipsNotaPlatoPOS.push(txt);
+    _setChipVisualRojo(btnEl, true);
+  }
+};
+
+window.limpiarNotaPlatoIndividualPOS = function() {
+  window.chipsNotaPlatoPOS = [];
   const inp = document.getElementById('input-nota-plato-pos-txt');
-  if (!inp) return;
-  const cur = inp.value.trim();
-  inp.value = cur ? `${cur}, ${txt}` : txt;
+  if (inp) inp.value = '';
+  document.querySelectorAll('#chips-container-nota-plato-pos button[data-chip]').forEach(btn => _setChipVisualRojo(btn, false));
+  window.guardarNotaPlatoIndividualPOS();
 };
 
 window.guardarNotaPlatoIndividualPOS = function() {
   if (indicePlatoNotaPOS >= 0 && ticket[indicePlatoNotaPOS]) {
-    const val = document.getElementById('input-nota-plato-pos-txt')?.value.trim() || '';
-    ticket[indicePlatoNotaPOS].notaPlato = val;
+    const freeText = document.getElementById('input-nota-plato-pos-txt')?.value.trim() || '';
+    ticket[indicePlatoNotaPOS].notaPlato = [...window.chipsNotaPlatoPOS, freeText].filter(Boolean).join(', ');
     updateTicketUI();
   }
   document.getElementById('modal-nota-plato-pos').classList.add('hidden');
@@ -8726,7 +9231,15 @@ window.cambiarEstadoCocinaKDS = async function(keyStr, nuevoEstado) {
   if (!occ) return;
   occ.kitchenStatus = nuevoEstado;
   occ.updatedAt = Date.now();
-  await sincronizarEstadoComandasFirebase();
+  await window.mutarEstadoComandasAtomico(
+    (st) => {
+      if (st.occupiedTables[keyStr]) {
+        st.occupiedTables[keyStr].kitchenStatus = nuevoEstado;
+        st.occupiedTables[keyStr].updatedAt = Date.now();
+      }
+    },
+    (docRef) => docRef.update({ [`occupiedTables.${keyStr}.kitchenStatus`]: nuevoEstado, updatedAt: Date.now() })
+  );
   window.actualizarBadgeKDS();
   window.renderizarPantallaCocinaKDS();
   if (nuevoEstado === 'listo') {
@@ -8845,9 +9358,125 @@ window.actualizarResumenNegocioHoy = function() {
   if (elC) elC.innerText = `${ventasActivas.length} venta${ventasActivas.length === 1 ? '' : 's'} · ${mesasAbiertas} mesa${mesasAbiertas === 1 ? '' : 's'} abierta${mesasAbiertas === 1 ? '' : 's'}`;
 };
 
+
+// === MOTOR PWA: ÍCONO OFICIAL PERSONALIZADO + INSTALACIÓN EN PANTALLA PRINCIPAL ===
+window.tclDeferredInstallPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  window.tclDeferredInstallPrompt = e;
+});
+
+window.instalarAppEnPantallaPrincipal = async function() {
+  if (window.tclDeferredInstallPrompt) {
+    try {
+      window.tclDeferredInstallPrompt.prompt();
+      const choice = await window.tclDeferredInstallPrompt.userChoice;
+      window.tclDeferredInstallPrompt = null;
+      if (choice && choice.outcome === 'accepted') {
+        window.mostrarToastGourmet("✅ ¡TCL Gourmet instalado en tu pantalla principal!");
+      }
+      return;
+    } catch(e) {}
+  }
+  const modal = document.getElementById('modal-instalar-pwa-guia');
+  if (modal) modal.classList.remove('hidden');
+};
+
+window.inicializarIconoYManifiestoPWAGourmet = function() {
+  try {
+    function crearIconoPNG(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const r = size * 0.22;
+
+      // Fondo degradado verde esmeralda corporativo
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#059669');
+      grad.addColorStop(1, '#0f172a');
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.arcTo(size, 0, size, size, r);
+      ctx.arcTo(size, size, 0, size, r);
+      ctx.arcTo(0, size, 0, 0, r);
+      ctx.arcTo(0, 0, size, 0, r);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Borde interior sutil
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = Math.max(2, size * 0.025);
+      ctx.stroke();
+
+      // Emblema TCL Gourmet
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `900 ${Math.round(size * 0.28)}px Arial, sans-serif`;
+      ctx.fillText('TCL', size / 2, size * 0.41);
+
+      ctx.fillStyle = '#fde68a';
+      ctx.font = `800 ${Math.round(size * 0.135)}px Arial, sans-serif`;
+      ctx.fillText('GOURMET', size / 2, size * 0.67);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    const icon192 = crearIconoPNG(192);
+    const icon512 = crearIconoPNG(512);
+
+    // En GitHub Pages / HTTPS usa manifest.json + sw.js nativos para instalación 1-toque.
+    // En archivo local (file://) usa el ícono y manifiesto dinámico como respaldo.
+    if (window.location.protocol === 'https:' || window.location.hostname === 'localhost') {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    } else {
+      const fav = document.getElementById('tcl-dynamic-favicon');
+      const apple = document.getElementById('tcl-dynamic-apple-icon');
+      if (fav) fav.href = icon192;
+      if (apple) apple.href = icon192;
+
+      const manifestObj = {
+        name: "TCL Gourmet Máster",
+        short_name: "TCL Gourmet",
+        description: "Comandas Digitales, Mesas, Cocina KDS y Vitrina Gastronómica",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#020617",
+        theme_color: "#059669",
+        icons: [
+          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manLink = document.getElementById('tcl-dynamic-manifest');
+      if (manLink) manLink.href = URL.createObjectURL(blob);
+    }
+  } catch(e) {}
+};
+
+window.addEventListener('online', () => {
+  window.actualizarIndicadorConexionGourmet('online');
+  window.mostrarToastGourmet("🟢 Conexión restablecida. Datos sincronizados en la nube.");
+});
+window.addEventListener('offline', () => {
+  window.actualizarIndicadorConexionGourmet('offline');
+  window.mostrarToastGourmet("🔴 Sin internet. Los pedidos se guardarán en cola y se sincronizarán al volver la señal.", 'warning', 5000);
+});
+
 // === ENRUTADOR DE URL AL CARGAR (?ver=... / ?user=...) ===
 window.addEventListener('DOMContentLoaded', async function() {
   try { window.aplicarTemaUIGourmet(localStorage.getItem('tcl_tema_ui') || 'claro'); } catch(e) {}
+  try { window.inicializarIconoYManifiestoPWAGourmet(); } catch(e) {}
+  try {
+    const selFmt = document.getElementById('cfg-formato-impresion-gourmet');
+    if (selFmt) selFmt.value = window.obtenerFormatoImpresionGourmet();
+  } catch(e) {}
   renderMenu();
   window.actualizarResumenNegocioHoy();
   updateTicketUI();
