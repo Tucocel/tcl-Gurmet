@@ -2,7 +2,7 @@
 <html lang="es"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TCL GOURMET MÁSTER — Comandas Digitales 2026</title>
+    <title>TCL Gourmet Máster</title>
     
     <!-- METADATOS CORPORATIVOS PARA WHATSAPP (OPEN GRAPH) -->
     <meta property="og:title" content="🍽️ Descubra TCL Gourmet Máster — Comandas Digitales 2026">
@@ -2170,8 +2170,11 @@
                         TCL GOURMET MÁSTER <span class="text-amber-400">🔒</span>
                     </h1>
                 </div>
-                <div class="flex items-center gap-2 w-full sm:w-auto">
-                    <button onclick="window.abrirModalCrearPerfil()" class="btn-action-primary px-5 py-3 text-xs flex items-center justify-center gap-2 shadow-lg w-full sm:w-auto">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
+                    <button type="button" onclick="window.instalarAppEnPantallaPrincipal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all flex-1 sm:flex-none whitespace-nowrap">
+                        <i class="fa-solid fa-mobile-screen-button text-sm"></i> <span>Instalar App</span>
+                    </button>
+                    <button onclick="window.abrirModalCrearPerfil()" class="btn-action-primary px-5 py-3 text-xs flex items-center justify-center gap-2 shadow-lg flex-1 sm:flex-none whitespace-nowrap">
                         <i class="fa-solid fa-plus text-sm"></i> <span>Registrar Nueva Sucursal</span>
                     </button>
                 </div>
@@ -9432,7 +9435,7 @@ window.inicializarIconoYManifiestoPWAGourmet = function() {
     // En archivo local (file://) usa el ícono y manifiesto dinámico como respaldo.
     if (window.location.protocol === 'https:' || window.location.hostname === 'localhost') {
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       }
     } else {
       const fav = document.getElementById('tcl-dynamic-favicon');
