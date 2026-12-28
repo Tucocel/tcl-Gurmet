@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es"><head>
     <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TCL Gourmet Máster</title>
     
@@ -273,15 +276,71 @@
         body.tcl-tema-claro #btn-rol-activo-gourmet i {
             color: #b45309 !important;
         }
-        body.tcl-tema-claro #gourmet-panel-dias-conteo {
+        /* Semáforo de licencia 100% legible en Tema Claro */
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-ok {
+            background: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+        }
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-ok #gourmet-panel-dias-conteo,
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-ok #gourmet-panel-vence-fecha {
+            color: #065f46 !important;
+        }
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-ok i {
+            color: #059669 !important;
+        }
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-warn {
+            background: #fffbeb !important;
+            border-color: #f59e0b !important;
             color: #92400e !important;
         }
-        body.tcl-tema-claro #vista-entorno-gourmet header div.border-amber-500\/35 {
-            background: #fffbeb !important;
-            border-color: #fcd34d !important;
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-warn #gourmet-panel-dias-conteo,
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-warn #gourmet-panel-vence-fecha {
+            color: #92400e !important;
         }
-        body.tcl-tema-claro #vista-entorno-gourmet header div.border-amber-500\/35 i {
-            color: #b45309 !important;
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-warn i {
+            color: #d97706 !important;
+        }
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-crit {
+            background: #fef2f2 !important;
+            border-color: #ef4444 !important;
+            color: #b91c1c !important;
+        }
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-crit #gourmet-panel-dias-conteo,
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-crit #gourmet-panel-vence-fecha {
+            color: #b91c1c !important;
+        }
+        body.tcl-tema-claro #box-semaforo-licencia-gourmet.lic-estado-crit i {
+            color: #dc2626 !important;
+        }
+        /* Contraste mejorado en Panel Máster (Invitación 7 días y Salir) */
+        body.tcl-tema-claro #vista-master-admin .master-inv-7d-box {
+            background: #fffbeb !important;
+            border-color: #f59e0b !important;
+        }
+        body.tcl-tema-claro #vista-master-admin .master-inv-7d-btn,
+        body.tcl-tema-claro #vista-master-admin .master-inv-7d-btn span,
+        body.tcl-tema-claro #vista-master-admin .master-inv-7d-btn i {
+            color: #92400e !important;
+        }
+        body.tcl-tema-claro #vista-master-admin .master-inv-7d-edit {
+            background: #fef3c7 !important;
+            border-color: #fcd34d !important;
+            color: #78350f !important;
+        }
+        body.tcl-tema-claro #vista-master-admin .master-btn-salir {
+            background: #fef2f2 !important;
+            border-color: #fca5a5 !important;
+            color: #b91c1c !important;
+        }
+        /* Tarjetas sin foto en Vitrina Pública (Tema Claro) */
+        body.tcl-tema-claro #vitrina-productos-grid .vitrina-no-photo-box {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 55%, #eff6ff 100%) !important;
+            border-color: #e2e8f0 !important;
+            color: #059669 !important;
+        }
+        body.tcl-tema-claro #vitrina-productos-grid .vitrina-no-photo-box span {
+            color: #047857 !important;
         }
         body.tcl-tema-claro #btn-toggle-tema-ui,
         body.tcl-tema-claro #vista-entorno-gourmet header button[onclick*="ejecutarBotonSalidaInteligente"] {
@@ -923,6 +982,42 @@
             background: #059669 !important;
             border-color: #047857 !important;
             color: #ffffff !important;
+        }
+
+        /* ANIMACIÓN CTA 7 DÍAS GRATIS */
+        @keyframes tclPulseGlowCard {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35), 0 8px 20px -4px rgba(16, 185, 129, 0.22); border-color: #34d399; }
+            50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.14), 0 10px 24px -4px rgba(16, 185, 129, 0.42); border-color: #059669; }
+        }
+        @keyframes tclShimmerSweep {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            55%, 100% { transform: translateX(260%) skewX(-20deg); }
+        }
+        .tcl-cta-demo-card { animation: tclPulseGlowCard 2.4s ease-in-out infinite; }
+        .tcl-btn-shimmer { position: relative; overflow: hidden; }
+        .tcl-btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+            animation: tclShimmerSweep 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        body.tcl-tema-claro #vista-master-admin .master-toolbar-btn-white,
+        body.tcl-tema-claro #vista-master-admin .master-toolbar-btn-white span,
+        body.tcl-tema-claro #vista-master-admin .master-toolbar-btn-white i {
+            color: #ffffff !important;
+        }
+        body.tcl-tema-claro #card-novedades-sistema-gourmet {
+            background: #eef2ff !important;
+            border-color: #818cf8 !important;
+            color: #1e1b4b !important;
+        }
+        body.tcl-tema-claro #card-novedades-sistema-gourmet #lbl-contenido-novedades-gourmet {
+            background: #ffffff !important;
+            border-color: #c7d2fe !important;
+            color: #1e293b !important;
         }
     </style>
 
@@ -1947,9 +2042,30 @@
                         <input type="text" id="cli-input-dir" required placeholder="Ej: Cordero, Municipio Cárdenas, Estado Táchira..." class="input-dark text-slate-100 font-bold">
                     </div>
 
-                    <div class="space-y-2 pt-2 bg-slate-950 p-3 rounded-xl border border-slate-800">
-                        <label class="text-[9px] text-purple-400 uppercase ml-1 block tracking-wider"><i class="fa-solid fa-camera"></i> Adjuntar Soporte Digital de Identidad (Foto de Cédula del Dueño/Representante Legal) *</label>
-                        <input type="file" id="cli-file-cedula" accept="image/*" required class="w-full text-slate-400 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-purple-600/10 file:text-purple-400 file:cursor-pointer">
+                    <div class="bg-slate-950/90 p-4 rounded-2xl border border-purple-500/40 space-y-3 shadow-inner">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <label class="text-[10px] text-amber-400 uppercase font-black tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-signature text-sm"></i> Firma Digital del Representante Legal / Titular
+                            </label>
+                            <span class="text-[9px] text-emerald-400 font-mono uppercase font-black bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">Sin Subir Fotos</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[9px] text-purple-300 uppercase ml-1 block mb-1">Nombre y Apellido Completo (Firma) *</label>
+                                <input type="text" id="cli-input-firma-nombre" required placeholder="Ej: Juan Carlos Pérez" class="input-dark text-white uppercase">
+                            </div>
+                            <div>
+                                <label class="text-[9px] text-purple-300 uppercase ml-1 block mb-1">N° Cédula del Firmante *</label>
+                                <input type="text" id="cli-input-firma-cedula" required placeholder="Ej: V-19.664.983" class="input-dark font-mono text-white">
+                            </div>
+                        </div>
+                        <label class="flex items-start gap-2.5 bg-slate-900/90 p-3 rounded-xl border border-slate-800 cursor-pointer">
+                            <input type="checkbox" id="cli-chk-acepto-contrato" required class="mt-0.5 w-4 h-4 accent-purple-500 rounded shrink-0">
+                            <span class="text-[10px] text-slate-300 font-medium leading-relaxed text-justify">
+                                Declaro bajo fe de juramento que los datos suministrados son verdaderos y <strong class="text-white">acepto formalmente todas las cláusulas del presente Contrato de Licencia Gourmet</strong>, reconociendo que la plataforma emite exclusivamente comandas y comprobantes internos no fiscales.
+                            </span>
+                        </label>
+                        <input type="file" id="cli-file-cedula" accept="image/*" class="hidden">
                     </div>
                 </div>
 
@@ -2056,11 +2172,19 @@
     <div id="modal-sub-lista-comercios" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 p-2 sm:p-4 flex items-center justify-center hidden">
         <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col">
             <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex justify-between items-center text-white font-bold text-xs uppercase tracking-wider shrink-0">
-                <span><i class="fa-solid fa-store text-blue-400 mr-1"></i> Base de Clientes Suscritos</span>
+                <span id="lbl-titulo-modal-comercios-master"><i class="fa-solid fa-store text-blue-400 mr-1"></i> Base de Restaurantes Activos</span>
                 <button onclick="document.getElementById('modal-sub-lista-comercios').classList.add('hidden')" class="text-slate-400 hover:text-white bg-slate-950 border border-slate-800 w-7 h-7 rounded-xl flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
             </div>
+            <div class="px-4 py-2 bg-slate-950 border-b border-slate-800 grid grid-cols-2 gap-2 shrink-0 text-[10.5px] font-black uppercase">
+                <button type="button" id="btn-tab-cli-activos" onclick="window.cambiarTabClientesMaster('ACTIVOS')" class="py-2 rounded-xl bg-emerald-600 text-white shadow flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-store"></i> Activos (<span id="cnt-tab-cli-activos">0</span>)
+                </button>
+                <button type="button" id="btn-tab-cli-inactivos" onclick="window.cambiarTabClientesMaster('INACTIVOS')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-box-archive text-rose-400"></i> Bóveda Inactivos (<span id="cnt-tab-cli-inactivos">0</span>)
+                </button>
+            </div>
             <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 shrink-0">
-                <input type="text" id="input-buscar-cliente-master" onkeyup="window.renderizarGridClientesMasterFiltrado()" placeholder="🔍 Buscar por Empresa, Usuario ID, RIF o Promotor..." class="input-light font-mono">
+                <input type="text" id="input-buscar-cliente-master" onkeyup="window.renderizarGridClientesMasterFiltrado()" placeholder="🔍 Buscar por Restaurante, Usuario ID, Responsable, RIF o Promotor..." class="input-light font-mono">
             </div>
             <div class="p-3 sm:p-4 flex-1 overflow-y-auto no-scrollbar" style="-webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; max-height: calc(90vh - 140px);">
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 pb-10" id="mosaico-clientes-grid-sub"></div>
@@ -2171,11 +2295,47 @@
                     </h1>
                 </div>
                 <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
-                    <button type="button" onclick="window.instalarAppEnPantallaPrincipal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all flex-1 sm:flex-none whitespace-nowrap">
+                    <button type="button" onclick="window.instalarAppEnPantallaPrincipal()" class="master-toolbar-btn-white bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all flex-1 sm:flex-none whitespace-nowrap">
                         <i class="fa-solid fa-mobile-screen-button text-sm"></i> <span>Instalar App</span>
                     </button>
                     <button onclick="window.abrirModalCrearPerfil()" class="btn-action-primary px-5 py-3 text-xs flex items-center justify-center gap-2 shadow-lg flex-1 sm:flex-none whitespace-nowrap">
-                        <i class="fa-solid fa-plus text-sm"></i> <span>Registrar Nueva Sucursal</span>
+                        <i class="fa-solid fa-plus text-sm"></i> <span>Registrar Nuevo Restaurante</span>
+                    </button>
+                    <button type="button" onclick="window.cerrarSesionMasterAdmin()" class="master-btn-salir bg-rose-600/20 hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/40 px-4 py-3 rounded-xl text-xs font-black uppercase flex items-center justify-center gap-1.5 transition-all shrink-0">
+                        <i class="fa-solid fa-right-from-bracket"></i> <span>Salir</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- BARRA COMERCIAL MÁSTER: INVITACIÓN 7 DÍAS, PROMOCIONAR APP, ENVIAR PRECIOS Y NOTIFICAR MEJORAS -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 shadow-xl space-y-2.5">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bullhorn"></i> Acciones Comerciales y Comunicación Directa
+                    </span>
+                    <button type="button" onclick="window.abrirModalNotificarMejorasMaster()" class="master-toolbar-btn-white bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-xl text-[10px] font-black uppercase flex items-center gap-1.5 shadow active:scale-95 transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> <span>Notificar Mejoras</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="master-inv-7d-box flex items-stretch rounded-xl overflow-hidden border border-amber-500/50 bg-slate-950 shadow-sm">
+                        <button type="button" onclick="window.enviarInvitacion7DiasMasterWhatsApp()" class="master-inv-7d-btn flex-1 hover:bg-amber-500/15 text-amber-300 px-3 py-2.5 text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-gift text-amber-400"></i> <span>Invitación 7 Días</span>
+                        </button>
+                        <button type="button" onclick="window.abrirEditorPromoMaster('INVITACION_7DIAS')" class="master-inv-7d-edit bg-slate-900 hover:bg-slate-800 text-slate-300 px-3 py-2.5 text-[10px] font-black uppercase border-l border-slate-800 flex items-center gap-1 shrink-0" title="Editar mensaje de Invitación 7 Días">
+                            <i class="fa-solid fa-pen text-[9px]"></i> <span>Editar</span>
+                        </button>
+                    </div>
+                    <div class="flex items-stretch rounded-xl overflow-hidden border border-emerald-500/50 bg-emerald-600">
+                        <button type="button" onclick="window.enviarPromoAppMasterWhatsApp()" class="master-toolbar-btn-white flex-1 hover:bg-emerald-500 text-white px-3 py-2.5 text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> <span>Promocionar App</span>
+                        </button>
+                        <button type="button" onclick="window.abrirEditorPromoMaster('PROMO_GENERAL')" class="master-toolbar-btn-white bg-emerald-700 hover:bg-emerald-600 text-emerald-50 px-3 py-2.5 text-[10px] font-black uppercase border-l border-emerald-500/60 flex items-center gap-1 shrink-0" title="Editar mensaje promocional">
+                            <i class="fa-solid fa-pen text-[9px]"></i> <span>Editar</span>
+                        </button>
+                    </div>
+                    <button type="button" onclick="window.enviarPreciosPlanesMasterWhatsApp()" class="master-toolbar-btn-white w-full bg-blue-600 hover:bg-blue-500 text-white px-3 py-2.5 rounded-xl text-[10.5px] font-black uppercase flex items-center justify-center gap-1.5 shadow active:scale-95 transition-all">
+                        <i class="fa-brands fa-whatsapp text-sm text-emerald-300"></i> <span>Enviar Precios WhatsApp</span>
                     </button>
                 </div>
             </div>
@@ -2204,7 +2364,7 @@
                     <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider block mb-1">Tasa COP Global</span>
                     <div class="flex items-center bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
                         <span class="text-xs font-bold text-amber-400 mr-2">🇨🇴</span>
-                        <input type="number" id="master-tasa-cop" value="3900" class="w-full bg-transparent font-black text-sm text-amber-400 focus:outline-none font-mono">
+                        <input type="number" id="master-tasa-cop" value="3900" oninput="window.recalcularTarifasSaasModalGourmet()" class="w-full bg-transparent font-black text-sm text-amber-400 focus:outline-none font-mono">
                     </div>
                 </div>
 
@@ -2213,7 +2373,7 @@
                     <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider block mb-1">Tasa Bs Global</span>
                     <div class="flex items-center bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
                         <span class="text-xs font-bold text-emerald-400 mr-2">🇻🇪</span>
-                        <input type="number" id="master-tasa-bs" value="40" class="w-full bg-transparent font-black text-sm text-emerald-400 focus:outline-none font-mono">
+                        <input type="number" id="master-tasa-bs" value="40" oninput="window.recalcularTarifasSaasModalGourmet()" class="w-full bg-transparent font-black text-sm text-emerald-400 focus:outline-none font-mono">
                     </div>
                 </div>
             </div>
@@ -2226,10 +2386,14 @@
                     </h2>
                     <span class="text-[9px] bg-blue-500/20 text-blue-300 border border-blue-500/30 font-extrabold uppercase px-2.5 py-0.5 rounded-full">Acceso Rápido</span>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
-                    <button onclick="window.abrirBovedaSubEntornosMasterModal()" class="bg-slate-900/90 border border-slate-800 hover:border-blue-500/40 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-center transition-all hover:scale-[1.02] active:scale-95 shadow-md">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                    <button onclick="window.abrirBovedaSubEntornosMasterModal('ACTIVOS')" class="bg-slate-900/90 border border-slate-800 hover:border-blue-500/40 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-center transition-all hover:scale-[1.02] active:scale-95 shadow-md">
                         <span class="w-8 h-8 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center text-sm"><i class="fa-solid fa-store"></i></span>
-                        <span class="font-extrabold text-white text-[10px] uppercase tracking-wide">Base Clientes</span>
+                        <span class="font-extrabold text-white text-[10px] uppercase tracking-wide">Activos (<span id="cnt-gourmet-activos">0</span>)</span>
+                    </button>
+                    <button onclick="window.abrirBovedaSubEntornosMasterModal('INACTIVOS')" class="bg-slate-900/90 border border-slate-800 hover:border-rose-500/40 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-center transition-all hover:scale-[1.02] active:scale-95 shadow-md">
+                        <span class="w-8 h-8 bg-rose-500/10 text-rose-400 rounded-xl flex items-center justify-center text-sm"><i class="fa-solid fa-box-archive"></i></span>
+                        <span class="font-extrabold text-white text-[10px] uppercase tracking-wide">Inactivos (<span id="cnt-gourmet-inactivos">0</span>)</span>
                     </button>
                     <button onclick="window.abrirSeccionBovedaPromotoresMando()" class="bg-slate-900/90 border border-slate-800 hover:border-purple-500/40 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-center transition-all hover:scale-[1.02] active:scale-95 shadow-md">
                         <span class="w-8 h-8 bg-purple-500/10 text-purple-400 rounded-xl flex items-center justify-center text-sm"><i class="fa-solid fa-users"></i></span>
@@ -2239,7 +2403,7 @@
                         <span class="w-8 h-8 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center text-sm"><i class="fa-solid fa-chart-line"></i></span>
                         <span class="font-extrabold text-white text-[10px] uppercase tracking-wide">Balance Mensual</span>
                     </button>
-                    <button onclick="document.getElementById('modal-editor-tarifas').classList.remove('hidden')" class="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/40 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-center transition-all hover:scale-[1.02] active:scale-95 shadow-md">
+                    <button onclick="window.abrirModalTarifasSaasGourmet()" class="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/40 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-center transition-all hover:scale-[1.02] active:scale-95 shadow-md">
                         <span class="w-8 h-8 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-sm"><i class="fa-solid fa-sliders"></i></span>
                         <span class="font-extrabold text-white text-[10px] uppercase tracking-wide">Tarifas SaaS</span>
                     </button>
@@ -2270,14 +2434,18 @@
                     <h3 class="text-xs font-black text-slate-300 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-800 pb-2">
                         <i class="fa-solid fa-screwdriver-wrench text-emerald-400"></i> Kit de Soporte & Resguardo
                     </h3>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="window.limpiarMemoriaCacheSoporte()" class="bg-slate-950 border border-red-500/20 hover:border-red-500/40 p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all text-center">
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="window.limpiarMemoriaCacheSoporte()" class="bg-slate-950 border border-red-500/20 hover:border-red-500/40 p-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center">
                             <i class="fa-solid fa-broom text-red-400 text-sm"></i>
-                            <span class="font-bold text-white text-[10px] uppercase">Limpiar Caché</span>
+                            <span class="font-bold text-white text-[10px] uppercase">Caché</span>
                         </button>
-                        <button onclick="window.descargarCopiaSeguridadCSV()" class="bg-slate-950 border border-emerald-500/20 hover:border-emerald-500/40 p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all text-center">
+                        <button onclick="window.descargarCopiaSeguridadCSV()" class="bg-slate-950 border border-emerald-500/20 hover:border-emerald-500/40 p-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center">
                             <i class="fa-solid fa-file-csv text-emerald-400 text-sm"></i>
-                            <span class="font-bold text-white text-[10px] uppercase">Copia CSV</span>
+                            <span class="font-bold text-white text-[10px] uppercase">CSV</span>
+                        </button>
+                        <button onclick="window.descargarRespaldoJSONMaster()" class="bg-slate-950 border border-blue-500/20 hover:border-blue-500/40 p-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all text-center">
+                            <i class="fa-solid fa-database text-blue-400 text-sm"></i>
+                            <span class="font-bold text-white text-[10px] uppercase">Backup JSON</span>
                         </button>
                     </div>
                 </div>
@@ -2318,9 +2486,10 @@
             <i class="fa-solid fa-crown text-amber-400 text-[10px]"></i>
             <span id="lbl-rol-activo-texto">Dueño</span>
           </button>
-          <div class="bg-slate-950/90 border border-amber-500/35 px-2 py-1 rounded-xl flex items-center gap-1 text-[10px] font-mono font-black shadow-inner">
-            <i class="fa-solid fa-hourglass-half text-amber-400 text-[10px] animate-pulse"></i>
+          <div id="box-semaforo-licencia-gourmet" class="bg-slate-950/90 border border-amber-500/35 px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-[10px] font-mono font-black shadow-inner transition-all" title="Estado y vencimiento de tu licencia">
+            <i id="icon-semaforo-licencia-gourmet" class="fa-solid fa-hourglass-half text-amber-400 text-[10px]"></i>
             <span id="gourmet-panel-dias-conteo" class="text-amber-300 font-black">365 Días</span>
+            <span id="gourmet-panel-vence-fecha" class="hidden sm:inline text-[9px] opacity-80"></span>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1">
@@ -2397,6 +2566,25 @@
   <div class="flex-1 flex flex-col md:flex-row overflow-x-clip md:overflow-hidden relative">
 
     <div id="sec-menu" class="w-full flex-1 flex flex-col bg-slate-950 md:overflow-hidden relative">
+      <!-- TARJETA DE NOVEDADES PUBLICADAS POR EL MÁSTER (OCULTABLE CON ¡ENTENDIDO!) -->
+      <div id="card-novedades-sistema-gourmet" class="hidden mx-2.5 mt-2.5 p-3.5 rounded-2xl bg-indigo-950/80 border-2 border-indigo-400/60 shadow-lg space-y-2.5 shrink-0">
+        <div class="flex items-center justify-between gap-2 border-b border-indigo-500/30 pb-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm shrink-0">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-xs font-black uppercase tracking-tight truncate">✨ Novedades en tu Sistema TCL Gourmet</h3>
+              <span id="lbl-fecha-novedad-gourmet" class="text-[9.5px] font-mono font-bold opacity-80 block">Actualización Reciente</span>
+            </div>
+          </div>
+          <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[8.5px] font-black uppercase px-2 py-0.5 rounded-full shrink-0">Nuevo</span>
+        </div>
+        <div id="lbl-contenido-novedades-gourmet" class="text-xs leading-relaxed whitespace-pre-line font-medium bg-slate-950/70 p-3 rounded-xl border border-indigo-500/25"></div>
+        <button type="button" onclick="window.marcarNovedadGourmetLeida()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-2 px-4 rounded-xl text-xs uppercase tracking-wider shadow active:scale-95 transition-all flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-check-double"></i> <span>¡Entendido!</span>
+        </button>
+      </div>
       <!-- RESUMEN RÁPIDO "TU NEGOCIO HOY" (ESTILO TREINTA) -->
       <div id="card-tu-negocio-hoy" class="mx-2.5 mt-2.5 p-3 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5 shrink-0">
         <div class="flex items-center justify-between gap-2">
@@ -3482,6 +3670,18 @@
                         </div>
                         <button type="submit" class="btn-action-primary w-full py-3.5">Ingresar al Terminal</button>
                     </form>
+                    <!-- CAPTACIÓN DE LEADS: SOLICITA TUS 7 DÍAS GRATIS -->
+                    <div id="box-cta-demo-7dias-gourmet" class="tcl-cta-demo-card bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 border-2 border-emerald-400 rounded-2xl p-3.5 text-center space-y-2 shadow-md">
+                        <div class="flex items-center justify-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-900 flex-wrap">
+                            <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-md">🎁 PRUEBA SIN COMPROMISO</span>
+                            <span style="color:#065f46 !important;">¿Tienes restaurante o comida rápida?</span>
+                        </div>
+                        <button type="button" onclick="window.abrirModalSolicitarDemo7DiasGourmet()" class="tcl-btn-shimmer w-full bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-gift text-amber-300 text-sm"></i>
+                            <span>SOLICITA TUS 7 DÍAS GRATIS</span>
+                        </button>
+                    </div>
+
                     <div class="pt-1 space-y-2 text-center">
                         <button type="button" onclick="window.instalarAppEnPantallaPrincipal()" class="w-full py-2.5 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/40 text-emerald-500 font-black text-[10.5px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all">
                             <i class="fa-solid fa-mobile-screen-button"></i> Instalar Aplicación en Pantalla Principal
@@ -3525,9 +3725,15 @@
                         <span class="w-5 h-5 bg-blue-600 text-white rounded-full flex items-center justify-center text-[9px]">1</span> Datos del Restaurante y Acceso
                     </span>
 
-                    <div>
-                        <label class="text-[9px] font-bold text-slate-400 uppercase block mb-1">Nombre del Restaurante / Empresa *</label>
-                        <input type="text" id="cfg-nombre" placeholder="Nombre de la Empresa *" onkeyup="window.autoGenerarIdUsuarioBloqueado()" class="input-dark text-white">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[9px] font-bold text-slate-400 uppercase block mb-1">Nombre del Restaurante / Empresa *</label>
+                            <input type="text" id="cfg-nombre" placeholder="Nombre del Restaurante *" onkeyup="window.autoGenerarIdUsuarioBloqueado()" class="input-dark text-white">
+                        </div>
+                        <div>
+                            <label class="text-[9px] font-bold text-sky-400 uppercase block mb-1">Responsable / Dueño</label>
+                            <input type="text" id="cfg-responsable" placeholder="Ej: Carlos Pérez" class="input-dark text-white">
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -3555,7 +3761,7 @@
                     <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-slate-800/80">
                         <div>
                             <label class="text-[9px] font-bold text-purple-400 uppercase block mb-1">Usuario ID *</label>
-                            <input type="text" id="cfg-user" placeholder="id_usuario *" class="input-dark font-mono text-purple-300 border-purple-500/40">
+                            <input type="text" id="cfg-user" oninput="window.actualizarEnlacesConfigGourmet()" placeholder="id_usuario *" class="input-dark font-mono text-purple-300 border-purple-500/40">
                         </div>
                         <div>
                             <label class="text-[9px] font-bold text-amber-400 uppercase block mb-1">Contraseña *</label>
@@ -3590,33 +3796,59 @@
                     </div>
                 </div>
 
-                <!-- BLOQUE 2: SELECCIÓN DE DÍAS POR PÍLDORAS -->
+                <!-- BLOQUE 2: SELECCIÓN DE DÍAS (PRUEBAS DEMO + PLANES + DÍAS MANUALES) -->
                 <div class="bg-slate-950/90 p-3.5 rounded-2xl border border-slate-800 space-y-2.5">
                     <span class="text-[10px] font-black text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
-                        <span class="w-5 h-5 bg-amber-500 text-slate-950 rounded-full flex items-center justify-center text-[9px]">2</span> Cobertura de Suscripción (Píldoras)
+                        <span class="w-5 h-5 bg-amber-500 text-slate-950 rounded-full flex items-center justify-center text-[9px]">2</span> Cobertura de Suscripción (Demo, Planes o Manual)
                     </span>
-                    <div class="grid grid-cols-4 gap-2 w-full">
-                        <button type="button" onclick="window.asignarDiasSimulador(30, this)" class="tiempo-btn bg-slate-900 text-slate-300 text-[10px] py-2.5 font-extrabold rounded-xl transition-all border border-slate-800">30 Días</button>
-                        <button type="button" onclick="window.asignarDiasSimulador(90, this)" class="tiempo-btn bg-slate-900 text-slate-300 text-[10px] py-2.5 font-extrabold rounded-xl transition-all border border-slate-800">90 Días</button>
-                        <button type="button" onclick="window.asignarDiasSimulador(180, this)" class="tiempo-btn bg-slate-900 text-slate-300 text-[10px] py-2.5 font-extrabold rounded-xl transition-all border border-slate-800">180 Días</button>
-                        <button type="button" onclick="window.asignarDiasSimulador(365, this)" class="tiempo-btn bg-purple-600 text-white text-[10px] py-2.5 font-black rounded-xl shadow transition-all border border-purple-400">365 Días</button>
+                    <div>
+                        <span class="text-[9px] font-black text-purple-400 uppercase font-mono block mb-1">🎁 Períodos de Prueba Rápida (Demo):</span>
+                        <div class="grid grid-cols-3 gap-2 w-full">
+                            <button type="button" data-dias="3" onclick="window.asignarDiasSimulador(3, this)" class="tiempo-btn bg-slate-900 text-purple-300 text-[10px] py-2 font-extrabold rounded-xl transition-all border border-purple-500/30">3 Días Demo</button>
+                            <button type="button" data-dias="5" onclick="window.asignarDiasSimulador(5, this)" class="tiempo-btn bg-slate-900 text-purple-300 text-[10px] py-2 font-extrabold rounded-xl transition-all border border-purple-500/30">5 Días Demo</button>
+                            <button type="button" data-dias="7" onclick="window.asignarDiasSimulador(7, this)" class="tiempo-btn bg-slate-900 text-purple-300 text-[10px] py-2 font-extrabold rounded-xl transition-all border border-purple-500/30">7 Días Demo</button>
+                        </div>
                     </div>
-                    <div class="bg-slate-900 border border-slate-800 p-2 rounded-xl text-center font-mono text-amber-400 font-black text-xs" id="cfg-dias-display">365 Días Seleccionados</div>
+                    <div>
+                        <span class="text-[9px] font-black text-slate-400 uppercase font-mono block mb-1">💼 Planes Estándar de Suscripción:</span>
+                        <div class="grid grid-cols-4 gap-2 w-full">
+                            <button type="button" data-dias="30" onclick="window.asignarDiasSimulador(30, this)" class="tiempo-btn bg-slate-900 text-slate-300 text-[10px] py-2.5 font-extrabold rounded-xl transition-all border border-slate-800">30 Días</button>
+                            <button type="button" data-dias="90" onclick="window.asignarDiasSimulador(90, this)" class="tiempo-btn bg-slate-900 text-slate-300 text-[10px] py-2.5 font-extrabold rounded-xl transition-all border border-slate-800">90 Días</button>
+                            <button type="button" data-dias="180" onclick="window.asignarDiasSimulador(180, this)" class="tiempo-btn bg-slate-900 text-slate-300 text-[10px] py-2.5 font-extrabold rounded-xl transition-all border border-slate-800">180 Días</button>
+                            <button type="button" data-dias="365" onclick="window.asignarDiasSimulador(365, this)" class="tiempo-btn bg-purple-600 text-white text-[10px] py-2.5 font-black rounded-xl shadow transition-all border border-purple-400">365 Días</button>
+                        </div>
+                    </div>
+                    <div class="pt-1 border-t border-slate-800/80">
+                        <label class="text-[9px] font-bold text-blue-300 uppercase block mb-1">✏️ O escribir días exactos manualmente (Ej: 10, 15, 45...):</label>
+                        <input type="number" min="1" max="999" id="cfg-dias-manual" oninput="window.establecerDiasManualGourmet(this.value)" placeholder="Cualquier cantidad de días..." class="input-dark font-mono text-center text-amber-300">
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 p-2 rounded-xl text-center font-mono text-amber-400 font-black text-xs" id="cfg-dias-display">365 Días (1 AÑO)</div>
                 </div>
 
-                <!-- BLOQUE 3: ESTADO KYC, ENLACE Y WHATSAPP -->
+                <!-- BLOQUE 3: ESTADO KYC, ENLACES SEPARADOS Y WHATSAPP -->
                 <div class="bg-slate-950/90 p-3.5 rounded-2xl border border-slate-800 space-y-2.5">
                     <span class="text-[10px] font-black text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
-                        <span class="w-5 h-5 bg-emerald-500 text-slate-950 rounded-full flex items-center justify-center text-[9px]">3</span> Verificación, Enlace y Notificación WhatsApp
+                        <span class="w-5 h-5 bg-emerald-500 text-slate-950 rounded-full flex items-center justify-center text-[9px]">3</span> Enlaces Separados (Caja vs Vitrina) y WhatsApp
                     </span>
                     
                     <div id="cfg-cliente-contrato-kyc-embed-box" class="bg-slate-900 p-2.5 rounded-xl border border-slate-800 text-slate-300 text-[10px] font-sans">
                         <div class="border border-amber-500/30 bg-amber-950/20 p-2 rounded-xl text-amber-400 font-sans"><b>⚠️ NUEVO REGISTRO PENDIENTE</b></div>
                     </div>
 
-                    <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 justify-between">
-                        <input type="text" id="cfg-link-url" readonly="" class="w-full bg-transparent text-[10px] text-blue-400 font-mono truncate focus:outline-none font-bold">
-                        <button type="button" onclick="window.copyLinkPortapapelesDemo()" class="bg-blue-600/20 border border-blue-500/30 text-blue-300 text-[10px] px-3 py-1.5 rounded-lg uppercase font-black shrink-0 hover:bg-blue-600/30"><i class="fa-solid fa-copy"></i> Copiar</button>
+                    <div class="space-y-1">
+                        <span class="text-[9px] text-indigo-300 font-black uppercase block">🖥️ 1. Enlace Panel / Caja (Para Dueño y Mesoneros):</span>
+                        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 justify-between">
+                            <input type="text" id="cfg-link-admin-url" readonly="" class="w-full bg-transparent text-[10px] text-indigo-300 font-mono truncate focus:outline-none font-bold">
+                            <button type="button" onclick="window.copyLinkAdminGourmet()" class="bg-indigo-600/25 border border-indigo-500/40 text-indigo-200 text-[10px] px-3 py-1.5 rounded-lg uppercase font-black shrink-0 hover:bg-indigo-600/40"><i class="fa-solid fa-copy"></i> Caja</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <span class="text-[9px] text-emerald-300 font-black uppercase block">🍽️ 2. Enlace Vitrina Digital Pública (Para Clientes):</span>
+                        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 justify-between">
+                            <input type="text" id="cfg-link-url" readonly="" class="w-full bg-transparent text-[10px] text-emerald-400 font-mono truncate focus:outline-none font-bold">
+                            <button type="button" onclick="window.copyLinkPortapapelesDemo()" class="bg-emerald-600/25 border border-emerald-500/40 text-emerald-200 text-[10px] px-3 py-1.5 rounded-lg uppercase font-black shrink-0 hover:bg-emerald-600/40"><i class="fa-solid fa-copy"></i> Vitrina</button>
+                        </div>
                     </div>
 
                     <div id="cfg-box-boton-rotar-link" class="hidden">
@@ -3650,22 +3882,90 @@
     </div>
 
 
-    <!-- MODAL EDITOR DE TARIFAS SAAS -->
-    <div id="modal-editor-tarifas" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[11000] p-4 hidden flex items-center justify-center">
-        <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl">
-            <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex justify-between items-center text-white font-bold text-xs uppercase tracking-wider">
-                <span><i class="fa-solid fa-sliders text-blue-400 mr-1"></i> Ajustes de Tarifas SaaS Globales</span>
-                <button onclick="document.getElementById('modal-editor-tarifas').classList.add('hidden')"><i class="fa-solid fa-xmark"></i></button>
+    <!-- MODAL EDITOR DE TARIFAS SAAS (CUADRÍCULA 2x2 MULTIMONEDA EN VIVO: USDT + COP + BS) -->
+    <div id="modal-editor-tarifas" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[11000] p-3 sm:p-4 hidden flex items-center justify-center">
+        <div class="bg-white border border-slate-200 w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+            <div class="bg-slate-950 px-5 py-3.5 text-white flex justify-between items-center shrink-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-tags text-amber-400 text-sm"></i>
+                    <h3 class="font-black text-xs uppercase tracking-wider">Tarifas SaaS Globales (USDT / COP / Bs)</h3>
+                </div>
+                <button type="button" onclick="document.getElementById('modal-editor-tarifas').classList.add('hidden')" class="bg-slate-800 hover:bg-rose-600 text-white px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase flex items-center gap-1 transition-colors"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="p-4 space-y-3 text-xs text-slate-200">
-                <div><label class="text-[9px] text-slate-500 font-bold uppercase block mb-1">Plan 1 Mes ($)</label><input type="number" id="tarifa-m1" value="25" class="input-dark font-mono"></div>
-                <div><label class="text-[9px] text-slate-500 font-bold uppercase block mb-1">Plan 3 Meses ($)</label><input type="number" id="tarifa-m3" value="60" class="input-dark font-mono"></div>
-                <div><label class="text-[9px] text-slate-500 font-bold uppercase block mb-1">Plan 6 Meses ($)</label><input type="number" id="tarifa-m6" value="90" class="input-dark font-mono"></div>
-                <div><label class="text-[9px] text-slate-500 font-bold uppercase block mb-1">Plan 1 Año ($)</label><input type="number" id="tarifa-m12" value="160" class="input-dark font-mono"></div>
+            <div class="p-4 space-y-3 text-xs text-slate-900">
+                <div class="bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between text-[10px] font-mono font-bold text-slate-700">
+                    <span>Tasas aplicadas:</span>
+                    <span id="lbl-tarifas-tasas-ref" class="text-blue-700 font-black">COP: 3.900 • Bs: 40</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 font-mono">
+                    <!-- PLAN 1 MES (30 DÍAS) -->
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-600 uppercase text-[9.5px] font-black">PLAN 30 DÍAS</span>
+                            <span class="text-[8.5px] text-slate-400 font-bold">1 MES</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-2.5 text-slate-400 font-black text-xs">$</span>
+                            <input type="number" id="tarifa-m1" value="25" oninput="window.recalcularTarifasSaasModalGourmet()" class="w-full bg-white border border-slate-300 rounded-xl py-1.5 pl-6 pr-2 text-center font-black text-slate-900 text-sm focus:border-blue-500 focus:outline-none">
+                        </div>
+                        <div class="text-[9.5px] leading-snug pt-1 border-t border-slate-200 space-y-0.5">
+                            <span id="lbl-tarifa-cop-m1" class="text-amber-700 font-black block">97.500 COP</span>
+                            <span id="lbl-tarifa-bs-m1" class="text-emerald-700 font-black block">2.437,50 Bs</span>
+                        </div>
+                    </div>
+
+                    <!-- PLAN 3 MESES (90 DÍAS) -->
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-purple-200 space-y-1.5 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-purple-700 uppercase text-[9.5px] font-black">PLAN 90 DÍAS</span>
+                            <span id="lbl-tarifa-ahorro-m3" class="text-[8px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full font-black">-$15</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-2.5 text-purple-400 font-black text-xs">$</span>
+                            <input type="number" id="tarifa-m3" value="60" oninput="window.recalcularTarifasSaasModalGourmet()" class="w-full bg-white border border-purple-300 rounded-xl py-1.5 pl-6 pr-2 text-center font-black text-purple-900 text-sm focus:border-purple-500 focus:outline-none">
+                        </div>
+                        <div class="text-[9.5px] leading-snug pt-1 border-t border-purple-200/70 space-y-0.5">
+                            <span id="lbl-tarifa-cop-m3" class="text-amber-700 font-black block">234.000 COP</span>
+                            <span id="lbl-tarifa-bs-m3" class="text-emerald-700 font-black block">5.850,00 Bs</span>
+                        </div>
+                    </div>
+
+                    <!-- PLAN 6 MESES (180 DÍAS) -->
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-700 uppercase text-[9.5px] font-black">PLAN 180 DÍAS</span>
+                            <span id="lbl-tarifa-ahorro-m6" class="text-[8px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full font-black">-$60</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-2.5 text-slate-400 font-black text-xs">$</span>
+                            <input type="number" id="tarifa-m6" value="90" oninput="window.recalcularTarifasSaasModalGourmet()" class="w-full bg-white border border-slate-300 rounded-xl py-1.5 pl-6 pr-2 text-center font-black text-slate-900 text-sm focus:border-blue-500 focus:outline-none">
+                        </div>
+                        <div class="text-[9.5px] leading-snug pt-1 border-t border-slate-200 space-y-0.5">
+                            <span id="lbl-tarifa-cop-m6" class="text-amber-700 font-black block">351.000 COP</span>
+                            <span id="lbl-tarifa-bs-m6" class="text-emerald-700 font-black block">8.775,00 Bs</span>
+                        </div>
+                    </div>
+
+                    <!-- PLAN 1 AÑO (365 DÍAS) -->
+                    <div class="bg-blue-50/70 p-3 rounded-2xl border-2 border-blue-400 space-y-1.5 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-800 uppercase text-[9.5px] font-black">PLAN 365 DÍAS</span>
+                            <span id="lbl-tarifa-ahorro-m12" class="text-[8px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded-full font-black">-$140</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-2.5 text-blue-500 font-black text-xs">$</span>
+                            <input type="number" id="tarifa-m12" value="160" oninput="window.recalcularTarifasSaasModalGourmet()" class="w-full bg-white border border-blue-400 rounded-xl py-1.5 pl-6 pr-2 text-center font-black text-blue-800 text-sm focus:border-blue-600 focus:outline-none">
+                        </div>
+                        <div class="text-[9.5px] leading-snug pt-1 border-t border-blue-200 space-y-0.5">
+                            <span id="lbl-tarifa-cop-m12" class="text-amber-700 font-black block">624.000 COP</span>
+                            <span id="lbl-tarifa-bs-m12" class="text-emerald-700 font-black block">15.600,00 Bs</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="bg-slate-950 px-4 py-3 border-t border-slate-800 flex justify-end gap-2">
-                <button onclick="document.getElementById('modal-editor-tarifas').classList.add('hidden')" class="bg-slate-800 text-slate-300 px-4 py-2 rounded-xl text-xs font-bold uppercase">Cancelar</button>
-                <button onclick="window.guardarTarifasGlobalesMasterFirestore()" class="bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-black uppercase shadow">Guardar Tarifas</button>
+            <div class="bg-slate-100 px-4 py-3 border-t border-slate-200 grid grid-cols-2 gap-2">
+                <button type="button" onclick="document.getElementById('modal-editor-tarifas').classList.add('hidden')" class="bg-white border border-slate-300 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-black uppercase">Cancelar</button>
+                <button type="button" onclick="window.guardarTarifasGlobalesMasterFirestore()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl text-xs font-black uppercase shadow">💾 Guardar Tarifas</button>
             </div>
         </div>
     </div>
@@ -3679,27 +3979,214 @@
     </div>
 
 
-  <!-- MODAL SELECTOR UNIVERSAL WHATSAPP (NORMAL VS BUSINESS) -->
+  <!-- MODAL SELECTOR UNIVERSAL WHATSAPP MULTICANAL (CON DESTINATARIO EDITABLE Y VISTA PREVIA) -->
   <div id="modal-selector-wa-universal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[13000] p-4 flex items-center justify-center hidden">
-    <div class="bg-slate-900 border border-emerald-500/40 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl p-6 text-center space-y-4 glow-border">
-      <div class="w-14 h-14 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto text-2xl">
-        <i class="fa-brands fa-whatsapp animate-bounce"></i>
+    <div class="bg-slate-900 border border-emerald-500/40 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl p-5 space-y-3.5 glow-border text-xs">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+        <div class="flex items-center gap-2 text-emerald-400 font-black uppercase">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Enviar por WhatsApp</span>
+        </div>
+        <button type="button" onclick="document.getElementById('modal-selector-wa-universal').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="space-y-1">
-        <h3 class="font-black text-sm text-white uppercase tracking-wider">Enviar por WhatsApp</h3>
-        <p class="text-slate-400 text-xs font-medium">Seleccione la aplicación por la cual desea procesar el envío:</p>
+
+      <div class="bg-slate-950 border border-emerald-500/30 rounded-2xl p-2.5 space-y-1">
+        <label class="text-[9.5px] text-emerald-300 uppercase font-black block">📲 Número WhatsApp Destinatario (Opcional):</label>
+        <input type="tel" id="input-wa-destino-confirm-gourmet" placeholder="Ej: 04247357549 (o vacío para elegir contacto)" class="input-dark font-mono text-white">
       </div>
-      <div class="grid grid-cols-1 gap-2.5 pt-2">
-        <button onclick="window.ejecutarEnvioWhatsAppSeleccionado('normal')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs py-3.5 rounded-xl uppercase tracking-wider shadow flex items-center justify-center gap-2">
-          <i class="fa-brands fa-whatsapp text-lg"></i> 📱 WhatsApp Normal
+
+      <div>
+        <button type="button" onclick="window.toggleVistaPreviaMensajeWAGourmet()" class="w-full bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-700 py-2 px-3 rounded-xl text-[10px] font-black uppercase flex items-center justify-between">
+          <span><i class="fa-solid fa-eye text-blue-400 mr-1"></i> Ver Vista Previa del Mensaje</span>
+          <i id="icon-toggle-preview-wa-gourmet" class="fa-solid fa-chevron-down text-[9px]"></i>
         </button>
-        <button onclick="window.ejecutarEnvioWhatsAppSeleccionado('business')" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-black text-xs py-3.5 rounded-xl uppercase tracking-wider shadow flex items-center justify-center gap-2">
-          <i class="fa-solid fa-briefcase text-base"></i> 💼 WhatsApp Business
+        <pre id="box-preview-mensaje-wa-gourmet" class="hidden mt-1.5 bg-slate-950 text-slate-200 p-2.5 rounded-xl text-[10px] font-mono whitespace-pre-wrap break-words max-h-36 overflow-y-auto border border-slate-700 leading-relaxed"></pre>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2">
+        <button type="button" onclick="window.ejecutarEnvioWhatsAppSeleccionado('business')" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-black text-xs py-3 rounded-xl uppercase tracking-wider shadow flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg text-amber-300"></i> 💼 WhatsApp Business
+        </button>
+        <button type="button" onclick="window.ejecutarEnvioWhatsAppSeleccionado('normal')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs py-3 rounded-xl uppercase tracking-wider shadow flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i> 📱 WhatsApp Personal
+        </button>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="window.ejecutarEnvioWhatsAppSeleccionado('web')" class="bg-blue-600 hover:bg-blue-500 text-white font-black text-[10px] py-2.5 rounded-xl uppercase">🌐 Web</button>
+          <button type="button" onclick="window.ejecutarEnvioWhatsAppSeleccionado('nativo')" class="bg-slate-800 hover:bg-slate-700 text-amber-300 font-black text-[10px] py-2.5 rounded-xl uppercase">📤 App</button>
+          <button type="button" onclick="window.ejecutarEnvioWhatsAppSeleccionado('copiar')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-black text-[10px] py-2.5 rounded-xl uppercase">📋 Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CLIENTE SIMPLE WHATSAPP (2 BOTONES LIMPIOS PARA PROSPECTOS 7 DÍAS GRATIS) -->
+  <div id="modal-wa-cliente-simple-gourmet" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14200] p-4 hidden flex items-center justify-center">
+    <div class="bg-slate-900 border-2 border-emerald-500/40 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl p-5 space-y-4 text-xs text-center glow-border">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+        <div class="flex items-center gap-2 text-emerald-400 font-black uppercase">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>¿Con cuál WhatsApp deseas enviar?</span>
+        </div>
+        <button type="button" onclick="document.getElementById('modal-wa-cliente-simple-gourmet').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-[11px] text-slate-300 leading-snug">Elige tu aplicación de WhatsApp para enviar tu solicitud de <strong class="text-white">7 días gratis</strong> a <strong class="text-emerald-400">TUCOCEL C.A.</strong>:</p>
+      <div class="space-y-2.5">
+        <button type="button" onclick="window.ejecutarDespachoClienteSimpleGourmet('PERSONAL')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 px-4 rounded-2xl font-black text-xs uppercase flex items-center justify-center gap-2 shadow-md">
+          <i class="fa-brands fa-whatsapp text-xl"></i> <span>WhatsApp Personal</span>
+        </button>
+        <button type="button" onclick="window.ejecutarDespachoClienteSimpleGourmet('BUSINESS')" class="w-full bg-teal-600 hover:bg-teal-500 text-white py-3.5 px-4 rounded-2xl font-black text-xs uppercase flex items-center justify-center gap-2 shadow-md">
+          <i class="fa-brands fa-whatsapp text-xl text-amber-300"></i> <span>WhatsApp Business</span>
         </button>
       </div>
-      <button onclick="document.getElementById('modal-selector-wa-universal').classList.add('hidden')" class="w-full bg-slate-800 text-slate-300 font-bold text-xs py-2.5 rounded-xl uppercase mt-2">
-        Cancelar
-      </button>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN VISUAL TRAS ENVIAR SOLICITUD 7 DÍAS GRATIS -->
+  <div id="modal-confirmacion-solicitud-gourmet" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14300] p-4 hidden flex items-center justify-center">
+    <div class="bg-slate-900 border-2 border-emerald-500/40 w-full max-w-sm rounded-3xl p-6 text-center space-y-4 shadow-2xl glow-border">
+      <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto text-3xl border border-emerald-500/40">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 class="font-black text-white text-base uppercase">¡Solicitud enviada!</h3>
+      <p id="lbl-confirmacion-solicitud-gourmet" class="text-xs text-slate-300 leading-relaxed">✅ En minutos recibirás por WhatsApp tu usuario, clave y enlace de acceso para probar TCL Gourmet gratis por 7 días.</p>
+      <button type="button" onclick="document.getElementById('modal-confirmacion-solicitud-gourmet').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow">Entendido</button>
+    </div>
+  </div>
+
+  <!-- MODAL FORMULARIO DE CAPTURA DE LEADS: SOLICITA TUS 7 DÍAS GRATIS (RESTAURANTES) -->
+  <div id="modal-solicitar-demo-7dias-gourmet" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14150] p-3 sm:p-4 hidden flex items-center justify-center">
+    <div class="bg-slate-900 border-2 border-emerald-500/50 w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] glow-border">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-4 text-white flex justify-between items-center shrink-0">
+        <div>
+          <h3 class="font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-gift text-amber-300"></i> Solicita tus 7 Días Gratis</h3>
+          <p class="text-[10px] text-emerald-50">Activamos tu propio sistema de comandas y menú digital en minutos</p>
+        </div>
+        <button type="button" onclick="document.getElementById('modal-solicitar-demo-7dias-gourmet').classList.add('hidden')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-base"></i></button>
+      </div>
+      <form onsubmit="event.preventDefault(); window.enviarSolicitudDemo7DiasGourmet();" class="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1 text-xs">
+        <div>
+          <label class="text-[9.5px] font-bold text-emerald-400 uppercase block mb-1">Nombre de tu Restaurante / Local *</label>
+          <input type="text" id="lead-gourmet-negocio" required placeholder="Ej: Burgers El Patio, Pizzería Napoli..." class="input-dark text-white">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[9.5px] font-bold text-slate-300 uppercase block mb-1">Tu Nombre y Apellido *</label>
+            <input type="text" id="lead-gourmet-responsable" required placeholder="Ej: Carlos Pérez" class="input-dark text-white">
+          </div>
+          <div>
+            <label class="text-[9.5px] font-bold text-slate-300 uppercase block mb-1">Tu WhatsApp *</label>
+            <input type="tel" id="lead-gourmet-telefono" required placeholder="Ej: 04241234567" class="input-dark font-mono text-white">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[9.5px] font-bold text-slate-300 uppercase block mb-1">Ciudad / Sector *</label>
+            <input type="text" id="lead-gourmet-ubicacion" required placeholder="Ej: Cordero, San Cristóbal..." class="input-dark text-white">
+          </div>
+          <div>
+            <label class="text-[9.5px] font-bold text-slate-400 uppercase block mb-1">RIF o Cédula (Opcional)</label>
+            <input type="text" id="lead-gourmet-rif" placeholder="Ej: J-12345678-0" class="input-dark font-mono text-white">
+          </div>
+        </div>
+        <div>
+          <label class="text-[9.5px] font-bold text-amber-300 uppercase block mb-1">Tipo de Local Gastronómico *</label>
+          <select id="lead-gourmet-ramo" class="input-dark text-white">
+            <option value="🍔 Comida Rápida / Burgers">🍔 Comida Rápida / Hamburguesas</option>
+            <option value="🍽️ Restaurante / Almuerzos">🍽️ Restaurante / Almuerzos</option>
+            <option value="🍕 Pizzería">🍕 Pizzería</option>
+            <option value="🍗 Pollería / Asadero / Parrillas">🍗 Pollería / Asadero / Parrillas</option>
+            <option value="🥖 Panadería / Cafetería / Pastelería">🥖 Panadería / Cafetería / Pastelería</option>
+            <option value="🫓 Arepera / Empanadas / Desayunos">🫓 Arepera / Empanadas / Desayunos</option>
+            <option value="🍹 Bodegón / Bar / Tasca">🍹 Bodegón / Bar / Tasca</option>
+            <option value="🍨 Heladería / Postres">🍨 Heladería / Postres</option>
+            <option value="🍴 Otro Local Gastronómico">🍴 Otro Local Gastronómico</option>
+          </select>
+        </div>
+        <button type="submit" id="btn-submit-lead-gourmet" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all">
+          🎁 SOLICITAR MIS 7 DÍAS GRATIS
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDITOR DE MENSAJES PROMOCIONALES / INVITACIÓN 7 DÍAS (SOLO MÁSTER) -->
+  <div id="modal-editor-promo-master" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14100] p-4 hidden flex items-center justify-center">
+    <div class="bg-slate-900 border border-amber-500/40 w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh] glow-border">
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex justify-between items-center">
+        <h3 id="titulo-modal-editor-promo-master" class="font-black text-xs text-amber-300 uppercase tracking-wider">Editor de Mensaje Máster</h3>
+        <button type="button" onclick="document.getElementById('modal-editor-promo-master').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 space-y-3 overflow-y-auto flex-1 text-xs">
+        <textarea id="textarea-promo-master-editor" rows="12" class="input-dark font-mono text-[11px] leading-relaxed text-slate-100"></textarea>
+        <div class="flex justify-end">
+          <button type="button" onclick="window.restaurarTextoPromoMasterDefault()" class="text-[10px] font-black uppercase text-amber-400 hover:underline">↺ Restaurar mensaje original</button>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-slate-950 border-t border-slate-800 grid grid-cols-2 gap-2">
+        <button type="button" onclick="window.guardarTextoPromoMaster(false)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-xs uppercase">💾 Guardar</button>
+        <button type="button" onclick="window.guardarTextoPromoMaster(true)" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase shadow">📲 Guardar y Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NOTIFICAR MEJORAS A TODOS LOS RESTAURANTES (SOLO MÁSTER) -->
+  <div id="modal-notificar-mejoras-master" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14100] p-4 hidden flex items-center justify-center">
+    <div class="bg-slate-900 border border-indigo-500/40 w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh] glow-border">
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex justify-between items-center">
+        <h3 class="font-black text-xs text-indigo-300 uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-bullhorn text-amber-400"></i> Notificar Mejoras a los Restaurantes</h3>
+        <button type="button" onclick="document.getElementById('modal-notificar-mejoras-master').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 space-y-3 overflow-y-auto flex-1 text-xs">
+        <p class="text-[11px] text-slate-300">Escribe las novedades. Al publicarlas en la App, todos los restaurantes verán una tarjeta destacada hasta tocar <strong>¡Entendido!</strong></p>
+        <textarea id="textarea-mejoras-clientes-editor" rows="9" class="input-dark font-mono text-[11px] leading-relaxed text-slate-100"></textarea>
+      </div>
+      <div class="px-4 py-3 bg-slate-950 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button type="button" onclick="window.publicarNovedadesClientesGourmet(true, false)" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-[10.5px] uppercase">✨ Solo en la App</button>
+        <button type="button" onclick="window.publicarNovedadesClientesGourmet(false, true)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-black text-[10.5px] uppercase">📲 Solo WhatsApp</button>
+        <button type="button" onclick="window.publicarNovedadesClientesGourmet(true, true)" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[10.5px] uppercase shadow">🚀 App + WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN DE LIMPIEZA / REINICIO DE RESTAURANTE (ESCRIBIR "SI", SOLO MÁSTER) -->
+  <div id="modal-reinicio-comercio-master" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14100] p-4 hidden flex items-center justify-center">
+    <div class="bg-slate-900 border-2 border-amber-500/50 w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+      <div id="header-modal-reinicio-master" class="bg-amber-600 px-5 py-3.5 text-white flex justify-between items-center">
+        <h3 id="titulo-modal-reinicio-master" class="font-black text-xs uppercase tracking-wider">Confirmar Limpieza</h3>
+        <button type="button" onclick="document.getElementById('modal-reinicio-comercio-master').classList.add('hidden')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-3.5 text-xs">
+        <input type="hidden" id="reinicio-comercio-id" value="">
+        <input type="hidden" id="reinicio-comercio-modo" value="">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-center">
+          <span class="text-[9.5px] uppercase font-mono text-slate-400 block">Restaurante Seleccionado:</span>
+          <strong id="lbl-reinicio-comercio-nombre" class="text-sm font-black text-white uppercase block mt-0.5">RESTAURANTE</strong>
+          <span id="lbl-reinicio-comercio-slug" class="text-[10px] font-mono text-blue-400 font-bold">/usuario</span>
+        </div>
+        <div id="box-explicacion-reinicio-master" class="rounded-2xl p-3.5 border text-[11px] leading-relaxed space-y-2"></div>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-1.5">
+          <label class="text-[10px] text-amber-300 uppercase font-black block">🔒 Para confirmar, escribe la palabra <span class="text-rose-400 font-mono">SI</span>:</label>
+          <input type="text" id="input-confirmacion-reinicio-master" placeholder="Escribe SI aquí..." class="input-dark font-mono text-center uppercase text-sm font-black tracking-widest">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="document.getElementById('modal-reinicio-comercio-master').classList.add('hidden')" class="py-3 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-xs">Cancelar</button>
+          <button type="button" id="btn-ejecutar-reinicio-master" onclick="window.ejecutarReinicioComercioMasterGourmet()" class="py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black uppercase text-xs shadow">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VISOR EXPEDIENTE KYC & CONTRATO DIGITAL (SOLO MÁSTER) -->
+  <div id="modal-visor-kyc-gourmet" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14100] p-4 hidden flex items-center justify-center">
+    <div class="bg-slate-900 border border-amber-500/40 w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex justify-between items-center">
+        <h3 class="font-black text-xs text-amber-400 uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-id-card"></i> Expediente KYC & Firma Digital</h3>
+        <button type="button" onclick="document.getElementById('modal-visor-kyc-gourmet').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="contenido-visor-kyc-gourmet" class="p-5 overflow-y-auto space-y-3 text-xs font-mono text-slate-200"></div>
+      <div class="px-5 py-3 bg-slate-950 border-t border-slate-800 flex justify-end">
+        <button type="button" onclick="document.getElementById('modal-visor-kyc-gourmet').classList.add('hidden')" class="bg-slate-800 text-white font-bold px-5 py-2 rounded-xl text-xs uppercase">Cerrar</button>
+      </div>
     </div>
   </div>
 
@@ -3754,7 +4241,14 @@
       </div>
 
       <!-- PIE DE PÁGINA CORPORATIVO OFICIAL (TUCOCEL C.A. & @PUBLIONLINEMK) -->
-      <footer class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 text-center space-y-2 shadow-xl mt-6">
+      <footer class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 text-center space-y-3 shadow-xl mt-6">
+        <div class="space-y-2 pb-3 border-b border-slate-800/70">
+          <p class="text-xs sm:text-sm font-extrabold text-white">¿Quieres este menú digital y comandas para tu restaurante?</p>
+          <button type="button" onclick="window.abrirModalSolicitarDemo7DiasGourmet()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs px-5 py-2.5 rounded-full shadow-lg active:scale-95 transition-all inline-flex items-center justify-center gap-2">
+            <i class="fa-solid fa-gift text-amber-300"></i>
+            <span>Probar 7 días gratis</span>
+          </button>
+        </div>
         <div class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
           <i class="fa-solid fa-utensils"></i> TCL Gourmet Máster 2026
         </div>
@@ -4241,12 +4735,81 @@ window.limpiarFormatoTelefonoWhatsApp = function(rawPhone) {
   return cleaned;
 };
 
-// === SELECTOR UNIVERSAL WHATSAPP (NORMAL VS BUSINESS) ===
+// === SEGURIDAD CRIPTOGRÁFICA SHA-256 Y CIERRE POR INACTIVIDAD (20 MIN) ===
+window.calcularHashSHA256Gourmet = async function(texto) {
+  if (!texto) return '';
+  try {
+    if (window.crypto && window.crypto.subtle) {
+      const data = new TextEncoder().encode(String(texto));
+      const hashBuf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch(e) {}
+  return '';
+};
+
+window.TCL_GOURMET_BASE_URL = (window.location.href.startsWith('http'))
+  ? window.location.href.split('?')[0].split('#')[0]
+  : 'https://tucocel.github.io/tcl-Gurmet/';
+
+window.obtenerFormatoPlanTextGourmet = function(dias) {
+  const d = parseInt(dias, 10) || 30;
+  if (d <= 7) return `DEMO (${d} ${d === 1 ? 'DÍA' : 'DÍAS'})`;
+  if (d <= 31) return '1 MES';
+  if (d <= 95) return '3 MESES';
+  if (d <= 185) return '6 MESES';
+  if (d >= 360 && d <= 370) return '1 AÑO';
+  return `${d} DÍAS`;
+};
+
+window.formatearFechaCortaGourmet = function(ms) {
+  const d = new Date(Number(ms) || Date.now());
+  return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+};
+
+// Cierre automático tras 20 minutos de inactividad (solo cuando hay sesión activa)
+window.limiteInactividadMinGourmet = 20;
+window._ultimaActividadGourmetMs = Date.now();
+['mousemove', 'keypress', 'click', 'scroll', 'touchstart'].forEach(ev => {
+  window.addEventListener(ev, () => { window._ultimaActividadGourmetMs = Date.now(); }, { passive: true });
+});
+setInterval(() => {
+  const enGourmet = !document.getElementById('vista-entorno-gourmet')?.classList.contains('hidden');
+  const enMaster = !document.getElementById('vista-master-admin')?.classList.contains('hidden');
+  if (!enGourmet && !enMaster) return;
+  const diffMin = (Date.now() - (window._ultimaActividadGourmetMs || Date.now())) / 60000;
+  if (diffMin >= window.limiteInactividadMinGourmet) {
+    window._ultimaActividadGourmetMs = Date.now();
+    if (enMaster) {
+      window.cerrarSesionMasterAdmin(true);
+    } else if (enGourmet) {
+      window.ejecutarBotonSalidaInteligente();
+      window.mostrarToastGourmet("🔒 Sesión cerrada automáticamente por 20 minutos de inactividad.", 'warning', 5000);
+    }
+  }
+}, 15000);
+
+// === SELECTOR UNIVERSAL WHATSAPP MULTICANAL (ANDROID INTENT + WEB + NATIVO + COPIAR + PREVIEW) ===
 window.waPendingData = { phone: '', message: '' };
 
+window.toggleVistaPreviaMensajeWAGourmet = function() {
+  const box = document.getElementById('box-preview-mensaje-wa-gourmet');
+  const icon = document.getElementById('icon-toggle-preview-wa-gourmet');
+  if (!box) return;
+  box.classList.toggle('hidden');
+  if (icon) icon.className = box.classList.contains('hidden') ? 'fa-solid fa-chevron-down text-[9px]' : 'fa-solid fa-chevron-up text-[9px]';
+};
+
 window.compartirTextoUniversalWhatsApp = function(mensaje, telefono = '') {
-  window.waPendingData = { phone: telefono, message: mensaje };
+  window.waPendingData = { phone: telefono || '', message: mensaje || '' };
   const modal = document.getElementById('modal-selector-wa-universal');
+  const inp = document.getElementById('input-wa-destino-confirm-gourmet');
+  const prev = document.getElementById('box-preview-mensaje-wa-gourmet');
+  if (inp) inp.value = telefono || '';
+  if (prev) {
+    prev.textContent = mensaje || '';
+    prev.classList.add('hidden');
+  }
   if (modal) {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
@@ -4258,19 +4821,44 @@ window.compartirTextoUniversalWhatsApp = function(mensaje, telefono = '') {
 window.ejecutarEnvioWhatsAppSeleccionado = function(tipo) {
   const modal = document.getElementById('modal-selector-wa-universal');
   if (modal) modal.classList.add('hidden');
-  const phone = window.limpiarFormatoTelefonoWhatsApp(window.waPendingData.phone);
-  const text = encodeURIComponent(window.waPendingData.message || '');
-  let url = '';
-  if (tipo === 'business') {
-    if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
-      url = phone ? `whatsapp://send?phone=${phone}&text=${text}` : `whatsapp://send?text=${text}`;
-    } else {
-      url = phone ? `https://web.whatsapp.com/send?phone=${phone}&text=${text}` : `https://web.whatsapp.com/send?text=${text}`;
+  const inp = document.getElementById('input-wa-destino-confirm-gourmet');
+  const rawPhone = (inp ? inp.value : window.waPendingData.phone) || '';
+  const phone = window.limpiarFormatoTelefonoWhatsApp(rawPhone);
+  const rawMsg = window.waPendingData.message || '';
+  const text = encodeURIComponent(rawMsg);
+
+  if (tipo === 'copiar') {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(rawMsg).then(() => window.mostrarToastGourmet("📋 Mensaje copiado al portapapeles."));
     }
-  } else {
-    url = phone ? `https://api.whatsapp.com/send?phone=${phone}&text=${text}` : `https://api.whatsapp.com/send?text=${text}`;
+    return;
   }
-  window.open(url, '_blank');
+  if (tipo === 'nativo' && navigator.share) {
+    navigator.share({ title: 'TCL Gourmet Máster', text: rawMsg }).catch(() => {
+      window.open(phone ? `https://api.whatsapp.com/send?phone=${phone}&text=${text}` : `https://api.whatsapp.com/send?text=${text}`, '_blank');
+    });
+    return;
+  }
+
+  const esAndroid = /Android/i.test(navigator.userAgent);
+  const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (tipo === 'web' || !esMovil) {
+    const urlWeb = phone ? `https://web.whatsapp.com/send?phone=${phone}&text=${text}` : `https://web.whatsapp.com/send?text=${text}`;
+    window.open(urlWeb, '_blank');
+    return;
+  }
+
+  if (esAndroid) {
+    const pkg = (tipo === 'business') ? 'com.whatsapp.w4b' : 'com.whatsapp';
+    const intentUrl = phone
+      ? `intent://send?phone=${phone}&text=${text}#Intent;package=${pkg};scheme=whatsapp;end`
+      : `intent://send?text=${text}#Intent;package=${pkg};scheme=whatsapp;end`;
+    try { window.location.href = intentUrl; return; } catch(e) {}
+  }
+
+  const fallback = phone ? `https://api.whatsapp.com/send?phone=${phone}&text=${text}` : `https://api.whatsapp.com/send?text=${text}`;
+  window.open(fallback, '_blank');
 };
 
 // === PERSISTENCIA SAAS MASTER EN FIREBASE ===
@@ -4287,9 +4875,13 @@ window.obtenerClientesDesdeFirebase = async function() {
     try {
       const snapCustom = await window.db.collection("tcl_gourmet_shops").get();
       snapCustom.forEach(doc => {
-        const d = doc.data();
-        const docId = doc.id;
-        if (!docId.includes('_menu') && !docId.includes('_sales') && !docId.includes('_cierres') && !docId.includes('_facturas') && !docId.includes('_inventario')) {
+        const d = doc.data() || {};
+        const docId = String(doc.id || '');
+        const docLow = docId.toLowerCase();
+        const esDocInterno = /(_menu|_sales|_cierres|_facturas|_inventario|_vitrina_stats|_vitrina_pedidos|_gourmet_|_stats)$/i.test(docLow)
+          || docLow.includes('_vitrina_') || docLow.includes('_gourmet_');
+        const tieneDatosCuenta = Boolean(d.user || d.pass || d.nombre || d.empresa);
+        if (!esDocInterno && tieneDatosCuenta) {
           const exists = clientes.some(c => String(c.id).toUpperCase() === docId.toUpperCase() || String(c.user).toUpperCase() === docId.toUpperCase());
           if (!exists) clientes.push({ id: docId, ...d });
         }
@@ -4310,6 +4902,10 @@ window.obtenerClientesDesdeFirebase = async function() {
     ];
   }
 
+  clientes = clientes.filter(c => {
+    const cid = String(c?.id || c?.user || '').toLowerCase();
+    return cid && !cid.includes('_vitrina_stats') && !cid.includes('_vitrina_pedidos') && !cid.includes('_gourmet_menu') && !cid.includes('_gourmet_sales') && !cid.includes('_gourmet_cierres');
+  });
   window.listaClientesMasterCache = clientes;
   try { localStorage.setItem('tcl_lista_clientes_master_backup', JSON.stringify(clientes)); } catch(e3) {}
   const cntEl = document.getElementById('global-clientes-count');
@@ -4379,8 +4975,16 @@ window.validarAccAccessMasterAdmin = async function() {
     if ($('vista-master-admin')) $('vista-master-admin').classList.remove('hidden');
     window.habilitarBotonesSeguridadConsolaSaaS();
     window.registrarLogExterno('SUCCESS', 'Acceso Máster verificado.', 'Panel Supremo desbloqueado 🔒');
+    window._ultimaActividadGourmetMs = Date.now();
     await window.cargarTarifasGlobalesMasterFirestore();
+    await window.cargarMensajesMasterDesdeNube();
     await window.obtenerClientesDesdeFirebase();
+    window.actualizarContadoresMasterActivosInactivos();
+    if (window._fichaPendienteActivarGourmetSlug) {
+      const targetSlug = window._fichaPendienteActivarGourmetSlug;
+      window._fichaPendienteActivarGourmetSlug = '';
+      await window.abrirModalConfigurarClienteMaster(targetSlug);
+    }
     return;
   }
 
@@ -4415,6 +5019,79 @@ window.procesarChangeMasterPassGlobal = async function() {
   }
 };
 
+window.comprobarVigenciaSucursalGourmet = function(c) {
+  if (!c) return { valido: false, motivo: 'NO_EXISTE', esDemo: false };
+  const esDemo = !!(c.is_demo || c.esDemo || c.rango === 'DEMO' || (parseInt(c.dias, 10) || 365) <= 7);
+  if ((c.estatus || 'ACTIVO') === 'INACTIVO') return { valido: false, motivo: 'INACTIVO', esDemo };
+
+  const ahoraMs = Date.now();
+  const toleranciaMs = 15 * 60 * 1000;
+  const refCronoMs = Math.max(Number(c.ultimaRenovacionMs || 0), Number(c.fechaCreacion || 0));
+  if (refCronoMs > 0 && (ahoraMs + toleranciaMs) < refCronoMs) {
+    return { valido: false, motivo: 'RELOJ_ALTERADO', esDemo };
+  }
+
+  const diasRestantes = window.calcularDiasRestantesSucursal(c);
+  if (diasRestantes <= 0) {
+    return { valido: false, motivo: 'VENCIDO', esDemo };
+  }
+  return { valido: true, motivo: 'OK', esDemo, diasRestantes };
+};
+
+window.mostrarBloqueoLicenciaGourmet = function(motivo, esDemo) {
+  const msgEl = document.getElementById('msg-alerta-dias-vencimiento');
+  const modal = document.getElementById('modal-alerta-vencimiento-cliente');
+  let texto = "Su membresía SaaS ha vencido (0 días).";
+  if (motivo === 'RELOJ_ALTERADO') {
+    texto = "⚠️ Fecha y hora del dispositivo atrasadas respecto a la nube. Active la fecha y hora automáticas de red.";
+  } else if (motivo === 'INACTIVO') {
+    texto = "🚫 Cuenta pausada o en bóveda de inactivos. Comuníquese con Tucocel C.A. (0424-7357549).";
+  } else if (motivo === 'VENCIDO' && esDemo) {
+    texto = "⏳ Período de prueba gratuita finalizado (0 días). Tu menú y fotos siguen guardados de forma segura para cuando actives tu plan.";
+  } else if (motivo === 'VENCIDO') {
+    texto = "🚫 Suscripción vencida (0 días). Comuníquese con Tucocel C.A. para renovar y reactivar su restaurante.";
+  }
+  if (msgEl) msgEl.innerText = texto;
+  if (modal) modal.classList.remove('hidden');
+  else window.mostrarToastGourmet(texto, 'error', 6000);
+};
+
+window.actualizarSemaforoLicenciaGourmet = function(clientObj) {
+  if (!clientObj) return;
+  const dias = window.calcularDiasRestantesSucursal(clientObj);
+  const vencMs = Number(clientObj.fechaVencimiento) || (Date.now() + dias * 86400000);
+  const box = document.getElementById('box-semaforo-licencia-gourmet');
+  const icon = document.getElementById('icon-semaforo-licencia-gourmet');
+  const lbl = document.getElementById('gourmet-panel-dias-conteo');
+  const venceEl = document.getElementById('gourmet-panel-vence-fecha');
+  const esDemo = !!(clientObj.is_demo || clientObj.esDemo || clientObj.rango === 'DEMO' || (parseInt(clientObj.dias, 10) || 365) <= 7);
+
+  if (venceEl) venceEl.innerText = `• Vence ${window.formatearFechaCortaGourmet(vencMs)}`;
+  if (!lbl || !box) return;
+
+  if (dias <= 0) {
+    box.className = "lic-estado-crit bg-rose-950/90 border border-rose-500 px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-[10.5px] font-mono font-black whitespace-nowrap shrink-0 animate-pulse";
+    if (icon) icon.className = "fa-solid fa-triangle-exclamation text-rose-400 text-[10.5px] shrink-0";
+    lbl.className = "text-rose-200 font-black whitespace-nowrap";
+    lbl.innerText = "Vencido (0d)";
+  } else if (dias <= 5) {
+    box.className = "lic-estado-crit bg-rose-950/85 border border-rose-500/75 px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-[10.5px] font-mono font-black whitespace-nowrap shrink-0";
+    if (icon) icon.className = "fa-solid fa-clock text-rose-400 text-[10.5px] shrink-0 animate-bounce";
+    lbl.className = "text-rose-200 font-black whitespace-nowrap";
+    lbl.innerText = `${esDemo ? '🎁 Demo ' : '⚠️ '}${dias} ${dias === 1 ? 'Día' : 'Días'}`;
+  } else if (dias <= 15) {
+    box.className = "lic-estado-warn bg-amber-950/80 border border-amber-500/65 px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-[10.5px] font-mono font-black whitespace-nowrap shrink-0";
+    if (icon) icon.className = "fa-solid fa-hourglass-half text-amber-400 text-[10.5px] shrink-0";
+    lbl.className = "text-amber-200 font-black whitespace-nowrap";
+    lbl.innerText = `${esDemo ? '🎁 Demo ' : ''}${dias} Días`;
+  } else {
+    box.className = "lic-estado-ok bg-emerald-950/80 border border-emerald-500/60 px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-[10.5px] font-mono font-black whitespace-nowrap shrink-0";
+    if (icon) icon.className = "fa-solid fa-calendar-check text-emerald-400 text-[10.5px] shrink-0";
+    lbl.className = "text-emerald-200 font-black whitespace-nowrap";
+    lbl.innerText = `${dias} Días`;
+  }
+};
+
 window.comprobarEstatusContratoClienteLogin = async function() {
   const user = $('comercio-user-field') ? $('comercio-user-field').value.trim().toLowerCase() : '';
   const pass = $('comercio-pass-field') ? $('comercio-pass-field').value.trim() : '';
@@ -4422,23 +5099,26 @@ window.comprobarEstatusContratoClienteLogin = async function() {
 
   try {
     const listado = await window.obtenerClientesDesdeFirebase();
-    let match = listado.find(c => String(c.user).toLowerCase() === user && String(c.pass) === pass);
+    const passHashInput = await window.calcularHashSHA256Gourmet(pass);
+    let match = listado.find(c =>
+      String(c.user).toLowerCase() === user &&
+      (String(c.pass) === pass || (c.passHash && passHashInput && c.passHash === passHashInput))
+    );
     if (!match && user === "demo" && pass === "123456") {
-      match = { id: "demo", nombre: "RESTAURANTE GOURMET TCL (DEMO)", rif: "J-31378837-6", dir: "Cordero, Táchira", tlf: "04247357549", user: "demo", pass: "123456", rubro: "GOURMET", dias: 365, is_demo: true, contrato_firmado: true };
+      match = { id: "demo", nombre: "RESTAURANTE GOURMET TCL (DEMO)", rif: "J-31378837-6", dir: "Cordero, Táchira", tlf: "04247357549", user: "demo", pass: "123456", rubro: "GOURMET", dias: 365, estatus: "ACTIVO", is_demo: true, contrato_firmado: true };
     }
     if (!match) return window.mostrarToastGourmet("❌ Usuario o contraseña incorrectos.");
 
     infoClienteAbiertoDinamico = match;
     window.infoClienteAbiertoDinamico = match;
 
-    const diasRestantes = window.calcularDiasRestantesSucursal(match);
-    if (diasRestantes <= 0) {
-      if ($('msg-alerta-dias-vencimiento')) $('msg-alerta-dias-vencimiento').innerText = "Su membresía SaaS ha vencido (0 días).";
-      if ($('modal-alerta-vencimiento-cliente')) $('modal-alerta-vencimiento-cliente').classList.remove('hidden');
+    const vig = window.comprobarVigenciaSucursalGourmet(match);
+    if (!vig.valido) {
+      window.mostrarBloqueoLicenciaGourmet(vig.motivo, vig.esDemo);
       return;
     }
 
-    if (!match.is_demo && match.rango !== 'DEMO' && !match.contrato_firmado) {
+    if (!vig.esDemo && !match.contrato_firmado) {
       window.clienteLoginPendienteFirma = match;
       if ($('vista-entorno-cliente')) $('vista-entorno-cliente').classList.add('hidden');
       if ($('vista-publica-contrato-cliente')) $('vista-publica-contrato-cliente').classList.remove('hidden');
@@ -4447,10 +5127,11 @@ window.comprobarEstatusContratoClienteLogin = async function() {
       if ($('cli-input-rif')) $('cli-input-rif').value = match.rif || '';
       if ($('cli-input-tlf')) $('cli-input-tlf').value = match.tlf || '';
       if ($('cli-input-dir')) $('cli-input-dir').value = match.dir || '';
+      if ($('cli-input-firma-nombre')) $('cli-input-firma-nombre').value = match.responsable || '';
       return;
     }
 
-    await window.activarEntornoGourmetSucursal(match, diasRestantes);
+    await window.activarEntornoGourmetSucursal(match, vig.diasRestantes);
   } catch (err) {
     console.error("Error login sucursal:", err);
     window.mostrarToastGourmet("❌ Error al conectar con el servidor.");
@@ -4460,6 +5141,7 @@ window.comprobarEstatusContratoClienteLogin = async function() {
 window.activarEntornoGourmetSucursal = async function(clientObj, diasRestantes) {
   infoClienteAbiertoDinamico = clientObj;
   window.infoClienteAbiertoDinamico = clientObj;
+  window._ultimaActividadGourmetMs = Date.now();
 
   if ($('vista-vitrina-publica')) { $('vista-vitrina-publica').classList.add('hidden'); $('vista-vitrina-publica').style.display = ''; }
   if ($('diagnostico-master-flotante')) $('diagnostico-master-flotante').classList.add('hidden');
@@ -4471,7 +5153,7 @@ window.activarEntornoGourmetSucursal = async function(clientObj, diasRestantes) 
   const rifInfo = clientObj.rif ? `RIF: ${clientObj.rif} | ` : '';
   if ($('header-biz-name')) $('header-biz-name').innerText = clientObj.empresa || clientObj.nombre || "Restaurante Gourmet";
   if ($('header-biz-info')) $('header-biz-info').innerText = `${rifInfo}${clientObj.dir || "Cordero, Táchira"} | Tel: ${clientObj.tlf || "0424-7357549"}`;
-  if ($('gourmet-panel-dias-conteo')) $('gourmet-panel-dias-conteo').innerText = `${diasRestantes} Días`;
+  window.actualizarSemaforoLicenciaGourmet(clientObj);
 
   if (esMasterActivoSession) {
     if ($('btn-retorno-master-gourmet')) $('btn-retorno-master-gourmet').classList.remove('hidden');
@@ -4480,6 +5162,7 @@ window.activarEntornoGourmetSucursal = async function(clientObj, diasRestantes) 
   }
 
   window.iniciarEscuchaTiempoRealGourmet(clientObj.id || clientObj.user || 'demo');
+  window.verificarNovedadesSistemaGourmet();
   if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
 };
 
@@ -4543,6 +5226,43 @@ window.cargarTarifasGlobalesMasterFirestore = async function() {
   } catch(e) {}
 };
 
+window.recalcularTarifasSaasModalGourmet = function() {
+  const copRate = parseFloat(document.getElementById('master-tasa-cop')?.value) || 3900;
+  const bsRate = parseFloat(document.getElementById('master-tasa-bs')?.value) || 40;
+  const refEl = document.getElementById('lbl-tarifas-tasas-ref');
+  if (refEl) refEl.innerText = `COP: ${window.formatearMontoCOP(copRate)} • Bs: ${window.formatearTasaBs(bsRate)}`;
+
+  const p1 = parseFloat(document.getElementById('tarifa-m1')?.value) || 0;
+  const p3 = parseFloat(document.getElementById('tarifa-m3')?.value) || 0;
+  const p6 = parseFloat(document.getElementById('tarifa-m6')?.value) || 0;
+  const p12 = parseFloat(document.getElementById('tarifa-m12')?.value) || 0;
+
+  const setConv = (key, usdVal) => {
+    const cop = usdVal * copRate;
+    const bs = bsRate > 0 ? (cop / bsRate) : 0;
+    const elCop = document.getElementById('lbl-tarifa-cop-' + key);
+    const elBs = document.getElementById('lbl-tarifa-bs-' + key);
+    if (elCop) elCop.innerText = `${window.formatearMontoCOP(cop)} COP`;
+    if (elBs) elBs.innerText = `${window.formatearMontoVES(bs)} Bs`;
+  };
+  setConv('m1', p1);
+  setConv('m3', p3);
+  setConv('m6', p6);
+  setConv('m12', p12);
+
+  const ah3 = Math.max(0, (p1 * 3) - p3);
+  const ah6 = Math.max(0, (p1 * 6) - p6);
+  const ah12 = Math.max(0, (p1 * 12) - p12);
+  if (document.getElementById('lbl-tarifa-ahorro-m3')) document.getElementById('lbl-tarifa-ahorro-m3').innerText = ah3 > 0 ? `Ahorras $${ah3}` : '3 MESES';
+  if (document.getElementById('lbl-tarifa-ahorro-m6')) document.getElementById('lbl-tarifa-ahorro-m6').innerText = ah6 > 0 ? `Ahorras $${ah6}` : '6 MESES';
+  if (document.getElementById('lbl-tarifa-ahorro-m12')) document.getElementById('lbl-tarifa-ahorro-m12').innerText = ah12 > 0 ? `Ahorras $${ah12}` : '1 AÑO';
+};
+
+window.abrirModalTarifasSaasGourmet = function() {
+  window.recalcularTarifasSaasModalGourmet();
+  document.getElementById('modal-editor-tarifas')?.classList.remove('hidden');
+};
+
 window.guardarTarifasGlobalesMasterFirestore = async function() {
   try {
     const m1 = parseFloat($('tarifa-m1').value) || 25;
@@ -4558,11 +5278,76 @@ window.guardarTarifasGlobalesMasterFirestore = async function() {
   } catch(e) { console.error(e); }
 };
 
-window.abrirBovedaSubEntornosMasterModal = async function() {
+window.tabClientesMasterActual = 'ACTIVOS';
+window._visitasVitrinaCacheMaster = {};
+
+window.actualizarContadoresMasterActivosInactivos = function() {
+  const lista = Array.isArray(window.listaClientesMasterCache) ? window.listaClientesMasterCache : [];
+  const act = lista.filter(c => (c.estatus || 'ACTIVO') !== 'INACTIVO').length;
+  const ina = lista.filter(c => (c.estatus || 'ACTIVO') === 'INACTIVO').length;
+  if ($('cnt-gourmet-activos')) $('cnt-gourmet-activos').innerText = act;
+  if ($('cnt-gourmet-inactivos')) $('cnt-gourmet-inactivos').innerText = ina;
+  if ($('cnt-tab-cli-activos')) $('cnt-tab-cli-activos').innerText = act;
+  if ($('cnt-tab-cli-inactivos')) $('cnt-tab-cli-inactivos').innerText = ina;
+  if ($('global-clientes-count')) $('global-clientes-count').innerText = act;
+};
+
+window.cerrarSesionMasterAdmin = function(porInactividad = false) {
+  esMasterActivoSession = false;
+  window.detenerEscuchaTiempoRealGourmet();
+  if ($('vista-master-admin')) $('vista-master-admin').classList.add('hidden');
+  if ($('vista-entorno-gourmet')) $('vista-entorno-gourmet').classList.add('hidden');
+  if ($('diagnostico-master-flotante')) $('diagnostico-master-flotante').classList.add('hidden');
+  if ($('bloque-login-master')) $('bloque-login-master').classList.remove('hidden');
+  if ($('master-pass-field')) $('master-pass-field').value = '';
+  if (porInactividad) window.mostrarToastGourmet("🔒 Sesión Máster cerrada por 20 minutos de inactividad.", 'warning', 5000);
+};
+
+window.cambiarTabClientesMaster = function(tab) {
+  window.tabClientesMasterActual = (tab === 'INACTIVOS') ? 'INACTIVOS' : 'ACTIVOS';
+  const btnAct = document.getElementById('btn-tab-cli-activos');
+  const btnIna = document.getElementById('btn-tab-cli-inactivos');
+  const tit = document.getElementById('lbl-titulo-modal-comercios-master');
+  if (window.tabClientesMasterActual === 'INACTIVOS') {
+    if (btnAct) btnAct.className = "py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5";
+    if (btnIna) btnIna.className = "py-2 rounded-xl bg-rose-600 text-white shadow flex items-center justify-center gap-1.5";
+    if (tit) tit.innerHTML = '<i class="fa-solid fa-box-archive text-rose-400 mr-1"></i> Bóveda de Restaurantes Inactivos';
+  } else {
+    if (btnAct) btnAct.className = "py-2 rounded-xl bg-emerald-600 text-white shadow flex items-center justify-center gap-1.5";
+    if (btnIna) btnIna.className = "py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5";
+    if (tit) tit.innerHTML = '<i class="fa-solid fa-store text-blue-400 mr-1"></i> Base de Restaurantes Activos';
+  }
+  window.renderizarGridClientesMasterFiltrado();
+};
+
+window.abrirBovedaSubEntornosMasterModal = async function(tabInicial = 'ACTIVOS') {
   window.listaClientesMasterCache = await window.obtenerClientesDesdeFirebase();
+  window.actualizarContadoresMasterActivosInactivos();
   if ($('input-buscar-cliente-master')) $('input-buscar-cliente-master').value = "";
-  await window.renderizarGridClientesMasterFiltrado();
+  window.cambiarTabClientesMaster(tabInicial === 'INACTIVOS' ? 'INACTIVOS' : 'ACTIVOS');
   $('modal-sub-lista-comercios').classList.remove('hidden');
+  window.cargarEstadisticasVisitasParaMaster();
+};
+
+window.cargarEstadisticasVisitasParaMaster = async function() {
+  if (!window.db) return;
+  try {
+    const hoyISO = new Date().toISOString().slice(0, 10);
+    const snap = await window.db.collection("tcl_gourmet_shops").get();
+    snap.forEach(doc => {
+      if (doc.id.endsWith('_vitrina_stats')) {
+        const key = doc.id.replace('_vitrina_stats', '').toLowerCase();
+        const d = doc.data() || {};
+        window._visitasVitrinaCacheMaster[key] = {
+          hoy: (d.fechaHoy === hoyISO) ? (Number(d.visitasHoy) || 0) : 0,
+          total: Number(d.visitasTotal) || 0
+        };
+      }
+    });
+    if (!$('modal-sub-lista-comercios')?.classList.contains('hidden')) {
+      window.renderizarGridClientesMasterFiltrado();
+    }
+  } catch(e) {}
 };
 
 window.renderizarGridClientesMasterFiltrado = async function() {
@@ -4570,11 +5355,16 @@ window.renderizarGridClientesMasterFiltrado = async function() {
   if (!grid) return;
   const filtro = (document.getElementById('input-buscar-cliente-master')?.value || "").trim().toUpperCase();
   let listado = await window.obtenerClientesDesdeFirebase();
+  window.actualizarContadoresMasterActivosInactivos();
+
+  const targetInactivo = (window.tabClientesMasterActual === 'INACTIVOS');
+  listado = listado.filter(c => targetInactivo ? ((c.estatus || 'ACTIVO') === 'INACTIVO') : ((c.estatus || 'ACTIVO') !== 'INACTIVO'));
 
   if (filtro) {
     listado = listado.filter(c =>
       (c.nombre && c.nombre.toUpperCase().includes(filtro)) ||
       (c.empresa && c.empresa.toUpperCase().includes(filtro)) ||
+      (c.responsable && c.responsable.toUpperCase().includes(filtro)) ||
       (c.user && c.user.toUpperCase().includes(filtro)) ||
       (c.id && String(c.id).toUpperCase().includes(filtro)) ||
       (c.rif && c.rif.toUpperCase().includes(filtro)) ||
@@ -4583,64 +5373,239 @@ window.renderizarGridClientesMasterFiltrado = async function() {
   }
 
   if (listado.length === 0) {
-    grid.innerHTML = '<p class="text-center text-slate-400 italic col-span-full py-8 text-xs font-mono">No se encontraron restaurantes registrados.</p>';
+    grid.innerHTML = `<p class="text-center text-slate-400 italic col-span-full py-8 text-xs font-mono">No hay restaurantes en ${targetInactivo ? 'Bóveda de Inactivos' : 'Base de Activos'}.</p>`;
     return;
   }
 
   grid.innerHTML = listado.map(c => {
     const clientKey = c.id || c.user || 'cliente';
     const rName = cleanHTMLInput((c.empresa || c.nombre || clientKey).toUpperCase());
+    const respVal = cleanHTMLInput(c.responsable || '');
     const rifVal = cleanHTMLInput(c.rif || 'Sin RIF');
     const tlfVal = cleanHTMLInput(c.tlf || 'Sin WhatsApp');
     const dirVal = cleanHTMLInput(c.dir || 'Sin dirección');
     const passVal = cleanHTMLInput(c.pass || '******');
-    const promotorName = cleanHTMLInput((c.promotor || 'TUCOCEL').toUpperCase());
     const diasVal = window.calcularDiasRestantesSucursal(c);
+    const esDemo = !!(c.is_demo || c.esDemo || c.rango === 'DEMO' || (parseInt(c.dias, 10) || 365) <= 7);
+    const vencMs = Number(c.fechaVencimiento) || (Date.now() + diasVal * 86400000);
+    const planLabel = window.obtenerFormatoPlanTextGourmet(c.dias || 365);
+    const visKey = String(c.id || c.user || '').toLowerCase();
+    const vis = window._visitasVitrinaCacheMaster[visKey] || window._visitasVitrinaCacheMaster[String(c.user || '').toLowerCase()] || { hoy: 0, total: 0 };
+
+    const badgeEstadoFirma = c.contrato_firmado
+      ? `<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[8px] font-black px-2 py-0.5 rounded-full uppercase">✓ Firmado</span>`
+      : (c.pendienteActivacion
+        ? `<span class="bg-amber-400 text-slate-950 text-[8px] font-black px-2 py-0.5 rounded-full uppercase animate-pulse">⏳ Lead 7D Nuevo</span>`
+        : `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[8px] font-black px-2 py-0.5 rounded-full uppercase">⏳ Pendiente</span>`);
 
     return `
-      <div class="bg-slate-900 border border-slate-800 hover:border-purple-500/40 rounded-3xl p-4 space-y-3 shadow-xl relative overflow-hidden transition-all flex flex-col justify-between group">
-        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-          <span class="bg-purple-600/20 text-purple-400 border border-purple-500/40 text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow font-mono flex items-center gap-1"><i class="fa-solid fa-utensils text-[9px]"></i> GOURMET MASTER</span>
-          <span class="text-[8.5px] text-slate-400 font-mono uppercase font-bold tracking-wide flex items-center gap-1"><i class="fa-solid fa-user-tie text-[9px]"></i> ${promotorName}</span>
+      <div class="bg-slate-900 border ${diasVal <= 0 ? 'border-rose-500/60' : (esDemo ? 'border-purple-500/50' : 'border-slate-800 hover:border-blue-500/40')} rounded-3xl p-4 space-y-2.5 shadow-xl relative overflow-hidden transition-all flex flex-col justify-between">
+        <div class="flex justify-between items-center gap-1 border-b border-slate-800 pb-2">
+          <span class="${esDemo ? 'bg-purple-600/25 text-purple-300 border-purple-500/40' : 'bg-blue-600/20 text-blue-300 border-blue-500/40'} border text-[8.5px] font-black px-2 py-0.5 rounded-full uppercase font-mono">${esDemo ? '🎁 ' : '🍽️ '}${planLabel}</span>
+          ${badgeEstadoFirma}
         </div>
         <div class="space-y-1.5">
-          <h4 class="font-black text-white text-xs sm:text-sm uppercase tracking-tight">${rName}</h4>
+          <h4 class="font-black text-white text-xs sm:text-sm uppercase tracking-tight leading-snug">${rName}</h4>
           <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/80 text-[10px] font-mono space-y-1 text-slate-300">
+            ${respVal ? `<p>👔 Resp: <strong class="text-sky-300">${respVal}</strong></p>` : ''}
             <p>🆔 RIF: <strong class="text-white">${rifVal}</strong></p>
-            <p>📱 WhatsApp: <strong class="text-emerald-400">${tlfVal}</strong></p>
+            <p>📱 WA: <strong class="text-emerald-400">${tlfVal}</strong></p>
             <p>📍 Dir: <span class="text-slate-300">${dirVal}</span></p>
-            <p>👤 ID: <strong class="text-amber-400">${cleanHTMLInput(c.user || clientKey)}</strong> | 🔑 <strong class="text-purple-300">${passVal}</strong></p>
+            <div class="bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-1.5 flex flex-wrap items-center justify-between gap-1.5 mt-1">
+              <span>👤 Usuario: <strong class="text-amber-300">${cleanHTMLInput(c.user || clientKey)}</strong></span>
+              <span>🔑 Clave: <strong class="text-emerald-300 bg-emerald-950/60 border border-emerald-500/35 px-1.5 py-0.5 rounded">${passVal}</strong></span>
+            </div>
+            <p class="text-sky-300 font-bold">👁️ Vitrina: <strong>${vis.hoy} hoy</strong> • ${vis.total} total</p>
           </div>
         </div>
-        <div class="bg-slate-950 p-2.5 rounded-2xl border border-slate-800/80 flex justify-between items-center font-mono text-xs shadow-inner">
-          <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">TIEMPO RESTANTE:</span>
-          <span class="${diasVal <= 15 ? 'text-red-400 animate-pulse font-black' : 'text-emerald-400 font-black'} text-sm">${diasVal > 0 ? diasVal + ' Días' : 'VENCIDO'}</span>
+        <div class="bg-slate-950 p-2 rounded-2xl border border-slate-800/80 flex justify-between items-center font-mono text-[10.5px]">
+          <span class="text-slate-400">Vence ${window.formatearFechaCortaGourmet(vencMs)}</span>
+          <span class="${diasVal <= 0 ? 'text-rose-400 animate-pulse font-black' : (diasVal <= 7 ? 'text-amber-400 font-black' : 'text-emerald-400 font-black')}">${diasVal > 0 ? diasVal + ' Días' : 'VENCIDO'}</span>
         </div>
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button onclick="window.abrirModalConfigurarClienteMaster('${cleanHTMLInput(clientKey)}')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold py-2.5 rounded-xl uppercase tracking-wider shadow active:scale-95 transition-all"><i class="fa-solid fa-sliders mr-1"></i> CONFIG</button>
-          <button onclick="window.ingresarDirectoACajaDesdeMasterAdmin('${cleanHTMLInput(clientKey)}')" class="bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-black py-2.5 rounded-xl uppercase tracking-wider shadow flex items-center justify-center gap-1.5 active:scale-95 transition-all">ENTRAR <i class="fa-solid fa-arrow-right text-[9px]"></i></button>
+        <div class="grid grid-cols-3 gap-1.5 pt-1">
+          <button onclick="window.verExpedienteKYCGourmet('${cleanHTMLInput(clientKey)}')" class="bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-[9.5px] font-black py-2 rounded-xl uppercase">🪪 KYC</button>
+          <button onclick="window.abrirModalConfigurarClienteMaster('${cleanHTMLInput(clientKey)}')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[9.5px] font-bold py-2 rounded-xl uppercase">⚙️ Config</button>
+          ${!targetInactivo
+            ? `<button onclick="window.ingresarDirectoACajaDesdeMasterAdmin('${cleanHTMLInput(clientKey)}')" class="bg-purple-600 hover:bg-purple-500 text-white text-[9.5px] font-black py-2 rounded-xl uppercase shadow">Entrar ➔</button>`
+            : `<button onclick="window.pausarOReactivarClienteGourmet('${cleanHTMLInput(clientKey)}', 'ACTIVO')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[9.5px] font-black py-2 rounded-xl uppercase shadow">↺ Activar</button>`
+          }
         </div>
+        ${!targetInactivo ? `
+          <div class="space-y-1.5 pt-2 border-t border-dashed border-slate-800 text-[9.5px] font-black uppercase">
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="window.abrirModalReinicioComercioMasterGourmet('${cleanHTMLInput(clientKey)}', 'MOVIMIENTOS')" class="bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 py-2 px-2 rounded-xl flex items-center justify-center gap-1" title="Borra ventas y comandas conservando el menú">🧹 Limpiar Ventas</button>
+              <button type="button" onclick="window.abrirModalReinicioComercioMasterGourmet('${cleanHTMLInput(clientKey)}', 'TODO')" class="bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 py-2 px-2 rounded-xl flex items-center justify-center gap-1" title="Reinicia menú y ventas conservando la cuenta">↺ Reiniciar Todo</button>
+            </div>
+            <button type="button" onclick="window.pausarOReactivarClienteGourmet('${cleanHTMLInput(clientKey)}', 'INACTIVO')" class="w-full bg-slate-800 hover:bg-rose-600/30 text-slate-200 border border-slate-700 py-2 px-2 rounded-xl flex items-center justify-center gap-1.5" title="Mover a Bóveda de Inactivos">⏸️ Pausar Cuenta (Mover a Inactivos)</button>
+          </div>
+        ` : `
+          <button type="button" onclick="window.eliminarClienteDefinitivoGourmet('${cleanHTMLInput(clientKey)}')" class="w-full bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 py-2 rounded-xl text-[9.5px] font-black uppercase transition-all">🗑️ Eliminar Definitivamente</button>
+        `}
       </div>
     `;
   }).join('');
 };
 
+window.pausarOReactivarClienteGourmet = async function(clientKey, nuevoEstatus) {
+  const accion = nuevoEstatus === 'INACTIVO' ? 'pausar y mover a la Bóveda de Inactivos' : 'reactivar';
+  if (!(await window.confirmarAccionGourmet(`¿Deseas ${accion} este restaurante?`, 'Estado de Cuenta'))) return;
+  const listado = await window.obtenerClientesDesdeFirebase();
+  const idx = listado.findIndex(c => String(c.id) === String(clientKey) || String(c.user) === String(clientKey));
+  if (idx === -1) return;
+  listado[idx].estatus = nuevoEstatus;
+  await window.guardarClientesEnFirebase(listado);
+  window.mostrarToastGourmet(nuevoEstatus === 'INACTIVO' ? "⏸️ Restaurante movido a Bóveda de Inactivos." : "✅ Restaurante reactivado con éxito.");
+  await window.renderizarGridClientesMasterFiltrado();
+};
+
+window.eliminarClienteDefinitivoGourmet = async function(clientKey) {
+  if (!(await window.confirmarAccionGourmet("🚨 ¿Eliminar permanentemente este restaurante de la base de datos? Esta acción no se puede deshacer.", "Borrado Definitivo"))) return;
+  const listado = await window.obtenerClientesDesdeFirebase();
+  const idx = listado.findIndex(c => String(c.id) === String(clientKey) || String(c.user) === String(clientKey));
+  if (idx === -1) return;
+  listado.splice(idx, 1);
+  await window.guardarClientesEnFirebase(listado);
+  window.mostrarToastGourmet("🗑️ Restaurante eliminado definitivamente.");
+  await window.renderizarGridClientesMasterFiltrado();
+};
+
+window.verExpedienteKYCGourmet = async function(clientKey) {
+  const listado = await window.obtenerClientesDesdeFirebase();
+  const c = listado.find(x => String(x.id) === String(clientKey) || String(x.user) === String(clientKey));
+  if (!c) return;
+  const box = document.getElementById('contenido-visor-kyc-gourmet');
+  if (box) {
+    const fechaFirma = c.fechaFirmaContrato ? new Date(c.fechaFirmaContrato).toLocaleString() : 'Pendiente de firma';
+    box.innerHTML = `
+      <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 space-y-1.5">
+        <p><span class="text-slate-400">Restaurante:</span> <strong class="text-white">${cleanHTMLInput(c.empresa || c.nombre || '')}</strong></p>
+        <p><span class="text-slate-400">Responsable:</span> <strong class="text-sky-300">${cleanHTMLInput(c.responsable || 'No indicado')}</strong></p>
+        <p><span class="text-slate-400">RIF / CI:</span> <strong class="text-white">${cleanHTMLInput(c.rif || 'N/A')}</strong></p>
+        <p><span class="text-slate-400">WhatsApp:</span> <strong class="text-emerald-400">${cleanHTMLInput(c.tlf || 'N/A')}</strong></p>
+        <p><span class="text-slate-400">Dirección:</span> <span class="text-slate-200">${cleanHTMLInput(c.dir || 'N/A')}</span></p>
+        <p><span class="text-slate-400">Ramo:</span> <span class="text-amber-300">${cleanHTMLInput(c.ramo || 'GOURMET')}</span></p>
+      </div>
+      <div class="bg-slate-950 p-3.5 rounded-2xl border ${c.contrato_firmado ? 'border-emerald-500/40' : 'border-amber-500/40'} space-y-1.5">
+        <p class="font-black uppercase ${c.contrato_firmado ? 'text-emerald-400' : 'text-amber-400'}">${c.contrato_firmado ? '✅ CONTRATO DIGITAL FIRMADO' : '⏳ CONTRATO PENDIENTE DE FIRMA'}</p>
+        <p><span class="text-slate-400">Firmante:</span> <strong class="text-white">${cleanHTMLInput(c.firmaNombre || c.responsable || '—')}</strong></p>
+        <p><span class="text-slate-400">Cédula Firma:</span> <strong class="text-white">${cleanHTMLInput(c.firmaCedula || '—')}</strong></p>
+        <p><span class="text-slate-400">Fecha Firma:</span> <span class="text-slate-300">${cleanHTMLInput(fechaFirma)}</span></p>
+      </div>
+    `;
+  }
+  document.getElementById('modal-visor-kyc-gourmet')?.classList.remove('hidden');
+};
+
+window.abrirModalReinicioComercioMasterGourmet = async function(clientKey, modo) {
+  if (!esMasterActivoSession) return;
+  const listado = await window.obtenerClientesDesdeFirebase();
+  const c = listado.find(x => String(x.id) === String(clientKey) || String(x.user) === String(clientKey));
+  if (!c) return;
+  const esTodo = (modo === 'TODO');
+  document.getElementById('reinicio-comercio-id').value = c.id || c.user;
+  document.getElementById('reinicio-comercio-modo').value = esTodo ? 'TODO' : 'MOVIMIENTOS';
+  document.getElementById('lbl-reinicio-comercio-nombre').innerText = (c.empresa || c.nombre || c.user || '').toUpperCase();
+  document.getElementById('lbl-reinicio-comercio-slug').innerText = '/' + (c.user || c.id || '');
+  document.getElementById('input-confirmacion-reinicio-master').value = '';
+  const hdr = document.getElementById('header-modal-reinicio-master');
+  const tit = document.getElementById('titulo-modal-reinicio-master');
+  const box = document.getElementById('box-explicacion-reinicio-master');
+  const btn = document.getElementById('btn-ejecutar-reinicio-master');
+
+  if (esTodo) {
+    if (hdr) hdr.className = "bg-rose-700 px-5 py-3.5 text-white flex justify-between items-center";
+    if (tit) tit.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-300 mr-1"></i> Reiniciar Restaurante desde Cero';
+    if (box) {
+      box.className = "rounded-2xl p-3.5 border border-rose-500/40 bg-rose-950/30 text-slate-200 text-[11px] leading-relaxed space-y-2";
+      box.innerHTML = `<p class="font-black text-rose-300">🚨 Se borrarán todas las ventas, comandas abiertas, gastos, anulaciones, cierres Z y TAMBIÉN todo el menú.</p><p class="text-emerald-300">✅ Se conservan intactos la cuenta, usuario, contraseña y días de licencia.</p>`;
+    }
+    if (btn) { btn.className = "py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black uppercase text-xs shadow"; btn.innerText = "Sí, Reiniciar Todo"; }
+  } else {
+    if (hdr) hdr.className = "bg-amber-600 px-5 py-3.5 text-white flex justify-between items-center";
+    if (tit) tit.innerHTML = '<i class="fa-solid fa-broom mr-1"></i> Limpiar Movimientos (Conservar Menú)';
+    if (box) {
+      box.className = "rounded-2xl p-3.5 border border-amber-500/40 bg-amber-950/30 text-slate-200 text-[11px] leading-relaxed space-y-2";
+      box.innerHTML = `<p class="font-black text-amber-300">⚠️ Se borrarán únicamente ventas, comandas abiertas, gastos, anulaciones y cierres Z de prueba.</p><p class="text-emerald-300">✅ Todo el menú (platos, precios y fotos), mesas y días de licencia se conservan 100% intactos.</p>`;
+    }
+    if (btn) { btn.className = "py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black uppercase text-xs shadow"; btn.innerText = "Sí, Limpiar Movimientos"; }
+  }
+  document.getElementById('modal-reinicio-comercio-master')?.classList.remove('hidden');
+};
+
+window.ejecutarReinicioComercioMasterGourmet = async function() {
+  if (!esMasterActivoSession) return;
+  const conf = (document.getElementById('input-confirmacion-reinicio-master')?.value || '').trim().toUpperCase();
+  if (conf !== 'SI') return window.mostrarToastGourmet("⚠️ Escribe exactamente la palabra SI para confirmar.", 'warning');
+  const shopId = document.getElementById('reinicio-comercio-id')?.value;
+  const modo = document.getElementById('reinicio-comercio-modo')?.value;
+  if (!shopId || !window.db) return;
+
+  try {
+    await window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_sales").set({
+      salesHistory: [], occupiedTables: {}, gastosTurno: [], anulacionesAudit: [], updatedAt: Date.now()
+    });
+    await window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_cierres").set({
+      lista: [], updatedAt: Date.now()
+    });
+    await window.db.collection("tcl_gourmet_shops").doc(shopId + "_vitrina_pedidos").set({
+      ultimoPedido: null, updatedAt: Date.now()
+    });
+    if (modo === 'TODO') {
+      await window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_menu").set({
+        menu: [], totalTablesCount: 8, updatedAt: Date.now()
+      }, { merge: true });
+    }
+    document.getElementById('modal-reinicio-comercio-master')?.classList.add('hidden');
+    window.mostrarToastGourmet(modo === 'TODO' ? "✅ Restaurante reiniciado desde cero." : "✅ Movimientos limpiados. El menú con fotos y precios quedó intacto.");
+  } catch(e) {
+    window.mostrarToastGourmet("❌ Error ejecutando limpieza: " + e.message);
+  }
+};
+
+window.actualizarEnlacesConfigGourmet = function() {
+  const user = ($('cfg-user')?.value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+  const base = window.TCL_GOURMET_BASE_URL;
+  if ($('cfg-link-admin-url')) $('cfg-link-admin-url').value = user ? `${base}?user=${user}&modo=admin` : '';
+  if ($('cfg-link-url')) $('cfg-link-url').value = user ? `${base}?vitrina=${user}` : '';
+};
+
 window.autoGenerarIdUsuarioBloqueado = function() {
   const inputNombre = $('cfg-nombre');
   if (!inputNombre) return;
-  const cleanId = inputNombre.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-  if ($('cfg-user')) $('cfg-user').value = cleanId;
-  if (cleanId && $('cfg-link-url')) $('cfg-link-url').value = `${window.location.href.split('?')[0]}?user=${cleanId}`;
+  const cleanId = inputNombre.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, '').slice(0, 22);
+  if ($('cfg-user') && !window._editandoClienteExistenteMaster) $('cfg-user').value = cleanId;
+  window.actualizarEnlacesConfigGourmet();
 };
 
 window.asignarDiasSimulador = function(amount, boton) {
-  diasSimuladosValor = amount;
-  if ($('cfg-dias-display')) $('cfg-dias-display').innerText = `${diasSimuladosValor} Días Seleccionados`;
+  diasSimuladosValor = parseInt(amount, 10) || 30;
+  if ($('cfg-dias-manual')) $('cfg-dias-manual').value = '';
+  if ($('cfg-dias-display')) $('cfg-dias-display').innerText = `${diasSimuladosValor} Días (${window.obtenerFormatoPlanTextGourmet(diasSimuladosValor)})`;
+  if ($('cfg-rango')) $('cfg-rango').value = (diasSimuladosValor <= 7) ? 'DEMO' : 'CLIENTE';
   document.querySelectorAll('.tiempo-btn').forEach(btn => {
-    btn.className = "tiempo-btn bg-slate-900 text-slate-300 text-[10px] py-3 font-extrabold rounded-xl transition-all border border-slate-800";
+    const isDemoBtn = (parseInt(btn.getAttribute('data-dias'), 10) || 30) <= 7;
+    btn.className = isDemoBtn
+      ? "tiempo-btn bg-slate-900 text-purple-300 text-[10px] py-2 font-extrabold rounded-xl transition-all border border-purple-500/30"
+      : "tiempo-btn bg-slate-900 text-slate-300 text-[10px] py-2.5 font-extrabold rounded-xl transition-all border border-slate-800";
   });
   if (boton) {
-    boton.className = "tiempo-btn bg-purple-600 text-white text-[10px] py-3 font-black rounded-xl shadow transition-all border border-purple-400";
+    boton.className = "tiempo-btn bg-purple-600 text-white text-[10px] py-2.5 font-black rounded-xl shadow transition-all border border-purple-400";
+  }
+};
+
+window.establecerDiasManualGourmet = function(val) {
+  const d = parseInt(val, 10);
+  if (isNaN(d) || d <= 0) return;
+  diasSimuladosValor = d;
+  if ($('cfg-dias-display')) $('cfg-dias-display').innerText = `${d} Días (${window.obtenerFormatoPlanTextGourmet(d)})`;
+  if ($('cfg-rango')) $('cfg-rango').value = (d <= 7) ? 'DEMO' : 'CLIENTE';
+};
+
+window.copyLinkAdminGourmet = function() {
+  const input = $('cfg-link-admin-url');
+  if (input && input.value && navigator.clipboard) {
+    navigator.clipboard.writeText(input.value);
+    window.mostrarToastGourmet("📋 Enlace de Panel / Caja copiado.");
   }
 };
 
@@ -4648,7 +5613,7 @@ window.copyLinkPortapapelesDemo = function() {
   const input = $('cfg-link-url');
   if (input && input.value && navigator.clipboard) {
     navigator.clipboard.writeText(input.value);
-    window.mostrarToastGourmet("📋 Enlace copiado al portapapeles.");
+    window.mostrarToastGourmet("📋 Enlace de Vitrina Pública copiado.");
   }
 };
 
@@ -4670,125 +5635,141 @@ window.cargarPromotoresDesplegableConfig = async function(valorSeleccionado = ""
   } catch(e) {}
 };
 
+window._editandoClienteExistenteMaster = false;
+
 window.abrirModalCrearPerfil = async function() {
   await window.cargarPromotoresDesplegableConfig();
+  window._editandoClienteExistenteMaster = false;
   idSeleccionadoActual = "gourmet-" + Date.now();
   diasSimuladosValor = 365;
-  if ($('cfg-modal-titulo')) $('cfg-modal-titulo').innerText = "REGISTRAR RESTAURANTE";
+  if ($('cfg-modal-titulo')) $('cfg-modal-titulo').innerText = "REGISTRAR NUEVO RESTAURANTE";
   if ($('cfg-nombre')) $('cfg-nombre').value = "";
+  if ($('cfg-responsable')) $('cfg-responsable').value = "";
   if ($('cfg-rif')) $('cfg-rif').value = "";
   if ($('cfg-tlf')) $('cfg-tlf').value = "";
   if ($('cfg-dir')) $('cfg-dir').value = "";
   if ($('cfg-redes')) $('cfg-redes').value = "";
   if ($('cfg-user')) $('cfg-user').value = "";
   if ($('cfg-pass')) $('cfg-pass').value = "";
+  if ($('cfg-dias-manual')) $('cfg-dias-manual').value = "";
   if ($('cfg-promotor-asignado')) $('cfg-promotor-asignado').value = "";
   if ($('cfg-rango')) $('cfg-rango').value = "CLIENTE";
   if ($('cfg-rubro')) $('cfg-rubro').value = "GOURMET";
   if ($('cfg-box-boton-rotar-link')) $('cfg-box-boton-rotar-link').classList.add('hidden');
-  if ($('cfg-dias-display')) $('cfg-dias-display').innerText = "365 Días Seleccionados";
+  if ($('cfg-dias-display')) $('cfg-dias-display').innerText = "365 Días (1 AÑO)";
+  if ($('cfg-link-admin-url')) $('cfg-link-admin-url').value = "";
   if ($('cfg-link-url')) $('cfg-link-url').value = "";
   const contratoBox = $('cfg-cliente-contrato-kyc-embed-box');
   if (contratoBox) contratoBox.innerHTML = "<div class='border border-amber-500/30 bg-amber-950/20 p-2 rounded-xl text-amber-400 font-sans'><b>⚠️ NUEVO REGISTRO PENDIENTE</b></div>";
 
-  $('btn-guardar-cliente-saas').onclick = async function() { await window.ejecutarBotonGuardarNuevoClienteSaasNube(); };
+  $('btn-guardar-cliente-saas').onclick = async function() { await window.ejecutarBotonGuardarNuevoClienteSaasNube(false); };
   $('modal-config-master').classList.remove('hidden');
 };
 
-window.ejecutarBotonGuardarNuevoClienteSaasNube = async function() {
+window.ejecutarBotonGuardarNuevoClienteSaasNube = async function(silencioso = false) {
   try {
-    const nombre = $('cfg-nombre').value.trim().toUpperCase();
-    const rif = $('cfg-rif').value.trim();
-    const tlf = $('cfg-tlf').value.trim();
-    const dir = $('cfg-dir').value.trim();
-    const user = $('cfg-user').value.trim().toLowerCase();
-    const pass = $('cfg-pass').value.trim();
-    const rango = $('cfg-rango').value;
-    const rubro = $('cfg-rubro').value || 'GOURMET';
-    const promotor = $('cfg-promotor-asignado').value.trim().toUpperCase();
+    const nombre = ($('cfg-nombre')?.value || '').trim().toUpperCase();
+    const responsable = ($('cfg-responsable')?.value || '').trim();
+    const rif = ($('cfg-rif')?.value || '').trim();
+    const tlf = ($('cfg-tlf')?.value || '').trim();
+    const dir = ($('cfg-dir')?.value || '').trim();
+    const user = ($('cfg-user')?.value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+    const pass = ($('cfg-pass')?.value || '').trim();
+    const manualD = parseInt($('cfg-dias-manual')?.value, 10);
+    const diasFinal = (!isNaN(manualD) && manualD > 0) ? manualD : (parseInt(diasSimuladosValor, 10) || 30);
+    const esDemoFinal = (diasFinal <= 7) || ($('cfg-rango')?.value === 'DEMO');
+    const rango = esDemoFinal ? 'DEMO' : ($('cfg-rango')?.value || 'CLIENTE');
+    const rubro = $('cfg-rubro')?.value || 'GOURMET';
+    const promotor = ($('cfg-promotor-asignado')?.value || '').trim().toUpperCase();
 
-    if (!nombre || !user || !pass) return window.mostrarToastGourmet("⚠️ Complete Nombre, Usuario y Contraseña.");
+    if (!nombre || !user || !pass) {
+      if (!silencioso) window.mostrarToastGourmet("⚠️ Complete Nombre, Usuario y Contraseña.");
+      return false;
+    }
 
     const listado = await window.obtenerClientesDesdeFirebase();
+    const duplicado = listado.find(c => String(c.user || '').toLowerCase() === user && String(c.id) !== String(idSeleccionadoActual));
+    if (duplicado) {
+      window.mostrarToastGourmet(`⚠️ El usuario "${user}" ya está asignado a "${duplicado.nombre}". Elija otro.`, 'warning');
+      return false;
+    }
+
     const ahoraMs = Date.now();
-    const vencimientoMs = ahoraMs + (diasSimuladosValor * 86400000);
-    const is_demo = (rango === 'DEMO');
+    const vencimientoMs = ahoraMs + (diasFinal * 86400000);
+    const passHash = await window.calcularHashSHA256Gourmet(pass);
 
     const nuevoClienteObj = {
       id: idSeleccionadoActual || user,
-      nombre: nombre,
-      empresa: nombre,
-      rif: rif,
-      tlf: tlf,
-      dir: dir,
+      nombre, empresa: nombre, responsable, rif, tlf, dir,
       redes: $('cfg-redes')?.value.trim() || '',
-      user: user,
-      pass: pass,
-      dias: diasSimuladosValor,
-      diasLicencia: diasSimuladosValor,
+      user, pass, passHash,
+      dias: diasFinal, diasLicencia: diasFinal,
+      estatus: 'ACTIVO',
+      pendienteActivacion: false,
       fechaCreacion: ahoraMs,
       fechaVencimiento: vencimientoMs,
-      rango: rango,
-      is_demo: is_demo,
-      rubro: rubro,
-      giro: rubro,
-      tipo: rubro,
-      promotor: promotor,
-      contrato_firmado: is_demo ? true : false
+      ultimaRenovacionMs: ahoraMs,
+      rango, is_demo: esDemoFinal, esDemo: esDemoFinal,
+      rubro, giro: rubro, tipo: rubro, promotor,
+      contrato_firmado: esDemoFinal ? true : false
     };
 
-    listado.push(nuevoClienteObj);
+    listado.unshift(nuevoClienteObj);
     await window.guardarClientesEnFirebase(listado);
-
-    if ($('cfg-link-url')) {
-      $('cfg-link-url').value = `${window.location.href.split('?')[0]}?user=${user}`;
-    }
-    window.mostrarToastGourmet("✅ Restaurante guardado con éxito en la nube.");
-    if (typeof window.renderizarGridClientesMasterFiltrado === 'function') {
-      window.renderizarGridClientesMasterFiltrado();
-    }
+    window._editandoClienteExistenteMaster = true;
+    $('btn-guardar-cliente-saas').onclick = async function() { await window.ejecutarGuardadoEdicionExistingObra(false); };
+    window.actualizarEnlacesConfigGourmet();
+    window.actualizarContadoresMasterActivosInactivos();
+    if (!silencioso) window.mostrarToastGourmet("✅ Restaurante guardado con éxito en la nube.");
+    if (typeof window.renderizarGridClientesMasterFiltrado === 'function') window.renderizarGridClientesMasterFiltrado();
+    return true;
   } catch(e) {
     window.mostrarToastGourmet("❌ Error al guardar: " + e.message);
+    return false;
   }
 };
 
 window.abrirModalConfigurarClienteMaster = async function(clientKey) {
-  let listado = Array.isArray(window.listaClientesMasterCache) && window.listaClientesMasterCache.length > 0
-    ? window.listaClientesMasterCache
-    : await window.obtenerClientesDesdeFirebase();
-  const c = listado.find(x => String(x.id) === String(clientKey) || String(x.user) === String(clientKey));
+  let listado = await window.obtenerClientesDesdeFirebase();
+  const keyLow = String(clientKey || '').toLowerCase();
+  const c = listado.find(x => String(x.id || '').toLowerCase() === keyLow || String(x.user || '').toLowerCase() === keyLow);
   if (!c) return window.mostrarToastGourmet("No se encontró el restaurante.");
 
+  window._editandoClienteExistenteMaster = true;
   idSeleccionadoActual = c.id || c.user;
-  diasSimuladosValor = window.calcularDiasRestantesSucursal(c) || parseInt(c.dias) || 365;
+  diasSimuladosValor = window.calcularDiasRestantesSucursal(c) || parseInt(c.dias, 10) || 30;
   if ($('cfg-modal-titulo')) $('cfg-modal-titulo').innerText = "CONFIGURAR SUSCRIPCIÓN GOURMET";
   if ($('cfg-nombre')) $('cfg-nombre').value = c.nombre || c.empresa || '';
+  if ($('cfg-responsable')) $('cfg-responsable').value = c.responsable || '';
   if ($('cfg-rif')) $('cfg-rif').value = c.rif || '';
   if ($('cfg-tlf')) $('cfg-tlf').value = c.tlf || '';
   if ($('cfg-dir')) $('cfg-dir').value = c.dir || '';
   if ($('cfg-redes')) $('cfg-redes').value = c.redes || '';
   if ($('cfg-user')) $('cfg-user').value = c.user || idSeleccionadoActual;
   if ($('cfg-pass')) $('cfg-pass').value = c.pass || '';
-  if ($('cfg-rango')) $('cfg-rango').value = c.rango || 'CLIENTE';
+  if ($('cfg-dias-manual')) $('cfg-dias-manual').value = '';
+  if ($('cfg-rango')) $('cfg-rango').value = (c.is_demo || c.esDemo || diasSimuladosValor <= 7) ? 'DEMO' : (c.rango || 'CLIENTE');
   if ($('cfg-rubro')) $('cfg-rubro').value = 'GOURMET';
 
   if ($('cfg-box-boton-rotar-link')) {
-    if (c.rango === 'DEMO') $('cfg-box-boton-rotar-link').classList.remove('hidden');
+    if (c.rango === 'DEMO' || c.is_demo || c.esDemo) $('cfg-box-boton-rotar-link').classList.remove('hidden');
     else $('cfg-box-boton-rotar-link').classList.add('hidden');
   }
-  if ($('cfg-dias-display')) $('cfg-dias-display').innerText = `${diasSimuladosValor} Días Seleccionados`;
-  if ($('cfg-link-url')) $('cfg-link-url').value = `${window.location.href.split('?')[0]}?user=${c.user || idSeleccionadoActual}`;
+  if ($('cfg-dias-display')) $('cfg-dias-display').innerText = `${diasSimuladosValor} Días (${window.obtenerFormatoPlanTextGourmet(diasSimuladosValor)})`;
+  window.actualizarEnlacesConfigGourmet();
 
   const contratoBox = $('cfg-cliente-contrato-kyc-embed-box');
   if (contratoBox) {
     if (c.contrato_firmado) {
       contratoBox.innerHTML = `<div class='border border-emerald-500/40 bg-emerald-950/40 p-2.5 rounded-xl text-emerald-400 font-sans'><b>✅ CONTRATO DIGITAL FIRMADO Y ACTIVO</b></div>`;
+    } else if (c.pendienteActivacion) {
+      contratoBox.innerHTML = `<div class='border border-amber-400 bg-amber-500/20 p-2.5 rounded-xl text-amber-300 font-sans'><b>🎁 SOLICITUD DE 7 DÍAS GRATIS PENDIENTE DE ACTIVAR</b> — Revisa los datos y toca Enviar Activación.</div>`;
     } else {
       contratoBox.innerHTML = `<div class='border border-amber-500/30 bg-amber-950/20 p-2.5 rounded-xl text-amber-400 font-sans'><b>⚠️ CONTRATO PENDIENTE DE FIRMA</b></div>`;
     }
   }
 
-  $('btn-guardar-cliente-saas').onclick = async function() { await window.ejecutarGuardadoEdicionExistingObra(); };
+  $('btn-guardar-cliente-saas').onclick = async function() { await window.ejecutarGuardadoEdicionExistingObra(false); };
   $('modal-config-master').classList.remove('hidden');
   window.cargarPromotoresDesplegableConfig(c.promotor || '');
 };
@@ -4797,48 +5778,73 @@ window.cerrarConfiguracionCliente = function() {
   $('modal-config-master').classList.add('hidden');
 };
 
-window.ejecutarGuardadoEdicionExistingObra = async function() {
+window.ejecutarGuardadoEdicionExistingObra = async function(silencioso = false) {
   try {
     const listado = await window.obtenerClientesDesdeFirebase();
     const idx = listado.findIndex(c => String(c.id) === String(idSeleccionadoActual) || String(c.user) === String(idSeleccionadoActual));
-    if (idx !== -1) {
-      const nombreVal = $('cfg-nombre').value.trim().toUpperCase();
-      const rubroVal = $('cfg-rubro').value || 'GOURMET';
-      listado[idx].nombre = nombreVal;
-      listado[idx].empresa = nombreVal;
-      listado[idx].rif = $('cfg-rif').value.trim();
-      listado[idx].tlf = $('cfg-tlf').value.trim();
-      listado[idx].dir = $('cfg-dir').value.trim();
-      listado[idx].redes = $('cfg-redes')?.value.trim() || '';
-      listado[idx].pass = $('cfg-pass').value.trim();
-      listado[idx].dias = diasSimuladosValor;
-      listado[idx].diasLicencia = diasSimuladosValor;
-      listado[idx].fechaVencimiento = Date.now() + (diasSimuladosValor * 86400000);
-      listado[idx].promotor = $('cfg-promotor-asignado').value.trim().toUpperCase();
-      listado[idx].rubro = rubroVal;
-      listado[idx].giro = rubroVal;
-      listado[idx].rango = $('cfg-rango').value;
-      listado[idx].is_demo = ($('cfg-rango').value === 'DEMO');
-      if (listado[idx].is_demo) listado[idx].contrato_firmado = true;
-
-      await window.guardarClientesEnFirebase(listado);
-      window.mostrarToastGourmet("💾 Cambios guardados con éxito en la nube.");
-      await window.renderizarGridClientesMasterFiltrado();
+    if (idx === -1) return false;
+    const nombreVal = ($('cfg-nombre')?.value || '').trim().toUpperCase();
+    const userVal = ($('cfg-user')?.value || listado[idx].user || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+    const passVal = ($('cfg-pass')?.value || '').trim();
+    if (!nombreVal || !userVal || !passVal) {
+      if (!silencioso) window.mostrarToastGourmet("⚠️ Complete Nombre, Usuario y Contraseña.");
+      return false;
     }
-  } catch(e) { console.error(e); }
+    const duplicado = listado.find((c, i) => i !== idx && String(c.user || '').toLowerCase() === userVal);
+    if (duplicado) {
+      window.mostrarToastGourmet(`⚠️ El usuario "${userVal}" ya pertenece a "${duplicado.nombre}".`, 'warning');
+      return false;
+    }
+    const manualD = parseInt($('cfg-dias-manual')?.value, 10);
+    const diasFinal = (!isNaN(manualD) && manualD > 0) ? manualD : (parseInt(diasSimuladosValor, 10) || 30);
+    const esDemoFinal = (diasFinal <= 7) || ($('cfg-rango')?.value === 'DEMO');
+    const ahoraMs = Date.now();
+    const passHash = await window.calcularHashSHA256Gourmet(passVal);
+
+    listado[idx].nombre = nombreVal;
+    listado[idx].empresa = nombreVal;
+    listado[idx].responsable = ($('cfg-responsable')?.value || '').trim();
+    listado[idx].rif = ($('cfg-rif')?.value || '').trim();
+    listado[idx].tlf = ($('cfg-tlf')?.value || '').trim();
+    listado[idx].dir = ($('cfg-dir')?.value || '').trim();
+    listado[idx].redes = $('cfg-redes')?.value.trim() || '';
+    listado[idx].user = userVal;
+    listado[idx].pass = passVal;
+    listado[idx].passHash = passHash;
+    listado[idx].dias = diasFinal;
+    listado[idx].diasLicencia = diasFinal;
+    listado[idx].estatus = 'ACTIVO';
+    listado[idx].pendienteActivacion = false;
+    listado[idx].fechaVencimiento = ahoraMs + (diasFinal * 86400000);
+    listado[idx].ultimaRenovacionMs = ahoraMs;
+    listado[idx].promotor = ($('cfg-promotor-asignado')?.value || '').trim().toUpperCase();
+    listado[idx].rubro = $('cfg-rubro')?.value || 'GOURMET';
+    listado[idx].giro = listado[idx].rubro;
+    listado[idx].rango = esDemoFinal ? 'DEMO' : ($('cfg-rango')?.value || 'CLIENTE');
+    listado[idx].is_demo = esDemoFinal;
+    listado[idx].esDemo = esDemoFinal;
+    if (esDemoFinal) listado[idx].contrato_firmado = true;
+
+    await window.guardarClientesEnFirebase(listado);
+    window.actualizarEnlacesConfigGourmet();
+    window.actualizarContadoresMasterActivosInactivos();
+    if (!silencioso) window.mostrarToastGourmet("💾 Cambios guardados con éxito en la nube.");
+    await window.renderizarGridClientesMasterFiltrado();
+    return true;
+  } catch(e) { console.error(e); return false; }
 };
 
 window.ejecutarBotonEliminarCuentaSaasCompleto = async function() {
-  if (!(await window.confirmarAccionGourmet("⚠️ ¿Está seguro de eliminar permanentemente este restaurante?"))) return;
+  if (!(await window.confirmarAccionGourmet("⚠️ ¿Mover este restaurante a la Bóveda de Inactivos (pausar acceso)?", "Pausar Cuenta"))) return;
   try {
     const listado = await window.obtenerClientesDesdeFirebase();
     const idx = listado.findIndex(c => String(c.id) === String(idSeleccionadoActual) || String(c.user) === String(idSeleccionadoActual));
     if (idx !== -1) {
-      listado.splice(idx, 1);
+      listado[idx].estatus = 'INACTIVO';
       await window.guardarClientesEnFirebase(listado);
       $('modal-config-master').classList.add('hidden');
-      await window.abrirBovedaSubEntornosMasterModal();
-      window.mostrarToastGourmet("🗑️ Restaurante eliminado con éxito.");
+      await window.abrirBovedaSubEntornosMasterModal('INACTIVOS');
+      window.mostrarToastGourmet("⏸️ Restaurante movido a Bóveda de Inactivos.");
     }
   } catch(e) {}
 };
@@ -4853,53 +5859,553 @@ window.ejecutarRotacionTokenLinkDemo = async function() {
       const newPass = Math.floor(100000 + Math.random() * 900000).toString();
       listado[idx].user = tokenUnico;
       listado[idx].pass = newPass;
+      listado[idx].passHash = await window.calcularHashSHA256Gourmet(newPass);
       listado[idx].fechaCreacion = Date.now();
-      listado[idx].fechaVencimiento = Date.now() + ((parseInt(listado[idx].dias) || 7) * 86400000);
+      listado[idx].fechaVencimiento = Date.now() + ((parseInt(listado[idx].dias, 10) || 7) * 86400000);
       await window.guardarClientesEnFirebase(listado);
       if ($('cfg-user')) $('cfg-user').value = tokenUnico;
       if ($('cfg-pass')) $('cfg-pass').value = newPass;
-      if ($('cfg-link-url')) $('cfg-link-url').value = `${window.location.href.split('?')[0]}?user=${tokenUnico}`;
-      window.mostrarToastGourmet(`✅ Nuevo acceso Demo generado:\nUsuario: ${tokenUnico}\nClave: ${newPass}`);
+      window.actualizarEnlacesConfigGourmet();
+      window.mostrarToastGourmet(`✅ Nuevo acceso Demo generado:
+Usuario: ${tokenUnico}
+Clave: ${newPass}`);
     }
   } catch(e) {}
 };
 
-window.dispararContratoWhatsAppSimulado = function() {
-  if ($('cfg-rango')?.value === 'DEMO') {
-    window.abrirModalConfirmarWhatsAppDemo();
-    return;
+// === ENVÍO DE CREDENCIALES Y RENOVACIONES (AUTO-GUARDADO + 3 PLANTILLAS INTELIGENTES) ===
+window._autoGuardarAntesDeWhatsAppSaaS = async function() {
+  if (window._editandoClienteExistenteMaster) {
+    return await window.ejecutarGuardadoEdicionExistingObra(true);
   }
-  const name = $('cfg-nombre')?.value.trim() || "";
-  const user = $('cfg-user')?.value.trim() || "";
-  const pass = $('cfg-pass')?.value.trim() || "";
-  const tlf = $('cfg-tlf')?.value.trim() || "04247357549";
-  const linkAcceso = `${window.location.href.split('?')[0]}?user=${user}`;
-  const msg = `🍽️ *ACTIVACIÓN DE LICENCIA — TCL GOURMET MÁSTER*\n\nBienvenido *${name}*, su sistema de Comandas Digitales ya está activo.\n\n👉 *Enlace Directo:* ${linkAcceso}\n👤 *Usuario:* ${user}\n🔑 *Clave:* ${pass}\n⏳ *Plan:* ${diasSimuladosValor} Días\n\n_Tucocel C.A. RIF J-31378837-6 | Soporte: 0424-7357549_`;
+  return await window.ejecutarBotonGuardarNuevoClienteSaasNube(true);
+};
+
+window.dispararContratoWhatsAppSimulado = async function() {
+  const ok = await window._autoGuardarAntesDeWhatsAppSaaS();
+  if (ok === false) return;
+
+  const nombre = ($('cfg-nombre')?.value || 'RESTAURANTE').trim().toUpperCase();
+  const responsable = ($('cfg-responsable')?.value || '').trim();
+  const user = ($('cfg-user')?.value || '').trim().toLowerCase();
+  const pass = ($('cfg-pass')?.value || '').trim();
+  const tlf = ($('cfg-tlf')?.value || '').trim();
+  const manualD = parseInt($('cfg-dias-manual')?.value, 10);
+  const dias = (!isNaN(manualD) && manualD > 0) ? manualD : (parseInt(diasSimuladosValor, 10) || 30);
+  const esDemo = dias <= 7 || ($('cfg-rango')?.value === 'DEMO');
+  const etiquetaDias = dias === 1 ? '1 día' : `${dias} días`;
+  const planTexto = window.obtenerFormatoPlanTextGourmet(dias);
+  const fechaVenc = window.formatearFechaCortaGourmet(Date.now() + dias * 86400000);
+  const base = window.TCL_GOURMET_BASE_URL;
+  const linkAdmin = `${base}?user=${user}&modo=admin`;
+  const linkVitrina = `${base}?vitrina=${user}`;
+  const saludo = responsable ? `Estimado(a) *${responsable}* (*${nombre}*)` : `Estimado equipo de *${nombre}*`;
+
+  let msg = '';
+  if (esDemo) {
+    msg = `🎁 *ACTIVACIÓN DE CUENTA DEMO — TCL GOURMET MÁSTER*
+` +
+      `━━━━━━━━━━━━━━━━━━━━━━
+
+` +
+      `${saludo},
+
+` +
+      `¡Bienvenido(a) a *TCL Gourmet Máster*! Te hemos activado tu *prueba gratuita por ${etiquetaDias}*, con acceso completo a Comandas Digitales, Control de Mesas, Pantalla de Cocina (KDS), Cierre de Caja Multimoneda y tu Menú Digital QR.
+
+` +
+      `📋 *DETALLES DE TU LICENCIA DE PRUEBA:*
+` +
+      `• *Modalidad:* Cuenta Demo (${etiquetaDias} gratis)
+` +
+      `• *Fecha de vencimiento:* ${fechaVenc}
+
+` +
+      `🔐 *CREDENCIALES DE ACCESO:*
+` +
+      `👤 *Usuario:* ${user}
+` +
+      `🔑 *Contraseña:* ${pass}
+
+` +
+      `🖥️ *Enlace de tu Panel / Caja (Dueño y Mesoneros):*
+${linkAdmin}
+
+` +
+      `🍽️ *Enlace de tu Menú Digital / Vitrina Pública (Para Clientes):*
+${linkVitrina}
+
+` +
+      `📌 *Importante:* Todo el menú, precios y fotos que cargues durante la prueba quedarán resguardados en la nube para cuando actives tu plan formal.
+
+` +
+      `━━━━━━━━━━━━━━━━━━━━━━
+` +
+      `🚀 *TCL Gourmet Máster* — Respaldado por *TUCOCEL C.A.* (RIF J-31378837-6)
+` +
+      `Agencia *@PublionlineMK* • 📞 Soporte: *0424-7357549*`;
+  } else {
+    msg = `✅ *ACTIVACIÓN OFICIAL DE SERVICIO — TCL GOURMET MÁSTER*
+` +
+      `━━━━━━━━━━━━━━━━━━━━━━
+
+` +
+      `${saludo},
+
+` +
+      `¡Bienvenido(a) oficialmente a *TCL Gourmet Máster*! Confirmamos que tu restaurante ha sido activado bajo el *plan contratado por ${etiquetaDias} (${planTexto})* en tiempo real.
+
+` +
+      `📋 *DETALLES DE TU SUSCRIPCIÓN:*
+` +
+      `• *Plan contratado:* *${planTexto} (${etiquetaDias})*
+` +
+      `• *Vigente hasta:* ${fechaVenc}
+
+` +
+      `🔐 *CREDENCIALES DE ACCESO:*
+` +
+      `👤 *Usuario:* ${user}
+` +
+      `🔑 *Contraseña:* ${pass}
+
+` +
+      `🖥️ *Enlace de tu Panel / Caja (Dueño y Mesoneros):*
+${linkAdmin}
+
+` +
+      `🍽️ *Enlace de tu Menú Digital / Vitrina Pública (Para Clientes):*
+${linkVitrina}
+
+` +
+      `💡 _Recomendación: Instala la App directa desde el botón verde "Instalar App" en tu pantalla._
+
+` +
+      `━━━━━━━━━━━━━━━━━━━━━━
+` +
+      `🚀 *TCL Gourmet Máster* — Respaldado por *TUCOCEL C.A.* (RIF J-31378837-6)
+` +
+      `Agencia *@PublionlineMK* • 📞 Soporte: *0424-7357549*`;
+  }
   window.compartirTextoUniversalWhatsApp(msg, tlf);
 };
 
-window.dispararReciboRenovacionWhatsApp = function() {
-  const name = $('cfg-nombre')?.value.trim() || "";
-  const tlf = $('cfg-tlf')?.value.trim() || "04247357549";
-  const msg = `✅ *RENOVACIÓN CONFIRMADA — TCL GOURMET MÁSTER*\n\nRestaurante: *${name}*\nSe han acreditado *${diasSimuladosValor} días* adicionales a su licencia.\n\n_Tucocel C.A. RIF J-31378837-6_`;
+window.dispararReciboRenovacionWhatsApp = async function() {
+  const ok = await window._autoGuardarAntesDeWhatsAppSaaS();
+  if (ok === false) return;
+
+  const nombre = ($('cfg-nombre')?.value || 'RESTAURANTE').trim().toUpperCase();
+  const responsable = ($('cfg-responsable')?.value || '').trim();
+  const user = ($('cfg-user')?.value || '').trim().toLowerCase();
+  const tlf = ($('cfg-tlf')?.value || '').trim();
+  const manualD = parseInt($('cfg-dias-manual')?.value, 10);
+  const dias = (!isNaN(manualD) && manualD > 0) ? manualD : (parseInt(diasSimuladosValor, 10) || 30);
+  const esDemo = dias <= 7;
+  const etiquetaDias = dias === 1 ? '1 día' : `${dias} días`;
+  const planTexto = window.obtenerFormatoPlanTextGourmet(dias);
+  const fechaVenc = window.formatearFechaCortaGourmet(Date.now() + dias * 86400000);
+  const linkVitrina = `${window.TCL_GOURMET_BASE_URL}?vitrina=${user}`;
+  const saludo = responsable ? `Estimado(a) *${responsable}* (*${nombre}*)` : `Estimado equipo de *${nombre}*`;
+
+  const detalle = esDemo
+    ? `te hemos otorgado una extensión de prueba gratuita por *${etiquetaDias} adicionales*`
+    : `tu suscripción ha sido renovada exitosamente por *${etiquetaDias} (${planTexto})*`;
+
+  const msg = `🔄 *COMPROBANTE DE RENOVACIÓN — TCL GOURMET MÁSTER*
+` +
+    `━━━━━━━━━━━━━━━━━━━━━━
+
+` +
+    `${saludo},
+
+` +
+    `Confirmamos que ${detalle}, manteniendo intactos tu menú, fotos, mesas y cierres Z sin interrupciones.
+
+` +
+    `📋 *RESUMEN DE COBERTURA:*
+` +
+    `• *Período acreditado:* *${etiquetaDias}*
+` +
+    `• *Nueva fecha de vencimiento:* ${fechaVenc}
+` +
+    `• *Usuario:* ${user}
+` +
+    `• *Menú Digital:* ${linkVitrina}
+
+` +
+    `Gracias por seguir confiando en nuestra plataforma.
+
+` +
+    `━━━━━━━━━━━━━━━━━━━━━━
+` +
+    `🚀 *TCL Gourmet Máster* — *TUCOCEL C.A.* (RIF J-31378837-6) & *@PublionlineMK*
+` +
+    `📞 Soporte Oficial: *0424-7357549*`;
   window.compartirTextoUniversalWhatsApp(msg, tlf);
 };
 
 window.abrirModalConfirmarWhatsAppDemo = function() {
-  if ($('input-wa-destino-demo-cliente')) $('input-wa-destino-demo-cliente').value = $('cfg-tlf')?.value.trim() || "";
-  if ($('modal-confirmar-envio-wa-demo')) $('modal-confirmar-envio-wa-demo').classList.remove('hidden');
+  window.dispararContratoWhatsAppSimulado();
 };
 
 window.confirmarYEnviarWhatsAppDemoComercial = function() {
-  const destTlf = $('input-wa-destino-demo-cliente')?.value.trim() || "";
-  if (!destTlf) return window.mostrarToastGourmet("⚠️ Ingrese un número de WhatsApp.");
-  const name = $('cfg-nombre')?.value.trim() || "Estimado Cliente";
-  const user = $('cfg-user')?.value.trim() || "";
-  const pass = $('cfg-pass')?.value.trim() || "";
-  const linkAcceso = `${window.location.href.split('?')[0]}?user=${user}`;
-  const msg = `✨ *ACCESO DEMO — TCL GOURMET MÁSTER 2026* ✨\n\nHola *${name}*, pruebe nuestro sistema de Comandas Digitales para restaurantes y comida rápida:\n\n👉 *Enlace:* ${linkAcceso}\n👤 *Usuario:* ${user}\n🔐 *Clave:* ${pass}\n\n_Tucocel C.A. | WhatsApp: 0424-7357549_`;
-  if ($('modal-confirmar-envio-wa-demo')) $('modal-confirmar-envio-wa-demo').classList.add('hidden');
-  window.compartirTextoUniversalWhatsApp(msg, destTlf);
+  window.dispararContratoWhatsAppSimulado();
+};
+
+// === HERRAMIENTAS COMERCIALES MÁSTER (INVITACIÓN 7D, PROMO, PRECIOS, MEJORAS, BACKUP JSON) ===
+window.DEFAULT_INVITACION_7DIAS_GOURMET = `🎁 *¡Hola! Te invitamos a probar GRATIS por 7 días TCL Gourmet Máster para tu restaurante o local de comida rápida* 🍽️🚀
+
+` +
+  `¿Cansado de comandas perdidas en papel, descuadres al final de la noche o clientes esperando por el menú?
+
+` +
+  `Con *TCL Gourmet Máster* controlas todo desde celular, tablet o PC:
+` +
+  `✅ *Comandas Digitales Multi-Mesonero:* Mesas, Para Llevar y Delivery sincronizados en vivo.
+` +
+  `✅ *Pantalla de Cocina (KDS) + Impresión Separada:* Cocina y Barra siempre al día.
+` +
+  `✅ *Menú Digital con QR por Mesa:* Tus clientes ven fotos y precios actualizados y piden directo desde la mesa o por Delivery.
+` +
+  `✅ *Cobro Multimoneda y Cierre Z:* Dólares ($), Pesos (COP) y Bolívares (Bs) con segregación de efectivo y pagos digitales.
+
+` +
+  `👇 *Activa tus 7 días gratis sin compromiso aquí:*
+👉 https://tucocel.github.io/tcl-Gurmet/?promo=7dias
+
+` +
+  `📞 *Atención directa:* 0424-7357549
+_Respaldado por TUCOCEL C.A. & @PublionlineMK_`;
+
+window.DEFAULT_PROMO_GOURMET = `🔥 *MODERNIZA TU RESTAURANTE, BURGER O PIZZERÍA CON TCL GOURMET MÁSTER 2026* 🍽️⚡
+
+` +
+  `Lleva el control total de tu salón, cocina y caja sin papel ni enredos:
+
+` +
+  `✅ *Control Visual de Mesas, Barra y Delivery* con múltiples mesoneros en simultáneo.
+` +
+  `✅ *Pantalla de Cocina (KDS)* con cronómetro en vivo y avisos de pedido listo por WhatsApp.
+` +
+  `✅ *Menú Digital QR por Mesa* con precios en USD, COP y Bs al día.
+` +
+  `✅ *Caja Blindada:* Pago Móvil, Nequi, Zelle/USDT y Efectivo separados + Cierre Z auditado.
+
+` +
+  `🎁 *SOLICITA TUS 7 DÍAS GRATIS DE PRUEBA AQUÍ:*
+👉 https://tucocel.github.io/tcl-Gurmet/?promo=7dias
+
+` +
+  `📞 *Contacto directo:* 0424-7357549
+_Un desarrollo de TUCOCEL C.A. (RIF J-31378837-6) & @PublionlineMK_`;
+
+window._modoEditorPromoMasterGourmet = 'PROMO_GENERAL';
+
+window.cargarMensajesMasterDesdeNube = async function() {
+  if (!window.db) return;
+  try {
+    const snap = await window.db.collection("tcl_gourmet_saas_data").doc("mensajes_master").get();
+    if (snap.exists) {
+      const d = snap.data() || {};
+      if (d.invitacion7dias) localStorage.setItem('tcl_gourmet_invitacion_7d', d.invitacion7dias);
+      if (d.promoGeneral) localStorage.setItem('tcl_gourmet_promo_general', d.promoGeneral);
+    }
+  } catch(e) {}
+};
+
+window.obtenerTextoInvitacion7DiasMaster = function() {
+  return localStorage.getItem('tcl_gourmet_invitacion_7d') || window.DEFAULT_INVITACION_7DIAS_GOURMET;
+};
+
+window.obtenerTextoPromoMaster = function() {
+  return localStorage.getItem('tcl_gourmet_promo_general') || window.DEFAULT_PROMO_GOURMET;
+};
+
+window.enviarInvitacion7DiasMasterWhatsApp = function() {
+  if (!esMasterActivoSession) return;
+  window.compartirTextoUniversalWhatsApp(window.obtenerTextoInvitacion7DiasMaster(), '');
+};
+
+window.enviarPromoAppMasterWhatsApp = function() {
+  if (!esMasterActivoSession) return;
+  window.compartirTextoUniversalWhatsApp(window.obtenerTextoPromoMaster(), '');
+};
+
+window.abrirEditorPromoMaster = function(modo = 'PROMO_GENERAL') {
+  if (!esMasterActivoSession) return;
+  window._modoEditorPromoMasterGourmet = (modo === 'INVITACION_7DIAS') ? 'INVITACION_7DIAS' : 'PROMO_GENERAL';
+  const tit = document.getElementById('titulo-modal-editor-promo-master');
+  const ta = document.getElementById('textarea-promo-master-editor');
+  if (tit) tit.innerText = window._modoEditorPromoMasterGourmet === 'INVITACION_7DIAS' ? 'Editar Invitación 7 Días Gratis' : 'Editar Mensaje Promocional App';
+  if (ta) ta.value = window._modoEditorPromoMasterGourmet === 'INVITACION_7DIAS' ? window.obtenerTextoInvitacion7DiasMaster() : window.obtenerTextoPromoMaster();
+  document.getElementById('modal-editor-promo-master')?.classList.remove('hidden');
+};
+
+window.restaurarTextoPromoMasterDefault = function() {
+  const ta = document.getElementById('textarea-promo-master-editor');
+  if (ta) ta.value = window._modoEditorPromoMasterGourmet === 'INVITACION_7DIAS' ? window.DEFAULT_INVITACION_7DIAS_GOURMET : window.DEFAULT_PROMO_GOURMET;
+};
+
+window.guardarTextoPromoMaster = async function(enviar = false) {
+  const txt = (document.getElementById('textarea-promo-master-editor')?.value || '').trim();
+  if (!txt) return window.mostrarToastGourmet("⚠️ El mensaje no puede estar vacío.");
+  const esInv = (window._modoEditorPromoMasterGourmet === 'INVITACION_7DIAS');
+  localStorage.setItem(esInv ? 'tcl_gourmet_invitacion_7d' : 'tcl_gourmet_promo_general', txt);
+  if (window.db) {
+    try {
+      await window.db.collection("tcl_gourmet_saas_data").doc("mensajes_master").set(
+        esInv ? { invitacion7dias: txt, updatedAt: Date.now() } : { promoGeneral: txt, updatedAt: Date.now() },
+        { merge: true }
+      );
+    } catch(e) {}
+  }
+  document.getElementById('modal-editor-promo-master')?.classList.add('hidden');
+  if (enviar) window.compartirTextoUniversalWhatsApp(txt, '');
+  else window.mostrarToastGourmet("✅ Mensaje guardado en la nube.");
+};
+
+window.enviarPreciosPlanesMasterWhatsApp = function() {
+  if (!esMasterActivoSession) return;
+  const p30 = parseFloat($('tarifa-m1')?.value) || 25;
+  const p90 = parseFloat($('tarifa-m3')?.value) || 60;
+  const p180 = parseFloat($('tarifa-m6')?.value) || 90;
+  const p365 = parseFloat($('tarifa-m12')?.value) || 160;
+  const ah90 = Math.max(0, (p30 * 3) - p90);
+  const ah180 = Math.max(0, (p30 * 6) - p180);
+  const ah365 = Math.max(0, (p30 * 12) - p365);
+
+  const msj = `🍽️ *PLANES Y MEMBRESÍAS — TCL GOURMET MÁSTER 2026*
+` +
+    `_Comandas Digitales, Mesas, Cocina KDS, Cierre Z Multimoneda y Menú Digital QR._
+
+` +
+    `💼 *Elige el plan ideal para tu restaurante:*
+` +
+    `🔹 *1 Mes (30 días):* $${p30} USDT
+` +
+    `🔹 *3 Meses (90 días):* $${p90} USDT${ah90 > 0 ? ` _(Ahorras $${ah90})_` : ''}
+` +
+    `🔹 *6 Meses (180 días):* $${p180} USDT${ah180 > 0 ? ` _(Ahorras $${ah180})_` : ''}
+` +
+    `🏆 *1 Año (365 días):* $${p365} USDT ⭐ *¡MEJOR VALOR!*${ah365 > 0 ? ` _(Ahorras $${ah365})_` : ''}
+
+` +
+    `💳 *Formas de pago:* Pago Móvil • Efectivo $ • Pesos COP • Nequi • Zinli • Binance USDT
+
+` +
+    `🎁 _¿Aún no lo pruebas? Solicita tus *7 días gratis* aquí:_
+👉 https://tucocel.github.io/tcl-Gurmet/?promo=7dias
+
+` +
+    `━━━━━━━━━━━━━━━━━━━━━━
+` +
+    `🏢 *TUCOCEL C.A.* (RIF J-31378837-6) & *@PublionlineMK*
+` +
+    `📞 Contacto directo: *0424-7357549*`;
+  window.compartirTextoUniversalWhatsApp(msj, '');
+};
+
+window.abrirModalNotificarMejorasMaster = function() {
+  if (!esMasterActivoSession) return;
+  const ta = document.getElementById('textarea-mejoras-clientes-editor');
+  if (ta && !ta.value.trim()) {
+    ta.value = `✨ ¡Nuevas mejoras disponibles en TCL Gourmet Máster!
+
+` +
+      `• Casillas rápidas en rojo y Hoja Blanca espaciosa para notas de cocina.
+` +
+      `• Sincronización multi-mesonero más rápida y segura.
+` +
+      `• Semáforo inteligente de licencia y Menú Digital QR optimizado.
+
+` +
+      `TUCOCEL C.A. & @PublionlineMK • Soporte: 0424-7357549`;
+  }
+  document.getElementById('modal-notificar-mejoras-master')?.classList.remove('hidden');
+};
+
+window.publicarNovedadesClientesGourmet = async function(enApp = true, enWA = false) {
+  if (!esMasterActivoSession) return;
+  const texto = (document.getElementById('textarea-mejoras-clientes-editor')?.value || '').trim();
+  if (!texto) return window.mostrarToastGourmet("⚠️ Escribe el comunicado antes de publicar.");
+  if (enApp) {
+    const payload = {
+      versionId: 'nov_' + Date.now(),
+      fecha: new Date().toISOString().slice(0, 10),
+      resumenApp: texto,
+      publicadoMs: Date.now()
+    };
+    localStorage.setItem('tcl_gourmet_novedad_cache', JSON.stringify(payload));
+    if (window.db) {
+      try { await window.db.collection("tcl_gourmet_saas_data").doc("novedades_clientes").set(payload, { merge: true }); } catch(e) {}
+    }
+  }
+  document.getElementById('modal-notificar-mejoras-master')?.classList.add('hidden');
+  if (enWA) window.compartirTextoUniversalWhatsApp(texto, '');
+  else window.mostrarToastGourmet("✅ Novedad publicada. Los restaurantes la verán al ingresar.");
+};
+
+window.verificarNovedadesSistemaGourmet = async function() {
+  const card = document.getElementById('card-novedades-sistema-gourmet');
+  const cont = document.getElementById('lbl-contenido-novedades-gourmet');
+  const fec = document.getElementById('lbl-fecha-novedad-gourmet');
+  if (!card || !cont || esMasterActivoSession) { if (card) card.classList.add('hidden'); return; }
+  let nov = null;
+  if (window.db) {
+    try {
+      const snap = await window.db.collection("tcl_gourmet_saas_data").doc("novedades_clientes").get();
+      if (snap.exists) nov = snap.data();
+    } catch(e) {}
+  }
+  if (!nov || !nov.versionId || !nov.resumenApp) { card.classList.add('hidden'); return; }
+  const leida = localStorage.getItem('tcl_gourmet_novedad_leida_id');
+  if (leida === nov.versionId) { card.classList.add('hidden'); return; }
+  window._ultimaNovedadVistaId = nov.versionId;
+  cont.innerText = nov.resumenApp;
+  if (fec) fec.innerText = `Actualización ${nov.fecha || ''}`;
+  card.classList.remove('hidden');
+};
+
+window.marcarNovedadGourmetLeida = function() {
+  if (window._ultimaNovedadVistaId) {
+    localStorage.setItem('tcl_gourmet_novedad_leida_id', window._ultimaNovedadVistaId);
+  }
+  document.getElementById('card-novedades-sistema-gourmet')?.classList.add('hidden');
+};
+
+window.descargarRespaldoJSONMaster = async function() {
+  const listado = await window.obtenerClientesDesdeFirebase();
+  const payload = { sistema: 'TCL Gourmet Máster 2026', exportado: new Date().toISOString(), totalRestaurantes: listado.length, clientes: listado };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `respaldo_tcl_gourmet_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.mostrarToastGourmet("💾 Copia de respaldo JSON descargada.");
+};
+
+// === EMBUDO 7 DÍAS GRATIS (CAPTURA AUTOMÁTICA DE PROSPECTOS + LINK MÁGICO MÁSTER) ===
+window.abrirModalSolicitarDemo7DiasGourmet = function() {
+  document.getElementById('modal-solicitar-demo-7dias-gourmet')?.classList.remove('hidden');
+};
+
+window._waClienteSimpleDataGourmet = { tel: '584247357549', msg: '', confirm: '' };
+window.despacharWhatsAppClienteSimpleGourmet = function(tel, msg, confirmTxt) {
+  window._waClienteSimpleDataGourmet = { tel: tel || '584247357549', msg: msg || '', confirm: confirmTxt || '' };
+  const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (!esMovil) {
+    window.ejecutarDespachoClienteSimpleGourmet('WEB');
+    return;
+  }
+  document.getElementById('modal-wa-cliente-simple-gourmet')?.classList.remove('hidden');
+};
+
+window.ejecutarDespachoClienteSimpleGourmet = function(canal) {
+  document.getElementById('modal-wa-cliente-simple-gourmet')?.classList.add('hidden');
+  const d = window._waClienteSimpleDataGourmet;
+  const phone = window.limpiarFormatoTelefonoWhatsApp(d.tel || '584247357549');
+  const text = encodeURIComponent(d.msg || '');
+  const esAndroid = /Android/i.test(navigator.userAgent);
+
+  if (canal === 'WEB') {
+    window.open(`https://web.whatsapp.com/send?phone=${phone}&text=${text}`, '_blank');
+  } else if (esAndroid) {
+    const pkg = (canal === 'BUSINESS') ? 'com.whatsapp.w4b' : 'com.whatsapp';
+    try { window.location.href = `intent://send?phone=${phone}&text=${text}#Intent;package=${pkg};scheme=whatsapp;end`; }
+    catch(e) { window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${text}`, '_blank'); }
+  } else {
+    window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${text}`, '_blank');
+  }
+
+  if (d.confirm) {
+    const lbl = document.getElementById('lbl-confirmacion-solicitud-gourmet');
+    if (lbl) lbl.innerText = d.confirm;
+    document.getElementById('modal-confirmacion-solicitud-gourmet')?.classList.remove('hidden');
+  }
+};
+
+window.enviarSolicitudDemo7DiasGourmet = async function() {
+  const negocio = (document.getElementById('lead-gourmet-negocio')?.value || '').trim();
+  const responsable = (document.getElementById('lead-gourmet-responsable')?.value || '').trim();
+  const telefono = (document.getElementById('lead-gourmet-telefono')?.value || '').trim();
+  const ubicacion = (document.getElementById('lead-gourmet-ubicacion')?.value || '').trim();
+  const rif = (document.getElementById('lead-gourmet-rif')?.value || '').trim();
+  const ramo = (document.getElementById('lead-gourmet-ramo')?.value || '🍽️ Restaurante').trim();
+
+  if (!negocio || !responsable || !telefono || !ubicacion) {
+    return window.mostrarToastGourmet("⚠️ Por favor completa los campos obligatorios (*).", 'warning');
+  }
+
+  const btn = document.getElementById('btn-submit-lead-gourmet');
+  if (btn) { btn.disabled = true; btn.innerText = "⏳ PREPARANDO TU FICHA..."; }
+
+  try {
+    const listado = await window.obtenerClientesDesdeFirebase();
+    let baseSlug = negocio.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, '').slice(0, 20) || 'restaurante';
+    let slugUnico = baseSlug;
+    if (listado.some(c => String(c.user || '').toLowerCase() === slugUnico)) {
+      slugUnico = baseSlug + Math.floor(10 + Math.random() * 89);
+    }
+
+    const ahoraMs = Date.now();
+    const passTemp = '123456';
+    const passHash = await window.calcularHashSHA256Gourmet(passTemp);
+    const nuevoLead = {
+      id: 'gourmet_' + ahoraMs,
+      nombre: negocio.toUpperCase(),
+      empresa: negocio.toUpperCase(),
+      responsable, rif: rif.toUpperCase(), tlf: telefono, dir: ubicacion,
+      ramo, user: slugUnico, pass: passTemp, passHash,
+      dias: 7, diasLicencia: 7,
+      estatus: 'ACTIVO', rango: 'DEMO', is_demo: true, esDemo: true,
+      pendienteActivacion: true, contrato_firmado: true,
+      rubro: 'GOURMET', giro: 'GOURMET',
+      fechaCreacion: ahoraMs,
+      fechaVencimiento: ahoraMs + (7 * 86400000),
+      ultimaRenovacionMs: ahoraMs
+    };
+
+    listado.unshift(nuevoLead);
+    await window.guardarClientesEnFirebase(listado);
+
+    const linkActivar = `${window.TCL_GOURMET_BASE_URL}?activar_ficha=${slugUnico}`;
+    let msj = `👋 *¡Hola Tucocel C.A.! Solicito mis 7 días gratis de TCL Gourmet Máster* 🎁🍽️
+
+`;
+    msj += `Soy *${responsable}*, del local *${negocio.toUpperCase()}*, ubicado en *${ubicacion}*.
+
+`;
+    msj += `📋 *Mis datos registrados:*
+`;
+    if (rif) msj += `• 🪪 *RIF / CI:* ${rif.toUpperCase()}
+`;
+    msj += `• 📱 *WhatsApp:* ${telefono}
+`;
+    msj += `• 🍽️ *Tipo:* ${ramo}
+`;
+    msj += `• 🔑 *Usuario sugerido:* ${slugUnico}
+
+`;
+    msj += `👉 *Revisar y activar mi ficha aquí:*
+${linkActivar}
+
+`;
+    msj += `━━━━━━━━━━━━━━━━━━━━━━
+🚀 *TCL Gourmet Máster* — *TUCOCEL C.A.* & *@PublionlineMK*`;
+
+    document.getElementById('modal-solicitar-demo-7dias-gourmet')?.classList.add('hidden');
+    window.despacharWhatsAppClienteSimpleGourmet(
+      '584247357549',
+      msj,
+      '✅ ¡Solicitud enviada! En minutos recibirás por WhatsApp tu usuario, clave y enlace de acceso.'
+    );
+  } catch(e) {
+    window.mostrarToastGourmet("❌ No se pudo registrar la solicitud: " + e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerText = "🎁 SOLICITAR MIS 7 DÍAS GRATIS"; }
+  }
 };
 
 window.contactarSoporteRenovacionClienteDirecto = function() {
@@ -4980,23 +6486,28 @@ window.procesarContratoClienteComercio = async function() {
   const rif = document.getElementById('cli-input-rif')?.value.trim().toUpperCase();
   const tlf = document.getElementById('cli-input-tlf')?.value.trim();
   const dir = document.getElementById('cli-input-dir')?.value.trim().toUpperCase();
-  const fileInput = document.getElementById('cli-file-cedula');
+  const firmaNombre = document.getElementById('cli-input-firma-nombre')?.value.trim().toUpperCase() || '';
+  const firmaCedula = document.getElementById('cli-input-firma-cedula')?.value.trim().toUpperCase() || '';
+  const chkAcepto = document.getElementById('cli-chk-acepto-contrato')?.checked;
   const user = (infoClienteAbiertoDinamico && infoClienteAbiertoDinamico.user) ? infoClienteAbiertoDinamico.user : "cliente";
 
-  if (!nombre || !rif || !tlf || !dir || !fileInput || !fileInput.files[0]) {
-    window.mostrarToastGourmet("⚠️ Todos los campos y la foto de la cédula son obligatorios.");
+  if (!nombre || !rif || !tlf || !dir || !firmaNombre || !firmaCedula || !chkAcepto) {
+    window.mostrarToastGourmet("⚠️ Complete todos los campos obligatorios y marque la casilla de firma digital.", 'warning');
     return;
   }
 
   try {
     const listado = await window.obtenerClientesDesdeFirebase();
-    const match = listado.find(c => c.user === user);
+    const match = listado.find(c => String(c.user).toLowerCase() === String(user).toLowerCase());
     if (match) {
       match.nombre = nombre;
       match.empresa = nombre;
       match.rif = rif;
       match.tlf = tlf;
       match.dir = dir;
+      match.responsable = match.responsable || firmaNombre;
+      match.firmaNombre = firmaNombre;
+      match.firmaCedula = firmaCedula;
       match.contrato_firmado = true;
       match.fechaFirmaContrato = Date.now();
       await window.guardarClientesEnFirebase(listado);
@@ -5133,11 +6644,13 @@ window.descargarCopiaSeguridadCSV = function() {
 // === MOTOR OPERATIVO GOURMET EN TIEMPO REAL (FIRESTORE ONSNAPSHOT)      ===
 // =========================================================================
 
+var unsubscribeLicenciaGourmet = null;
 window.detenerEscuchaTiempoRealGourmet = function() {
   if (typeof unsubscribeGourmetMenu === 'function') { unsubscribeGourmetMenu(); unsubscribeGourmetMenu = null; }
   if (typeof unsubscribeGourmetSales === 'function') { unsubscribeGourmetSales(); unsubscribeGourmetSales = null; }
   if (typeof unsubscribeGourmetCierres === 'function') { unsubscribeGourmetCierres(); unsubscribeGourmetCierres = null; }
   if (typeof unsubscribeVitrinaPedidos === 'function') { unsubscribeVitrinaPedidos(); unsubscribeVitrinaPedidos = null; }
+  if (typeof unsubscribeLicenciaGourmet === 'function') { unsubscribeLicenciaGourmet(); unsubscribeLicenciaGourmet = null; }
 };
 
 window.iniciarEscuchaTiempoRealGourmet = function(shopId) {
@@ -5255,6 +6768,26 @@ window.iniciarEscuchaTiempoRealGourmet = function(shopId) {
       ultimoPedidoVitrinaNotificado = ultimo.id;
     }
     primeraCargaVitrina = false;
+  });
+
+  // 5. Escuchar cambios de Licencia en tiempo real (renovaciones o bloqueo inmediato si Máster pausa)
+  unsubscribeLicenciaGourmet = window.db.collection("tcl_gourmet_saas_data").doc("registro_clientes_global").onSnapshot(snap => {
+    if (!snap.exists || !Array.isArray(snap.data().lista) || !infoClienteAbiertoDinamico) return;
+    const match = snap.data().lista.find(c =>
+      String(c.id || '').toLowerCase() === String(shopId).toLowerCase() ||
+      String(c.user || '').toLowerCase() === String(infoClienteAbiertoDinamico.user || '').toLowerCase()
+    );
+    if (!match) return;
+    infoClienteAbiertoDinamico = { ...infoClienteAbiertoDinamico, ...match };
+    window.infoClienteAbiertoDinamico = infoClienteAbiertoDinamico;
+    window.actualizarSemaforoLicenciaGourmet(infoClienteAbiertoDinamico);
+    if (!esMasterActivoSession) {
+      const vig = window.comprobarVigenciaSucursalGourmet(infoClienteAbiertoDinamico);
+      if (!vig.valido) {
+        window.ejecutarBotonSalidaInteligente();
+        window.mostrarBloqueoLicenciaGourmet(vig.motivo, vig.esDemo);
+      }
+    }
   });
 };
 
@@ -7893,7 +9426,7 @@ window.renderMenu = function() {
           ${thumbHtml}
           <div class="min-w-0 flex-1 space-y-1">
             <div class="flex items-center gap-1.5">
-              <p class="font-black text-white text-xs sm:text-sm leading-snug truncate uppercase">${cleanHTMLInput(m.name)}</p>
+              <p class="font-black text-white text-xs sm:text-sm leading-snug line-clamp-2 break-words uppercase">${cleanHTMLInput(m.name)}</p>
               ${(m.stock !== null && m.stock !== undefined && m.stock !== '') ? `<span class="text-[9px] font-mono font-black px-1.5 py-0.5 rounded-md ${Number(m.stock) <= 3 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-sky-500/15 text-sky-300 border border-sky-500/30'} shrink-0">Stock: ${m.stock}</span>` : ''}
             </div>
             ${m.desc ? `<p class="text-[10px] text-slate-400 truncate">${cleanHTMLInput(m.desc)}</p>` : ''}
@@ -7980,6 +9513,20 @@ async function iniciarModoVitrinaPublica(userSlug) {
   } catch(e) {}
 
   const shopId = vitrinaShopObj.id || vitrinaShopObj.user || userSlug;
+  // Registrar visita a la vitrina (hoy y total) si no es vista previa interna
+  try {
+    if (window.db && !window._esVistaPreviaVitrinaLocal) {
+      const hoyISO = new Date().toISOString().slice(0, 10);
+      const statRef = window.db.collection("tcl_gourmet_shops").doc(shopId + "_vitrina_stats");
+      window.db.runTransaction(async tx => {
+        const s = await tx.get(statRef);
+        const d = s.exists ? (s.data() || {}) : {};
+        const visitasHoy = (d.fechaHoy === hoyISO) ? ((Number(d.visitasHoy) || 0) + 1) : 1;
+        const visitasTotal = (Number(d.visitasTotal) || 0) + 1;
+        tx.set(statRef, { fechaHoy: hoyISO, visitasHoy, visitasTotal, updatedAt: Date.now() }, { merge: true });
+      }).catch(() => {});
+    }
+  } catch(eVis) {}
 
   if (window.db) {
     window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_menu").onSnapshot(snap => {
@@ -8048,9 +9595,11 @@ function renderizarVitrinaPublica() {
       ? `<div class="w-full h-32 sm:h-40 bg-slate-950 relative overflow-hidden border-b border-slate-800">
            <img src="${m.photo}" alt="${cleanHTMLInput(m.name)}" onclick="event.stopPropagation(); window.abrirFotoAmpliadaGourmet('${m.photo}', '${cleanHTMLInput(m.name)}')" class="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 hover:scale-105">
          </div>`
-      : `<div class="w-full h-28 sm:h-36 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border-b border-slate-800 flex flex-col items-center justify-center text-emerald-400/70 gap-1">
-           <i class="fa-solid fa-utensils text-2xl"></i>
-           <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500">Disponible</span>
+      : `<div class="vitrina-no-photo-box w-full h-24 sm:h-32 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border-b border-slate-800 flex flex-col items-center justify-center text-emerald-400/80 gap-1.5">
+           <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+             <i class="fa-solid fa-utensils text-xl"></i>
+           </div>
+           <span class="text-[9.5px] font-black uppercase tracking-wider text-slate-400">Disponible</span>
          </div>`;
 
     let preciosCardHtml = '';
@@ -9491,6 +11040,8 @@ window.addEventListener('DOMContentLoaded', async function() {
   const userQuery = urlParams.get('user');
   const vitrinaQuery = urlParams.get('vitrina');
   const mesaQuery = urlParams.get('mesa');
+  const promoQuery = urlParams.get('promo');
+  const activarFichaQuery = urlParams.get('activar_ficha');
 
   if (vitrinaQuery) {
     window.vitrinaMesaPreseleccionada = mesaQuery ? String(mesaQuery).trim() : '';
@@ -9499,6 +11050,19 @@ window.addEventListener('DOMContentLoaded', async function() {
   }
 
   await window.cargarTarifasGlobalesMasterFirestore();
+
+  if (activarFichaQuery) {
+    window._fichaPendienteActivarGourmetSlug = activarFichaQuery.trim().toLowerCase();
+    window.alternarModoLoginEntreMasterYCliente('MASTER');
+    window.mostrarToastGourmet(`🔐 Inicia sesión como Máster para revisar y activar la ficha "${activarFichaQuery}".`, 'info', 5500);
+    return;
+  }
+
+  if (promoQuery === '7dias') {
+    window.alternarModoLoginEntreMasterYCliente('CLIENTE');
+    window.abrirModalSolicitarDemo7DiasGourmet();
+    return;
+  }
 
   if (ver) {
     if ($('entorno-aplicacion-core')) $('entorno-aplicacion-core').classList.add('hidden');
