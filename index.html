@@ -4589,6 +4589,38 @@
     </div>
   </div>
 
+  <!-- MODAL RÁPIDO POST-COBRO (3 VÍAS: IMPRIMIR / WHATSAPP / SOLO CERRAR) -->
+  <div id="modal-comprobante-post-cobro-gourmet" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14400] p-4 hidden flex items-center justify-center">
+    <div class="bg-slate-900 border-2 border-emerald-500/50 w-full max-w-md rounded-3xl overflow-hidden shadow-2xl p-5 space-y-4 glow-border">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-xs sm:text-sm text-white uppercase tracking-wider">¡Cobro Procesado!</h3>
+            <p id="lbl-post-cobro-correlativo" class="text-[11px] text-emerald-400 font-mono font-black">Comprobante #00001</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.cerrarModalPostCobroGourmet()" class="text-slate-400 hover:text-white bg-slate-800 w-8 h-8 rounded-xl flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="box-post-cobro-resumen" class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2 font-mono text-xs text-slate-200"></div>
+
+      <div class="space-y-2">
+        <button type="button" onclick="window.imprimirComprobantePostCobro()" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
+          <i class="fa-solid fa-print text-sm"></i> <span>1. Imprimir Comprobante</span>
+        </button>
+        <button type="button" onclick="window.enviarWhatsAppComprobantePostCobro()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
+          <i class="fa-brands fa-whatsapp text-base"></i> <span>2. Enviar Recibo por WhatsApp</span>
+        </button>
+        <button type="button" onclick="window.cerrarModalPostCobroGourmet()" class="w-full py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-black text-xs uppercase tracking-wider active:scale-95 transition-all">
+          ✅ 3. Solo Cerrar y Continuar
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL 8: INSTALACIÓN DE APLICACIÓN EN PANTALLA PRINCIPAL (PWA) -->
   <div id="modal-instalar-pwa-guia" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[14100] p-4 hidden flex items-center justify-center">
     <div class="bg-slate-900 border border-emerald-500/40 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl p-5 space-y-4 glow-border">
@@ -4639,6 +4671,8 @@ var menu = [
   { id: 4, type: 'extras', name: 'Ración Papas Fritas', price: 2.00, active: true }
 ];
 var salesHistory = [];
+var lastCorrelativoGourmet = 0;
+window._ultimaVentaCobradaPostModal = null;
 var totalTablesCount = 8;
 var occupiedTables = {};
 var bovedaCierresGourmet = [];
@@ -5542,7 +5576,7 @@ window.ejecutarReinicioComercioMasterGourmet = async function() {
 
   try {
     await window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_sales").set({
-      salesHistory: [], occupiedTables: {}, gastosTurno: [], anulacionesAudit: [], updatedAt: Date.now()
+      salesHistory: [], occupiedTables: {}, gastosTurno: [], anulacionesAudit: [], lastCorrelativo: 0, updatedAt: Date.now()
     });
     await window.db.collection("tcl_gourmet_shops").doc(shopId + "_gourmet_cierres").set({
       lista: [], updatedAt: Date.now()
@@ -5711,7 +5745,7 @@ window.ejecutarBotonGuardarNuevoClienteSaasNube = async function(silencioso = fa
       ultimaRenovacionMs: ahoraMs,
       rango, is_demo: esDemoFinal, esDemo: esDemoFinal,
       rubro, giro: rubro, tipo: rubro, promotor,
-      contrato_firmado: esDemoFinal ? true : false
+      contrato_firmado: false
     };
 
     listado.unshift(nuevoClienteObj);
@@ -5823,7 +5857,6 @@ window.ejecutarGuardadoEdicionExistingObra = async function(silencioso = false) 
     listado[idx].rango = esDemoFinal ? 'DEMO' : ($('cfg-rango')?.value || 'CLIENTE');
     listado[idx].is_demo = esDemoFinal;
     listado[idx].esDemo = esDemoFinal;
-    if (esDemoFinal) listado[idx].contrato_firmado = true;
 
     await window.guardarClientesEnFirebase(listado);
     window.actualizarEnlacesConfigGourmet();
@@ -6360,7 +6393,7 @@ window.enviarSolicitudDemo7DiasGourmet = async function() {
       ramo, user: slugUnico, pass: passTemp, passHash,
       dias: 7, diasLicencia: 7,
       estatus: 'ACTIVO', rango: 'DEMO', is_demo: true, esDemo: true,
-      pendienteActivacion: true, contrato_firmado: true,
+      pendienteActivacion: true, contrato_firmado: false,
       rubro: 'GOURMET', giro: 'GOURMET',
       fechaCreacion: ahoraMs,
       fechaVencimiento: ahoraMs + (7 * 86400000),
@@ -6705,6 +6738,7 @@ window.iniciarEscuchaTiempoRealGourmet = function(shopId) {
     if (docSnap.exists) {
       const data = docSnap.data();
       if (Array.isArray(data.salesHistory)) salesHistory = data.salesHistory;
+      if (data.lastCorrelativo !== undefined) lastCorrelativoGourmet = Number(data.lastCorrelativo) || 0;
       if (data.occupiedTables && typeof data.occupiedTables === 'object') {
         const incoming = data.occupiedTables;
         if (!primeraCargaSalesSnap) {
@@ -6873,7 +6907,8 @@ window.mutarEstadoComandasAtomico = async function(mutatorFn, offlineFallbackPat
         salesHistory: Array.isArray(data.salesHistory) ? [...data.salesHistory] : [],
         occupiedTables: (data.occupiedTables && typeof data.occupiedTables === 'object') ? { ...data.occupiedTables } : {},
         gastosTurno: Array.isArray(data.gastosTurno) ? [...data.gastosTurno] : [],
-        anulacionesAudit: Array.isArray(data.anulacionesAudit) ? [...data.anulacionesAudit] : []
+        anulacionesAudit: Array.isArray(data.anulacionesAudit) ? [...data.anulacionesAudit] : [],
+        lastCorrelativo: Number(data.lastCorrelativo) || 0
       };
       mutatorFn(state);
       tx.set(docRef, {
@@ -6881,6 +6916,7 @@ window.mutarEstadoComandasAtomico = async function(mutatorFn, offlineFallbackPat
         occupiedTables: state.occupiedTables,
         gastosTurno: state.gastosTurno,
         anulacionesAudit: state.anulacionesAudit,
+        lastCorrelativo: state.lastCorrelativo,
         lastAuthor: tclDeviceSessionId,
         updatedAt: Date.now()
       }, { merge: true });
@@ -6888,6 +6924,7 @@ window.mutarEstadoComandasAtomico = async function(mutatorFn, offlineFallbackPat
       occupiedTables = state.occupiedTables;
       gastosTurno = state.gastosTurno;
       anulacionesAudit = state.anulacionesAudit;
+      lastCorrelativoGourmet = state.lastCorrelativo;
     });
     window.actualizarIndicadorConexionGourmet(navigator.onLine ? 'online' : 'offline');
   } catch (err) {
@@ -7991,7 +8028,20 @@ window.finalizeSale = async function() {
   const totalPaidEnUSD = realPaidUSD + digZelleUsdt + ((realPaidCOP + digNequi) / tCOP) + (tasaBsPorUSD > 0 ? ((realPaidVES + digPagoMovil + digPunto) / tasaBsPorUSD) : 0);
   const diffUSD = totalPaidEnUSD - totalUSD;
 
+  // Bloqueo anti-error: no permitir cerrar la mesa si el cajero ingresó un monto menor al total
+  if (anyEntered && diffUSD < -0.01) {
+    const faltaUSD = Math.abs(diffUSD);
+    const faltaConv = window.calcularMultimonedaUniversal(faltaUSD);
+    window.mostrarToastGourmet(
+      `⚠️ Pago incompleto. Falta por cubrir: $${window.formatearMontoUSD(faltaUSD)} USD (${window.formatearMontoCOP(faltaConv.cop)} COP / ${window.formatearMontoVES(faltaConv.ves)} Bs).`,
+      'warning',
+      5000
+    );
+    return;
+  }
+
   let netUSD = realPaidUSD, netCOP = realPaidCOP, netVES = realPaidVES;
+  const vueltoUSD = diffUSD > 0.005 ? diffUSD : 0;
   if (diffUSD > 0.005) {
     if (realPaidCOP > 0 && realPaidUSD === 0 && realPaidVES === 0) netCOP = Math.max(0, realPaidCOP - Math.round(diffUSD * tCOP));
     else if (realPaidVES > 0 && realPaidUSD === 0 && realPaidCOP === 0) netVES = Math.max(0, realPaidVES - (diffUSD * tasaBsPorUSD));
@@ -8004,8 +8054,10 @@ window.finalizeSale = async function() {
   keysALiberar.forEach(k => { if (occupiedTables[k]) delete occupiedTables[k]; });
   window.comandaKeyEnProceso = null;
 
+  const correlativoFallback = String((Number(lastCorrelativoGourmet) || salesHistory.length) + 1).padStart(5, '0');
   const saleObj = {
     id: Date.now(),
+    correlativo: correlativoFallback,
     waiter,
     phone,
     table: table || serviceType.toUpperCase(),
@@ -8018,6 +8070,7 @@ window.finalizeSale = async function() {
     netUSD,
     netCOP,
     netVES,
+    vueltoUSD,
     digPagoMovil,
     digNequi,
     digZelleUsdt,
@@ -8028,16 +8081,22 @@ window.finalizeSale = async function() {
     cierreZId: null
   };
 
-  salesHistory.push(saleObj);
   await descontarStockProductosVendidos(saleObj.items);
   await window.mutarEstadoComandasAtomico(
     (st) => {
+      const nextNum = Math.max(Number(st.lastCorrelativo) || 0, st.salesHistory.length) + 1;
+      st.lastCorrelativo = nextNum;
+      saleObj.correlativo = String(nextNum).padStart(5, '0');
       if (!st.salesHistory.some(s => s.id === saleObj.id)) st.salesHistory.push(saleObj);
       keysALiberar.forEach(k => { delete st.occupiedTables[k]; });
     },
     (docRef) => {
+      lastCorrelativoGourmet = (Number(lastCorrelativoGourmet) || salesHistory.length) + 1;
+      saleObj.correlativo = String(lastCorrelativoGourmet).padStart(5, '0');
+      if (!salesHistory.some(s => s.id === saleObj.id)) salesHistory.push(saleObj);
       const patch = {
         salesHistory: firebase.firestore.FieldValue.arrayUnion(saleObj),
+        lastCorrelativo: lastCorrelativoGourmet,
         lastAuthor: tclDeviceSessionId,
         updatedAt: Date.now()
       };
@@ -8045,21 +8104,16 @@ window.finalizeSale = async function() {
       return docRef.update(patch);
     }
   );
+  if (!salesHistory.some(s => s.id === saleObj.id)) salesHistory.push(saleObj);
 
-  const resumenPartes = [];
-  if (netUSD > 0) resumenPartes.push(`💵 Efect. USD: $${window.formatearMontoUSD(netUSD)}`);
-  if (netCOP > 0) resumenPartes.push(`🇨🇴 Efect. COP: ${window.formatearMontoCOP(netCOP)}`);
-  if (netVES > 0) resumenPartes.push(`🇻🇪 Efect. Bs: ${window.formatearMontoVES(netVES)}`);
-  if (digPagoMovil > 0) resumenPartes.push(`📱 P.Móvil: ${window.formatearMontoVES(digPagoMovil)} Bs`);
-  if (digNequi > 0) resumenPartes.push(`💜 Nequi: ${window.formatearMontoCOP(digNequi)} COP`);
-  if (digZelleUsdt > 0) resumenPartes.push(`🪙 Zelle/USDT: $${window.formatearMontoUSD(digZelleUsdt)}`);
-  if (digPunto > 0) resumenPartes.push(`💳 Punto: ${window.formatearMontoVES(digPunto)} Bs`);
-
-  window.mostrarToastGourmet(`✅ Venta procesada con éxito.\n${resumenPartes.join(' • ') || ('Total: $' + window.formatearMontoUSD(totalUSD))}`, 'success', 4500);
+  const resumenPartes = window.obtenerResumenMetodosPagoVentaGourmet(saleObj);
+  window.mostrarToastGourmet(`✅ Comprobante #${saleObj.correlativo} cobrado.
+${resumenPartes.join(' • ') || ('Total: $' + window.formatearMontoUSD(totalUSD))}`, 'success', 4000);
 
   limpiarEstadoComandaLocal();
   closePaymentSheet();
   switchMobileView('menu');
+  window.abrirModalPostCobroGourmet(saleObj);
 };
 
 // === IMPRESIÓN CORPORATIVA PROFESIONAL (TÉRMICA 58mm / 80mm Y HOJA CARTA / A4) ===
@@ -8073,7 +8127,128 @@ window.guardarFormatoImpresionGourmet = function(fmt) {
   window.mostrarToastGourmet(`🖨️ Formato de impresión configurado: ${f === 'A4' ? 'Hoja Carta / A4' : 'Térmica ' + f}`);
 };
 
-window.generarHTMLTicketTermicoElegante = function(tituloHeader, waiter, tableStr, itemsArr, totalUSD, observacionesTexto) {
+window.obtenerResumenMetodosPagoVentaGourmet = function(sale) {
+  if (!sale) return [];
+  const p = [];
+  if (Number(sale.netUSD) > 0) p.push(`Efect. USD: $${window.formatearMontoUSD(sale.netUSD)}`);
+  if (Number(sale.netCOP) > 0) p.push(`Efect. COP: ${window.formatearMontoCOP(sale.netCOP)}`);
+  if (Number(sale.netVES) > 0) p.push(`Efect. Bs: ${window.formatearMontoVES(sale.netVES)}`);
+  if (Number(sale.digPagoMovil) > 0) p.push(`Pago Móvil: ${window.formatearMontoVES(sale.digPagoMovil)} Bs`);
+  if (Number(sale.digNequi) > 0) p.push(`Nequi: ${window.formatearMontoCOP(sale.digNequi)} COP`);
+  if (Number(sale.digZelleUsdt) > 0) p.push(`Zelle/USDT: $${window.formatearMontoUSD(sale.digZelleUsdt)}`);
+  if (Number(sale.digPunto) > 0) p.push(`Punto: ${window.formatearMontoVES(sale.digPunto)} Bs`);
+  return p;
+};
+
+window.construirItemsImpresionVentaGourmet = function(sale) {
+  const itemsPrint = (sale?.items || []).map(it => ({ ...it }));
+  if (Number(sale?.deliveryFee) > 0) itemsPrint.push({ qty: 1, name: 'SERVICIO DELIVERY', price: Number(sale.deliveryFee) });
+  if (Number(sale?.discountUSD) > 0) itemsPrint.push({ qty: 1, name: 'DESCUENTO / CORTESÍA', price: -Number(sale.discountUSD) });
+  return itemsPrint;
+};
+
+window.abrirModalPostCobroGourmet = function(saleObj) {
+  window._ultimaVentaCobradaPostModal = saleObj;
+  const lblCorr = document.getElementById('lbl-post-cobro-correlativo');
+  const boxRes = document.getElementById('box-post-cobro-resumen');
+  const modal = document.getElementById('modal-comprobante-post-cobro-gourmet');
+  if (!modal || !saleObj) return;
+  const conv = window.calcularMultimonedaUniversal(saleObj.totalUSD || 0);
+  const rawTable = String(saleObj.table || 'BARRA');
+  const labelMesa = /^\d+$/.test(rawTable) ? `Mesa N° ${rawTable}` : rawTable.toUpperCase();
+  const metodos = window.obtenerResumenMetodosPagoVentaGourmet(saleObj);
+  const vueltoConv = Number(saleObj.vueltoUSD) > 0.005 ? window.calcularMultimonedaUniversal(saleObj.vueltoUSD) : null;
+
+  if (lblCorr) lblCorr.innerText = `Comprobante #${saleObj.correlativo || '00001'} • ${labelMesa}`;
+  if (boxRes) {
+    boxRes.innerHTML = `
+      <div class="flex justify-between"><span>Atendido por:</span><strong class="text-white uppercase">${cleanHTMLInput(saleObj.waiter || 'Caja')}</strong></div>
+      <div class="flex justify-between text-emerald-400 font-black text-sm border-t border-slate-800 pt-1.5"><span>Total Cobrado:</span><span>$${window.formatearMontoUSD(conv.usd)} USD</span></div>
+      <div class="flex justify-between text-[11px] text-amber-300"><span>Equivalente COP:</span><span>${window.formatearMontoCOP(conv.cop)} COP</span></div>
+      <div class="flex justify-between text-[11px] text-blue-300"><span>Equivalente Bs:</span><span>${window.formatearMontoVES(conv.ves)} Bs</span></div>
+      ${metodos.length ? `<div class="border-t border-slate-800 pt-1.5 text-[10.5px] text-slate-300"><span class="text-slate-400 block font-sans uppercase text-[9px]">Forma de Pago:</span>${cleanHTMLInput(metodos.join(' • '))}</div>` : ''}
+      ${vueltoConv ? `<div class="bg-emerald-950/50 border border-emerald-500/35 rounded-xl p-2 text-[10.5px] text-emerald-300 font-bold">🔄 Vuelto entregado: $${window.formatearMontoUSD(vueltoConv.usd)} (${window.formatearMontoCOP(vueltoConv.cop)} COP / ${window.formatearMontoVES(vueltoConv.ves)} Bs)</div>` : ''}
+    `;
+  }
+  modal.classList.remove('hidden');
+};
+
+window.cerrarModalPostCobroGourmet = function() {
+  document.getElementById('modal-comprobante-post-cobro-gourmet')?.classList.add('hidden');
+};
+
+window.imprimirComprobantePostCobro = function() {
+  const s = window._ultimaVentaCobradaPostModal;
+  if (!s) return;
+  const itemsPrint = window.construirItemsImpresionVentaGourmet(s);
+  window.ejecutarImpresionUniversalGourmet(
+    `COMPROBANTE DE CONSUMO #${s.correlativo || '00001'}`,
+    s.waiter || 'CAJA',
+    s.table || 'BARRA',
+    itemsPrint,
+    s.totalUSD || 0,
+    s.observaciones || '',
+    { correlativo: s.correlativo, pagos: window.obtenerResumenMetodosPagoVentaGourmet(s), vueltoUSD: s.vueltoUSD || 0 }
+  );
+};
+
+window.enviarWhatsAppComprobantePostCobro = function() {
+  const s = window._ultimaVentaCobradaPostModal;
+  if (!s) return;
+  window.enviarReciboVentaObjetoWhatsApp(s);
+};
+
+window.enviarReciboVentaObjetoWhatsApp = function(sale) {
+  if (!sale) return;
+  const conv = window.calcularMultimonedaUniversal(sale.totalUSD || 0);
+  const bizName = document.getElementById('header-biz-name')?.innerText || 'RESTAURANTE';
+  const rawTable = String(sale.table || 'BARRA');
+  const labelMesa = /^\d+$/.test(rawTable) ? `Mesa N° ${rawTable}` : rawTable.toUpperCase();
+  const corr = sale.correlativo ? `#${sale.correlativo}` : '';
+  const fechaStr = sale.id ? new Date(sale.id).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : new Date().toLocaleString();
+  const metodos = window.obtenerResumenMetodosPagoVentaGourmet(sale);
+
+  let msg = `🧾 *COMPROBANTE DE CONSUMO ${corr} — ${bizName.toUpperCase()}*
+`;
+  msg += `📅 Fecha: ${fechaStr}
+📍 Servicio: ${labelMesa}
+👤 Atendido por: ${sale.waiter || 'Atención'}
+`;
+  msg += `━━━━━━━━━━━━━━━━━━━━━━
+`;
+  (sale.items || []).forEach(it => {
+    msg += `▪ ${it.qty}x ${it.name}${it.notaPlato ? ` (${it.notaPlato})` : ''} → $${window.formatearMontoUSD(it.price * it.qty)}
+`;
+  });
+  if (Number(sale.deliveryFee) > 0) msg += `🛵 Delivery → $${window.formatearMontoUSD(sale.deliveryFee)}
+`;
+  if (Number(sale.discountUSD) > 0) msg += `🏷️ Descuento → -$${window.formatearMontoUSD(sale.discountUSD)}
+`;
+  msg += `━━━━━━━━━━━━━━━━━━━━━━
+`;
+  msg += `💵 *TOTAL USD:* $${window.formatearMontoUSD(conv.usd)}
+`;
+  msg += `🇨🇴 *PESOS COP:* ${window.formatearMontoCOP(conv.cop)} COP
+`;
+  msg += `🇻🇪 *BOLÍVARES:* ${window.formatearMontoVES(conv.ves)} Bs
+`;
+  if (metodos.length) msg += `💳 *Pago:* ${metodos.join(' • ')}
+`;
+  if (Number(sale.vueltoUSD) > 0.005) {
+    const vConv = window.calcularMultimonedaUniversal(sale.vueltoUSD);
+    msg += `🔄 *Vuelto:* $${window.formatearMontoUSD(vConv.usd)} (${window.formatearMontoCOP(vConv.cop)} COP)
+`;
+  }
+  if (sale.observaciones) msg += `📝 *Nota:* ${sale.observaciones}
+`;
+  msg += `
+_¡Gracias por su preferencia! Documento interno sin valor fiscal._
+`;
+  msg += `_TCL Gourmet Máster • TUCOCEL C.A. & @PublionlineMK_`;
+  window.compartirTextoUniversalWhatsApp(msg, sale.phone || '');
+};
+
+window.generarHTMLTicketTermicoElegante = function(tituloHeader, waiter, tableStr, itemsArr, totalUSD, observacionesTexto, metaExtra = null) {
   const fmt = window.obtenerFormatoImpresionGourmet();
   const conv = window.calcularMultimonedaUniversal(totalUSD);
   const bizName = document.getElementById('header-biz-name')?.innerText || 'RESTAURANTE GOURMET';
@@ -8082,6 +8257,9 @@ window.generarHTMLTicketTermicoElegante = function(tituloHeader, waiter, tableSt
   const horaStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const rawTable = String(tableStr || 'BARRA');
   const labelMesa = /^\d+$/.test(rawTable) ? `MESA N° ${rawTable}` : rawTable.toUpperCase();
+  const corrNum = metaExtra && metaExtra.correlativo ? `#${metaExtra.correlativo}` : '';
+  const pagosArr = (metaExtra && Array.isArray(metaExtra.pagos)) ? metaExtra.pagos : [];
+  const vueltoVal = (metaExtra && Number(metaExtra.vueltoUSD) > 0.005) ? Number(metaExtra.vueltoUSD) : 0;
 
   if (fmt === 'A4') {
     const rowsA4 = (itemsArr || []).map(t => `
@@ -8102,7 +8280,7 @@ window.generarHTMLTicketTermicoElegante = function(tituloHeader, waiter, tableSt
           </div>
           <div style="text-align:right;">
             <span style="display:inline-block;background:#0f172a;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;padding:4px 12px;border-radius:999px;text-transform:uppercase;">${cleanHTMLInput(tituloHeader)}</span>
-            <p style="margin:6px 0 0;font-size:11px;color:#334155;font-weight:700;">Fecha: ${fechaStr} • ${horaStr}</p>
+            ${corrNum ? `<p style="margin:5px 0 0;font-size:13px;color:#0f172a;font-weight:900;font-family:monospace;">NOTA ${cleanHTMLInput(corrNum)}</p>` : ''}<p style="margin:4px 0 0;font-size:11px;color:#334155;font-weight:700;">Fecha: ${fechaStr} • ${horaStr}</p>
           </div>
         </div>
 
@@ -8130,6 +8308,8 @@ window.generarHTMLTicketTermicoElegante = function(tituloHeader, waiter, tableSt
             <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;margin-bottom:6px;"><span>TOTAL USD:</span><span>$${window.formatearMontoUSD(conv.usd)}</span></div>
             <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:3px;"><span>PESOS COP:</span><span>${window.formatearMontoCOP(conv.cop)} COP</span></div>
             <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#334155;"><span>BOLÍVARES:</span><span>${window.formatearMontoVES(conv.ves)} Bs</span></div>
+            ${pagosArr.length ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed #94a3b8;font-size:10.5px;color:#334155;"><strong>Pago:</strong> ${cleanHTMLInput(pagosArr.join(' • '))}</div>` : ''}
+            ${vueltoVal > 0 ? `<div style="margin-top:4px;font-size:10.5px;color:#047857;font-weight:800;">Vuelto: $${window.formatearMontoUSD(vueltoVal)} USD</div>` : ''}
           </div>
         </div>
 
@@ -8164,9 +8344,12 @@ window.generarHTMLTicketTermicoElegante = function(tituloHeader, waiter, tableSt
       </div>
 
       <div style="border-bottom:1px dashed #000;padding-bottom:5px;margin-bottom:6px;font-size:9.5px;line-height:1.4;">
+        ${corrNum ? `<div><strong>NOTA N°:</strong> ${cleanHTMLInput(corrNum)}</div>` : ''}
         <div><strong>FECHA:</strong> ${fechaStr} ${horaStr}</div>
         <div><strong>UBICACIÓN:</strong> ${cleanHTMLInput(labelMesa)}</div>
         <div><strong>ATENDIDO:</strong> ${cleanHTMLInput(waiter).toUpperCase()}</div>
+        ${pagosArr.length ? `<div><strong>PAGO:</strong> ${cleanHTMLInput(pagosArr.join(' • '))}</div>` : ''}
+        ${vueltoVal > 0 ? `<div><strong>VUELTO:</strong> $${window.formatearMontoUSD(vueltoVal)} USD</div>` : ''}
       </div>
 
       <table style="width:100%;border-collapse:collapse;font-size:${baseFont};margin-bottom:6px;">
@@ -8197,10 +8380,10 @@ window.generarHTMLTicketTermicoElegante = function(tituloHeader, waiter, tableSt
   `;
 };
 
-window.ejecutarImpresionUniversalGourmet = function(titulo, waiter, tableStr, itemsArr, totalUSD, notasTexto) {
+window.ejecutarImpresionUniversalGourmet = function(titulo, waiter, tableStr, itemsArr, totalUSD, notasTexto, metaExtra = null) {
   const printArea = document.getElementById('contenedor-impresion-termica-fijo');
   if (!printArea) return;
-  printArea.innerHTML = window.generarHTMLTicketTermicoElegante(titulo, waiter, tableStr, itemsArr, totalUSD, notasTexto);
+  printArea.innerHTML = window.generarHTMLTicketTermicoElegante(titulo, waiter, tableStr, itemsArr, totalUSD, notasTexto, metaExtra);
   printArea.classList.remove('hidden');
   setTimeout(() => {
     try { window.print(); } catch(e) {}
@@ -8210,9 +8393,12 @@ window.ejecutarImpresionUniversalGourmet = function(titulo, waiter, tableStr, it
 
 window.printTicket = function() {
   const waiter = document.getElementById('waiter-name')?.value.trim() || 'MOSTRADOR';
-  const table = document.getElementById('table-number')?.value.trim() || 'BARRA/DELIVERY';
-  const totalUSD = ticket.reduce((sum, t) => sum + (t.price * t.qty), 0);
-  window.ejecutarImpresionUniversalGourmet("COMPROBANTE DE CONSUMO", waiter, table, ticket, totalUSD, window.observacionGourmetTemporal || '');
+  const table = document.getElementById('table-number')?.value.trim() || (document.getElementById('service-type')?.value || 'BARRA').toUpperCase();
+  const { deliveryFee, discountUSD, totalUSD } = obtenerTotalesComandaActual();
+  const itemsPrint = ticket.map(it => ({ ...it }));
+  if (deliveryFee > 0) itemsPrint.push({ qty: 1, name: 'SERVICIO DELIVERY', price: deliveryFee });
+  if (discountUSD > 0) itemsPrint.push({ qty: 1, name: 'DESCUENTO / CORTESÍA', price: -discountUSD });
+  window.ejecutarImpresionUniversalGourmet("COMPROBANTE DE CONSUMO", waiter, table, itemsPrint, totalUSD, window.observacionGourmetTemporal || '');
 };
 
 // === REPORTE DE COMANDAS ABIERTAS Y CERRADAS ===
@@ -8297,7 +8483,8 @@ window.switchComandasReportTab = function(tab) {
     return `
       <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-2xl space-y-2 text-xs">
         <div class="flex justify-between items-center border-b border-slate-900 pb-1.5 font-bold gap-2">
-          <div class="flex items-center gap-1.5 min-w-0">
+          <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+            ${(!isOpen && item.correlativo) ? `<span class="bg-blue-600/25 text-blue-300 border border-blue-500/40 text-[9px] font-mono font-black px-2 py-0.5 rounded-lg shrink-0">#${cleanHTMLInput(item.correlativo)}</span>` : ''}
             <span class="text-purple-400 uppercase font-extrabold truncate">${cleanHTMLInput(labelServ)}</span>
             ${statusPill}
           </div>
@@ -8310,7 +8497,11 @@ window.switchComandasReportTab = function(tab) {
         ${item.items ? `<div class="bg-slate-900/60 p-2 rounded-xl border border-slate-800/80 font-mono text-[10px] space-y-0.5">${item.items.map(it => `<div class="flex justify-between text-slate-300"><span>${it.qty}x ${cleanHTMLInput(it.name)}</span><span>$${window.formatearMontoUSD(it.price * it.qty)}</span></div>`).join('')}</div>` : ''}
         ${isOpen
           ? `<button onclick="window.closeComandasReportModal(); window.cargarComandaParaCobrarModal('${cleanHTMLInput(String(idKey))}');" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-2.5 rounded-xl uppercase text-[10px] tracking-wider shadow">💵 CARGAR PARA COBRAR</button>`
-          : `<button onclick="window.verComprobanteComandaCerrada('${item.id}')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-2.5 rounded-xl uppercase text-[10px] tracking-wider shadow">📄 VER / IMPRIMIR COMPROBANTE</button>`
+          : `<div class="grid grid-cols-3 gap-1.5">
+               <button onclick="window.verComprobanteComandaCerrada('${item.id}')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-black py-2 rounded-xl uppercase text-[9.5px]">👁️ Ver</button>
+               <button onclick="window.imprimirAuditoriaCerradaDirecta('${item.id}')" class="bg-blue-600 hover:bg-blue-500 text-white font-black py-2 rounded-xl uppercase text-[9.5px] shadow">🖨️ Imprimir</button>
+               <button onclick="window.enviarAuditoriaCerradaWhatsAppDirecto('${item.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black py-2 rounded-xl uppercase text-[9.5px] shadow">📲 WhatsApp</button>
+             </div>`
         }
       </div>
     `;
@@ -8324,7 +8515,7 @@ window.verComprobanteComandaCerrada = function(saleId) {
     <div id="modal-auditoria-comanda-cerrada" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[12000] p-4 flex items-center justify-center">
       <div class="bg-slate-900 border border-emerald-500/40 w-full max-w-md rounded-3xl overflow-hidden shadow-2xl p-5 space-y-4">
         <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-          <h3 class="font-black text-sm text-white uppercase">COMPROBANTE DE AUDITORÍA</h3>
+          <h3 class="font-black text-sm text-white uppercase">COMPROBANTE ${sale.correlativo ? "#" + cleanHTMLInput(sale.correlativo) : "DE AUDITORÍA"}</h3>
           <button onclick="document.getElementById('modal-auditoria-comanda-cerrada').remove()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 space-y-2 font-mono text-xs">
@@ -8349,18 +8540,23 @@ window.verComprobanteComandaCerrada = function(saleId) {
 window.imprimirAuditoriaCerradaDirecta = function(saleId) {
   const sale = salesHistory.find(s => String(s.id) === String(saleId));
   if (!sale) return;
-  window.ejecutarImpresionUniversalGourmet("AUDITORÍA DE COMANDA CERRADA", sale.waiter || 'Atención', sale.table || 'BARRA', sale.items || [], sale.totalUSD || 0, sale.observaciones || '');
+  const itemsPrint = window.construirItemsImpresionVentaGourmet(sale);
+  const tit = sale.correlativo ? `COMPROBANTE DE CONSUMO #${sale.correlativo}` : "COMPROBANTE DE CONSUMO";
+  window.ejecutarImpresionUniversalGourmet(
+    tit,
+    sale.waiter || 'Atención',
+    sale.table || 'BARRA',
+    itemsPrint,
+    sale.totalUSD || 0,
+    sale.observaciones || '',
+    { correlativo: sale.correlativo, pagos: window.obtenerResumenMetodosPagoVentaGourmet(sale), vueltoUSD: sale.vueltoUSD || 0 }
+  );
 };
 
 window.enviarAuditoriaCerradaWhatsAppDirecto = function(saleId) {
   const sale = salesHistory.find(s => String(s.id) === String(saleId));
   if (!sale) return;
-  const conv = window.calcularMultimonedaUniversal(sale.totalUSD || 0);
-  const bizName = document.getElementById('header-biz-name')?.innerText || 'RESTAURANTE';
-  let msg = `*COMPROBANTE DE CONSUMO — ${bizName.toUpperCase()}*\nMesa/Serv: ${sale.table}\nAtendido: ${sale.waiter}\n----------------------------------\n`;
-  (sale.items || []).forEach(it => { msg += `▪ ${it.qty}x ${it.name} -> $${window.formatearMontoUSD(it.price * it.qty)}\n`; });
-  msg += `----------------------------------\n*USD:* $${window.formatearMontoUSD(conv.usd)}\n*COP:* ${window.formatearMontoCOP(conv.cop)} COP\n*Bs:* ${window.formatearMontoVES(conv.ves)} Bs`;
-  window.compartirTextoUniversalWhatsApp(msg, sale.phone || '');
+  window.enviarReciboVentaObjetoWhatsApp(sale);
 };
 
 // === CIERRE DE CAJA DEL TURNO Y CORTE Z ===
@@ -11081,25 +11277,13 @@ window.addEventListener('DOMContentLoaded', async function() {
     try {
       const listado = await window.obtenerClientesDesdeFirebase();
       const match = listado.find(c => String(c.user).toLowerCase() === userQuery.toLowerCase());
+      window.alternarModoLoginEntreMasterYCliente('CLIENTE');
       if (match) {
         infoClienteAbiertoDinamico = match;
-        if (match.is_demo || match.rango === 'DEMO') match.contrato_firmado = true;
-        if (!match.contrato_firmado) {
-          window.clienteLoginPendienteFirma = match;
-          if ($('entorno-aplicacion-core')) $('entorno-aplicacion-core').classList.add('hidden');
-          if ($('vista-publica-contrato-cliente')) $('vista-publica-contrato-cliente').classList.remove('hidden');
-          window.adaptarContratoClientePorRubro('GOURMET');
-          if ($('cli-input-nombre')) $('cli-input-nombre').value = match.nombre || '';
-          if ($('cli-input-rif')) $('cli-input-rif').value = match.rif || '';
-          if ($('cli-input-tlf')) $('cli-input-tlf').value = match.tlf || '';
-          if ($('cli-input-dir')) $('cli-input-dir').value = match.dir || '';
-          return;
-        }
-        window.alternarModoLoginEntreMasterYCliente('CLIENTE');
-        if ($('login-titulo-dinamico')) $('login-titulo-dinamico').innerText = match.nombre || "TCL GOURMET MÁSTER";
-        if ($('comercio-user-field')) $('comercio-user-field').value = userQuery;
-        setTimeout(() => { if ($('comercio-pass-field')) $('comercio-pass-field').focus(); }, 250);
+        if ($('login-titulo-dinamico')) $('login-titulo-dinamico').innerText = match.empresa || match.nombre || "TCL GOURMET MÁSTER";
       }
+      if ($('comercio-user-field')) $('comercio-user-field').value = userQuery;
+      setTimeout(() => { if ($('comercio-pass-field')) $('comercio-pass-field').focus(); }, 250);
     } catch(e) {}
   }
 });
